@@ -436,7 +436,7 @@
 
     .platform-meta strong { color: var(--optic); font-weight: 700; }
 
-    /* Screenshot Switcher */
+    /* Centered Slideshow Showcase */
     .showcase-wrap {
       background: rgba(18, 19, 22, 0.94);
       border: 1px solid var(--hairline);
@@ -452,6 +452,7 @@
       padding: 11px 16px;
       background: var(--chassis);
       border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
     }
 
     .seg-switch {
@@ -461,19 +462,26 @@
       border-radius: 3px;
       gap: 1px;
       overflow: hidden;
+      flex-wrap: wrap;
     }
 
     .seg-switch button {
-      height: 30px;
-      padding: 0 16px;
+      height: 31px;
+      padding: 0 14px;
       background: var(--graphite);
       border: none;
       color: var(--titanium);
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .seg-switch button:hover {
+      color: var(--ivory);
+      background: var(--well);
     }
 
     .seg-switch button.active {
@@ -482,28 +490,306 @@
       font-weight: 900;
     }
 
-    .showcase-caption {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--titanium);
-      letter-spacing: 0.4px;
+    .showcase-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .showcase-frame {
-      background: #08090a;
+    .slide-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--titanium);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-counter strong {
+      color: var(--brass);
+    }
+
+    .btn-zoom {
+      height: 30px;
+      padding: 0 11px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 3px;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-zoom:hover {
+      background: var(--face);
+      border-color: var(--optic);
+    }
+
+    .carousel-stage {
+      position: relative;
+      background:
+        radial-gradient(680px 340px at 50% 48%, rgba(255, 255, 255, 0.035), transparent 72%),
+        #08090a;
+      padding: 26px 0 22px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-stage::before,
+    .carousel-stage::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 90px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .carousel-stage::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(8, 9, 10, 0.92) 0%, rgba(8, 9, 10, 0) 100%);
+    }
+
+    .carousel-stage::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(8, 9, 10, 0.92) 0%, rgba(8, 9, 10, 0) 100%);
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 74%;
+      margin: 0 auto;
+      aspect-ratio: 2000 / 1420;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #0c0d0f;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.72);
+      transition:
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.44s ease,
+        border-color 0.25s ease;
+      will-change: transform, opacity;
+    }
+
+    .carousel-slide.no-anim {
+      transition: none !important;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .carousel-slide[data-pos="0"] {
+      transform: translate3d(0%, 0, 0) scale(1);
+      opacity: 1;
+      filter: brightness(1);
+      z-index: 5;
+      border-color: rgba(236, 236, 232, 0.2);
+      cursor: zoom-in;
+    }
+
+    .carousel-slide[data-pos="-1"] {
+      transform: translate3d(-97%, 0, 0) scale(0.86);
+      opacity: 0.42;
+      filter: brightness(0.68);
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .carousel-slide[data-pos="1"] {
+      transform: translate3d(97%, 0, 0) scale(0.86);
+      opacity: 0.42;
+      filter: brightness(0.68);
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .carousel-slide[data-pos="-1"]:hover,
+    .carousel-slide[data-pos="1"]:hover {
+      opacity: 0.64;
+      filter: brightness(0.86);
+    }
+
+    .carousel-slide[data-pos="-2"] {
+      transform: translate3d(-188%, 0, 0) scale(0.76);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .carousel-slide[data-pos="2"] {
+      transform: translate3d(188%, 0, 0) scale(0.76);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 8;
+      width: 42px;
+      height: 42px;
+      border-radius: 3px;
+      background: rgba(18, 19, 22, 0.88);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 22px;
+      line-height: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .showcase-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .carousel-arrow:hover {
+      background: var(--face);
+      border-color: var(--ivory);
+      color: #fff;
     }
+
+    .carousel-arrow.prev { left: 16px; }
+    .carousel-arrow.next { right: 16px; }
+
+    .carousel-footer {
+      padding: 14px 20px 16px;
+      background: var(--chassis);
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .carousel-caption-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+
+    .carousel-caption-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--titanium);
+      max-width: 660px;
+    }
+
+    .carousel-pips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .carousel-pip {
+      width: 22px;
+      height: 4px;
+      padding: 0;
+      border: none;
+      border-radius: 1px;
+      background: var(--hairline-hi);
+      cursor: pointer;
+      transition: background 0.18s ease, width 0.18s ease;
+    }
+
+    .carousel-pip:hover { background: var(--titanium); }
+    .carousel-pip.active {
+      width: 34px;
+      background: var(--shutter-red);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 8, 9, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 14px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ivory);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1220px;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-close {
+      height: 32px;
+      padding: 0 12px;
+      background: var(--face);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 3px;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover { border-color: var(--ivory); }
 
     /* Sections */
     section.block {
@@ -912,6 +1198,12 @@
       }
       .nav-links { display: none; }
       .showcase-bar { flex-direction: column; align-items: flex-start; }
+      .carousel-track { width: 88%; }
+      .carousel-stage::before,
+      .carousel-stage::after { width: 32px; }
+      .carousel-arrow { width: 36px; height: 36px; font-size: 19px; }
+      .carousel-arrow.prev { left: 8px; }
+      .carousel-arrow.next { right: 8px; }
       .ambient-cam { width: 280px; opacity: 0.09; bottom: -36px; }
     }
   </style>
@@ -1147,21 +1439,56 @@
           </div>
         </div>
 
-        <!-- Clean Screenshot Switcher -->
-        <div class="showcase-wrap">
+        <!-- Centered Screenshot Slideshow -->
+        <div class="showcase-wrap" id="app-slideshow">
           <div class="showcase-bar">
-            <div class="seg-switch" role="tablist" aria-label="Platform preview">
-              <button id="tab-mac" class="active" type="button">macOS</button>
-              <button id="tab-win" type="button">Windows</button>
+            <div class="seg-switch" role="tablist" aria-label="App screenshots">
+              <button class="slide-tab active" data-slide="0" type="button" role="tab" aria-selected="true">Main</button>
+              <button class="slide-tab" data-slide="1" type="button" role="tab" aria-selected="false">Recipe Library</button>
+              <button class="slide-tab" data-slide="2" type="button" role="tab" aria-selected="false">Initial Setup</button>
+              <button class="slide-tab" data-slide="3" type="button" role="tab" aria-selected="false">Help</button>
+              <button class="slide-tab" data-slide="4" type="button" role="tab" aria-selected="false">Windows</button>
             </div>
-            <div class="showcase-caption" id="showcase-caption">macOS</div>
+            <div class="showcase-tools">
+              <div class="slide-counter"><strong id="slide-idx">01</strong> / 05</div>
+              <button class="btn-zoom" id="btn-slide-zoom" type="button" title="View full screen">Zoom</button>
+            </div>
           </div>
-          <div class="showcase-frame">
-            <img
-              id="showcase-img"
-              src="assets/Fuji-Recipe-Bench-Preview.png"
-              alt="Fuji Recipe Bench on macOS"
-            />
+
+          <div class="carousel-stage" id="carousel-stage" aria-roledescription="carousel" aria-label="Fuji Recipe Bench Screenshots">
+            <button class="carousel-arrow prev" id="slide-prev" type="button" aria-label="Previous screenshot">‹</button>
+            <div class="carousel-track" id="carousel-track">
+              <div class="carousel-slide" data-index="0" data-pos="0">
+                <img src="assets/slide-main.jpg" alt="Fuji Recipe Bench main workbench with real sample photo and tactile controls" />
+              </div>
+              <div class="carousel-slide" data-index="1" data-pos="1">
+                <img src="assets/slide-library.jpg" alt="Fuji Recipe Bench Recipe Library showing real Fujifilm sample photos" />
+              </div>
+              <div class="carousel-slide" data-index="2" data-pos="2">
+                <img src="assets/slide-setup.jpg" alt="Fuji Recipe Bench Initial Setup modal for selecting camera body and USB mode" />
+              </div>
+              <div class="carousel-slide" data-index="3" data-pos="-2">
+                <img src="assets/slide-help.jpg" alt="Fuji Recipe Bench Quick Manual and USB setup guide" />
+              </div>
+              <div class="carousel-slide" data-index="4" data-pos="-1">
+                <img src="assets/Fuji-Recipe-Bench-Windows-Preview.png" alt="Fuji Recipe Bench on Windows 10 and 11" />
+              </div>
+            </div>
+            <button class="carousel-arrow next" id="slide-next" type="button" aria-label="Next screenshot">›</button>
+          </div>
+
+          <div class="carousel-footer">
+            <div class="carousel-caption-title" id="slide-title">Main Workbench</div>
+            <p class="carousel-caption-desc" id="slide-desc">
+              Browse real sample photos, fine-tune custom settings, and send recipes straight to your camera's C1–CN slots.
+            </p>
+            <div class="carousel-pips" aria-label="Slide selector">
+              <button class="carousel-pip active" data-slide="0" type="button" aria-label="Slide 1: Main"></button>
+              <button class="carousel-pip" data-slide="1" type="button" aria-label="Slide 2: Recipe Library"></button>
+              <button class="carousel-pip" data-slide="2" type="button" aria-label="Slide 3: Initial Setup"></button>
+              <button class="carousel-pip" data-slide="3" type="button" aria-label="Slide 4: Help"></button>
+              <button class="carousel-pip" data-slide="4" type="button" aria-label="Slide 5: Windows"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -1430,43 +1757,218 @@
     </div>
   </footer>
 
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview">
+    <div class="lightbox-top">
+      <span id="lightbox-label">01 / 05 — MAIN WORKBENCH</span>
+      <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="carousel-arrow prev" id="lb-prev" type="button" aria-label="Previous screenshot">‹</button>
+      <img id="lightbox-img" src="assets/slide-main.jpg" alt="Full screen screenshot" />
+      <button class="carousel-arrow next" id="lb-next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       const ua = (navigator.userAgent || "").toLowerCase();
       const isWin = ua.includes("windows");
       const cardMac = document.getElementById("card-macos");
       const cardWin = document.getElementById("card-windows");
-      const tabMac = document.getElementById("tab-mac");
-      const tabWin = document.getElementById("tab-win");
-      const img = document.getElementById("showcase-img");
-      const cap = document.getElementById("showcase-caption");
 
-      function showPlatform(which) {
-        if (which === "win") {
-          tabWin.classList.add("active");
-          tabMac.classList.remove("active");
-          img.src = "assets/Fuji-Recipe-Bench-Windows-Preview.png";
-          img.alt = "Fuji Recipe Bench on Windows";
-          cap.textContent = "Windows";
-        } else {
-          tabMac.classList.add("active");
-          tabWin.classList.remove("active");
-          img.src = "assets/Fuji-Recipe-Bench-Preview.png";
-          img.alt = "Fuji Recipe Bench on macOS";
-          cap.textContent = "macOS";
+      const SLIDES = [
+        {
+          title: "Main Workbench",
+          desc: "Browse real sample photos, fine-tune custom settings, and send recipes straight to your camera's C1–CN slots.",
+          src: "assets/slide-main.jpg",
+          alt: "Fuji Recipe Bench main workbench"
+        },
+        {
+          title: "Recipe Library",
+          desc: "Explore 1,034 Fujifilm recipes with real camera photos — filter by film simulation, lighting style, or No-Lag mode.",
+          src: "assets/slide-library.jpg",
+          alt: "Fuji Recipe Bench Recipe Library"
+        },
+        {
+          title: "Initial Setup",
+          desc: "Choose your Fujifilm camera body and follow the quick 3-step USB-C checklist on first launch.",
+          src: "assets/slide-setup.jpg",
+          alt: "Fuji Recipe Bench Initial Setup"
+        },
+        {
+          title: "Help & USB Manual",
+          desc: "Built-in USB connection guide, keyboard shortcuts, safety notes, and recipe & photography credits.",
+          src: "assets/slide-help.jpg",
+          alt: "Fuji Recipe Bench Help manual"
+        },
+        {
+          title: "Windows",
+          desc: "The same Fujifilm workbench on Windows 10 & 11 — plug in over USB-C with no extra drivers required.",
+          src: "assets/Fuji-Recipe-Bench-Windows-Preview.png",
+          alt: "Fuji Recipe Bench on Windows"
+        }
+      ];
+
+      const slideEls = Array.from(document.querySelectorAll(".carousel-slide"));
+      const tabEls = Array.from(document.querySelectorAll(".slide-tab"));
+      const pipEls = Array.from(document.querySelectorAll(".carousel-pip"));
+      const idxEl = document.getElementById("slide-idx");
+      const titleEl = document.getElementById("slide-title");
+      const descEl = document.getElementById("slide-desc");
+      const stageEl = document.getElementById("carousel-stage");
+      const lightboxEl = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxLabel = document.getElementById("lightbox-label");
+
+      const N = SLIDES.length;
+      let activeIndex = isWin ? 4 : 0;
+      const prevPos = new Array(N).fill(0);
+
+      function relPos(i, active) {
+        let d = (i - active + N) % N;
+        if (d > Math.floor(N / 2)) d -= N;
+        return d;
+      }
+
+      function renderSlides(immediate) {
+        slideEls.forEach((el, i) => {
+          const nextD = relPos(i, activeIndex);
+          const wrapped = !immediate && Math.abs(nextD - prevPos[i]) > 2;
+          if (immediate || wrapped) {
+            el.classList.add("no-anim");
+            el.setAttribute("data-pos", String(nextD));
+            void el.offsetWidth;
+            el.classList.remove("no-anim");
+          } else {
+            el.setAttribute("data-pos", String(nextD));
+          }
+          prevPos[i] = nextD;
+        });
+
+        tabEls.forEach((btn, i) => {
+          const isAct = i === activeIndex;
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+
+        pipEls.forEach((pip, i) => {
+          pip.classList.toggle("active", i === activeIndex);
+        });
+
+        const cur = SLIDES[activeIndex];
+        const numStr = String(activeIndex + 1).padStart(2, "0");
+        idxEl.textContent = numStr;
+        titleEl.textContent = cur.title;
+        descEl.textContent = cur.desc;
+
+        if (lightboxEl.classList.contains("open")) {
+          lightboxImg.src = cur.src;
+          lightboxImg.alt = cur.alt;
+          lightboxLabel.textContent = `${numStr} / 0${N} — ${cur.title.toUpperCase()}`;
         }
       }
 
-      tabMac.addEventListener("click", () => showPlatform("mac"));
-      tabWin.addEventListener("click", () => showPlatform("win"));
+      function goTo(index) {
+        activeIndex = ((index % N) + N) % N;
+        renderSlides(false);
+      }
+
+      function openLightbox() {
+        const cur = SLIDES[activeIndex];
+        const numStr = String(activeIndex + 1).padStart(2, "0");
+        lightboxImg.src = cur.src;
+        lightboxImg.alt = cur.alt;
+        lightboxLabel.textContent = `${numStr} / 0${N} — ${cur.title.toUpperCase()}`;
+        lightboxEl.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("open");
+      }
+
+      document.getElementById("slide-prev").addEventListener("click", () => goTo(activeIndex - 1));
+      document.getElementById("slide-next").addEventListener("click", () => goTo(activeIndex + 1));
+      document.getElementById("btn-slide-zoom").addEventListener("click", openLightbox);
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", (e) => { e.stopPropagation(); goTo(activeIndex - 1); });
+      document.getElementById("lb-next").addEventListener("click", (e) => { e.stopPropagation(); goTo(activeIndex + 1); });
+      lightboxEl.addEventListener("click", (e) => {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+
+      tabEls.forEach((btn) => {
+        btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-slide"))));
+      });
+      pipEls.forEach((pip) => {
+        pip.addEventListener("click", () => goTo(Number(pip.getAttribute("data-slide"))));
+      });
+
+      let dragStartX = null;
+      let justSwiped = false;
+
+      slideEls.forEach((el) => {
+        el.addEventListener("click", () => {
+          if (justSwiped) return;
+          const pos = Number(el.getAttribute("data-pos"));
+          if (pos === 0) {
+            openLightbox();
+          } else if (pos === -1) {
+            goTo(activeIndex - 1);
+          } else if (pos === 1) {
+            goTo(activeIndex + 1);
+          }
+        });
+      });
+
+      // Touch / pointer swipe on stage
+      stageEl.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        dragStartX = e.clientX;
+      });
+      stageEl.addEventListener("pointerup", (e) => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(dx) > 48) {
+          justSwiped = true;
+          goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          setTimeout(() => { justSwiped = false; }, 180);
+        }
+      });
+      stageEl.addEventListener("pointercancel", () => { dragStartX = null; });
+
+      // Horizontal trackpad / mouse wheel swipe
+      let wheelLock = 0;
+      stageEl.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 22) {
+          e.preventDefault();
+          const now = Date.now();
+          if (now - wheelLock > 420) {
+            wheelLock = now;
+            goTo(e.deltaX > 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        }
+      }, { passive: false });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        if (e.key === "Escape" && lightboxEl.classList.contains("open")) {
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          goTo(activeIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          goTo(activeIndex + 1);
+        }
+      });
 
       if (isWin) {
         cardWin.classList.add("detected");
-        showPlatform("win");
       } else {
         cardMac.classList.add("detected");
-        showPlatform("mac");
       }
+      renderSlides(true);
 
       const CAMERAS = [
         { name: "X-T6", aliases: ["xt6"], ok: true, gen: "X-Trans VI", slots: "C1–C7", films: 21 },
