@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fuji Recipe Bench — Direct USB-C Film Recipes for Fujifilm X &amp; GFX</title>
+  <meta name="description" content="Free native macOS and Windows workbench to browse 1,000+ Fujifilm film simulation recipes with real photos and send them directly to C1–CN over USB-C." />
+  <link rel="icon" type="image/png" href="assets/AppIcon.png" />
+
+  <!-- Social OpenGraph / Twitter Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fuji Recipe Bench — macOS & Windows" />
+  <meta property="og:description" content="Direct USB-C custom film recipes for Fujifilm X-Series & GFX cameras. 1,034 recipes, 630+ real camera photos, zero third-party USB drivers." />
+  <meta property="og:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
+  <meta property="og:url" content="https://outlawcode.github.io/fuji-recipe-bench/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fuji Recipe Bench — Direct USB-C Film Recipes for Fujifilm" />
+  <meta name="twitter:description" content="Free native macOS & Windows desktop app for Fujifilm X-Series & GFX custom banks (C1–CN)." />
+  <meta name="twitter:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
+
+  <style>
+    :root {
+      --chassis: #0b0c0d;
+      --graphite: #121316;
+      --well: #181a1e;
+      --face: #202227;
+      --hairline: #272930;
+      --hairline-hi: #383b44;
+      --ivory: #ecece8;
+      --titanium: #91959e;
+      --steel: #61656e;
+      --shutter-red: #d42e25;
+      --shutter-red-hi: #e23b31;
+      --brass: #d8a25e;
+      --optic: #a8bdc9;
+      --amber: #e09e38;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", system-ui, sans-serif;
+      --mono: "SF Mono", "Cascadia Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--chassis);
+      color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(1200px 520px at 50% -80px, rgba(255, 255, 255, 0.035), transparent 70%),
+        var(--chassis);
+      color: var(--ivory);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Machined Aluminum Navigation Plate */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 12, 13, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 1.2px;
+      color: var(--steel);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--titanium);
+    }
+
+    .nav-links a:hover { color: var(--ivory); }
+
+    .telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 10px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--optic);
+      white-space: nowrap;
+    }
+
+    .led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--optic);
+      box-shadow: 0 0 6px rgba(168, 189, 201, 0.55);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .red-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--shutter-red);
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      max-width: 760px;
+      color: var(--ivory);
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: 16px;
+      color: var(--titanium);
+      max-width: 660px;
+      line-height: 1.6;
+    }
+
+    /* Dual Platform Download Deck */
+    .download-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .platform-card {
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      transition: border-color 0.16s ease;
+    }
+
+    .platform-card:hover {
+      border-color: var(--hairline-hi);
+    }
+
+    .platform-card.detected {
+      border-color: rgba(216, 162, 94, 0.55);
+      background: linear-gradient(180deg, #16171b 0%, #111215 100%);
+    }
+
+    .platform-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .platform-name {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .os-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      background: rgba(216, 162, 94, 0.14);
+      color: var(--brass);
+      border: 1px solid rgba(216, 162, 94, 0.35);
+      display: none;
+    }
+
+    .platform-card.detected .os-tag { display: inline-block; }
+
+    .platform-spec {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--titanium);
+      margin-top: 3px;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--optic);
+      padding: 4px 8px;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      background: var(--chassis);
+      white-space: nowrap;
+    }
+
+    .repo-link:hover {
+      border-color: var(--optic);
+      color: var(--ivory);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-shutter {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 38px;
+      padding: 0 16px 0 11px;
+      background: var(--shutter-red);
+      color: #fff;
+      border: 1px solid var(--shutter-red-hi);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+
+    .btn-shutter:hover { background: var(--shutter-red-hi); }
+    .btn-shutter:active { transform: translateY(1px); }
+
+    .shutter-ring {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.4), transparent 70%);
+      flex-shrink: 0;
+    }
+
+    .btn-machined {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 14px;
+      background: var(--face);
+      color: var(--ivory);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn-machined:hover {
+      background: #282b32;
+      border-color: #4f5360;
+    }
+
+    .alt-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--titanium);
+    }
+
+    .alt-links a {
+      color: var(--ivory);
+      opacity: 0.82;
+      border-bottom: 1px dotted var(--hairline-hi);
+    }
+
+    .alt-links a:hover {
+      opacity: 1;
+      border-bottom-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .platform-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--steel);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .platform-meta strong { color: var(--optic); font-weight: 700; }
+
+    /* EVF Viewfinder Screenshot Showcase */
+    .showcase-wrap {
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .showcase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--chassis);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .seg-switch {
+      display: inline-flex;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      gap: 1px;
+      overflow: hidden;
+    }
+
+    .seg-switch button {
+      height: 26px;
+      padding: 0 12px;
+      background: var(--graphite);
+      border: none;
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+
+    .seg-switch button.active {
+      background: var(--ivory);
+      color: var(--chassis);
+      font-weight: 900;
+    }
+
+    .showcase-caption {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--steel);
+      letter-spacing: 0.5px;
+    }
+
+    .showcase-frame {
+      position: relative;
+      background: #08090a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .showcase-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-index {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--brass);
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    /* Spec Plate 4-Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--hairline);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .spec-cell {
+      background: var(--graphite);
+      padding: 20px 22px;
+    }
+
+    .spec-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--brass);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .spec-cell h3 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .spec-cell p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--titanium);
+      line-height: 1.55;
+    }
+
+    /* Camera Compatibility Table */
+    .camera-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      width: 280px;
+      max-width: 100%;
+      padding: 0 11px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+    }
+
+    .camera-search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      overflow-x: auto;
+      background: var(--graphite);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--chassis);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      color: var(--titanium);
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(39, 41, 48, 0.7);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .mono-cell {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .verified-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--optic);
+      background: rgba(168, 189, 201, 0.12);
+      border: 1px solid rgba(168, 189, 201, 0.3);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: var(--titanium);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-box strong { color: var(--ivory); }
+
+    /* USB Setup Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 22px;
+      background: var(--brass);
+      color: var(--chassis);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 900;
+      border-radius: 2px;
+    }
+
+    .step-card h3 {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--titanium);
+    }
+
+    .lcd-code {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 8px;
+      background: var(--chassis);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .first-launch-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .code-inline {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--chassis);
+      border: 1px solid var(--hairline);
+      padding: 2px 6px;
+      border-radius: 2px;
+      color: var(--ivory);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 54px;
+      font-size: 12px;
+      color: var(--titanium);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 18px;
+    }
+
+    .credits-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+
+    .credit-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 8px 0;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .credit-links a {
+      color: var(--optic);
+      border-bottom: 1px dotted rgba(168, 189, 201, 0.4);
+    }
+
+    .credit-links a:hover { color: var(--ivory); border-bottom-color: var(--ivory); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--steel);
+    }
+
+    @media (max-width: 820px) {
+      .download-deck,
+      .spec-grid,
+      .steps-grid,
+      .first-launch-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .showcase-bar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Machined Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/AppIcon.png" alt="Fuji Recipe Bench" />
+        <div>
+          <div class="brand-title">FUJI RECIPE BENCH</div>
+          <div class="brand-sub">X-SERIES &amp; GFX • USB-C WORKBENCH</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#download">Download</a>
+        <a href="#specs">Specs</a>
+        <a href="#cameras">Cameras</a>
+        <a href="#setup">USB Setup</a>
+        <a href="#credits">Credits</a>
+      </nav>
+
+      <div class="telemetry-pill" title="Combined downloads across macOS and Windows GitHub Releases">
+        <span class="led"></span>
+        <span id="total-downloads">FREE • MACOS &amp; WIN</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Dual Download Deck + Live Viewfinder Preview -->
+    <section class="hero" id="download">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="red-dot"></span>
+          <span>FUJIFILM X-SERIES &amp; GFX • MACOS &amp; WINDOWS</span>
+        </div>
+
+        <h1>Custom film recipes, straight to your Fujifilm over USB-C.</h1>
+        <p class="hero-lead">
+          Read, back up, and send <code class="code-inline">C1–CN</code> custom settings banks without punching values into camera menus. Includes 1,034 community recipes with 630+ real camera photographs and zero third-party USB drivers.
+        </p>
+
+        <!-- Dual Platform Cards -->
+        <div class="download-deck">
+          <!-- macOS Card -->
+          <div class="platform-card" id="card-macos">
+            <div class="platform-head">
+              <div>
+                <div class="platform-name">
+                  <span>macOS Edition</span>
+                  <span class="os-tag">Your OS</span>
+                </div>
+                <div class="platform-spec" id="mac-spec">
+                  Universal (Apple Silicon &amp; Intel) • macOS 14+ • SwiftUI &amp; ImageCaptureCore
+                </div>
+              </div>
+              <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
+                GitHub ↗
+              </a>
+            </div>
+
+            <div class="btn-row">
+              <a
+                class="btn-shutter"
+                id="btn-mac-dl"
+                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.2-Universal.dmg"
+              >
+                <span class="shutter-ring"></span>
+                <span>Download macOS (.dmg)</span>
+              </a>
+              <a
+                class="btn-machined"
+                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest"
+                target="_blank"
+                rel="noopener"
+              >
+                Release Notes
+              </a>
+            </div>
+
+            <div class="alt-links">
+              <span>3.4 MB Universal Binary</span>
+              <span>•</span>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">outlawcode/fuji-recipe-bench</a>
+            </div>
+
+            <div class="platform-meta">
+              <span>VERSION <strong id="mac-ver">v2.2</strong></span>
+              <span>DOWNLOADS <strong id="mac-dl-count">—</strong></span>
+            </div>
+          </div>
+
+          <!-- Windows Card -->
+          <div class="platform-card" id="card-windows">
+            <div class="platform-head">
+              <div>
+                <div class="platform-name">
+                  <span>Windows Edition</span>
+                  <span class="os-tag">Your OS</span>
+                </div>
+                <div class="platform-spec" id="win-spec">
+                  Windows 10 / 11 (x64) • Rust + Tauri v2 • Native Windows WPD (Zero Drivers)
+                </div>
+              </div>
+              <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">
+                GitHub ↗
+              </a>
+            </div>
+
+            <div class="btn-row">
+              <a
+                class="btn-shutter"
+                id="btn-win-dl"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Setup.exe"
+              >
+                <span class="shutter-ring"></span>
+                <span>Download Windows (.exe)</span>
+              </a>
+              <a
+                class="btn-machined"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Portable.exe"
+              >
+                Portable .exe
+              </a>
+            </div>
+
+            <div class="alt-links">
+              <span>Also:</span>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64.msi">.msi Installer</a>
+              <span>•</span>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256</a>
+              <span>•</span>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">outlawcode/fuji-recipe-bench-windows</a>
+            </div>
+
+            <div class="platform-meta">
+              <span>VERSION <strong id="win-ver">v2.2.0</strong></span>
+              <span>DOWNLOADS <strong id="win-dl-count">—</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Real-Screenshot Switcher -->
+        <div class="showcase-wrap">
+          <div class="showcase-bar">
+            <div class="seg-switch" role="tablist" aria-label="Platform screenshot">
+              <button id="tab-mac" class="active" type="button">MACOS • SWIFTUI</button>
+              <button id="tab-win" type="button">WINDOWS • RUST</button>
+            </div>
+            <div class="showcase-caption" id="showcase-caption">
+              REAL CAPTURE — MACOS NATIVE HARDWARE WORKBENCH (2× RETINA)
+            </div>
+          </div>
+          <div class="showcase-frame">
+            <img
+              id="showcase-img"
+              src="assets/Fuji-Recipe-Bench-Preview.png"
+              alt="Fuji Recipe Bench macOS interface showing Kodak Portra 400 v2 real sample photo and tactile Fujifilm controls"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Specs -->
+    <section class="block" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">01 / ARCHITECTURE</div>
+            <h2>Built like a camera tool, not a cloud service.</h2>
+          </div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-cell">
+            <div class="spec-num">01 • DIRECT USB-C PTP</div>
+            <h3>Native OS camera stack, zero driver hacks</h3>
+            <p>
+              Communicates over Apple <code class="code-inline">ImageCaptureCore</code> on macOS and Microsoft <code class="code-inline">Windows Portable Devices (WPD)</code> on Windows 10/11. No Zadig, no WinUSB overrides, and 100% readback verification after every send.
+            </p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">02 • 1,034 RECIPES • 630+ REAL PHOTOS</div>
+            <h3>Judge recipes by real photographs</h3>
+            <p>
+              Browse community recipes paired with actual photos shot on Fujifilm bodies — never artificial filter approximations. Swipe horizontally on trackpad or mouse wheel to flip sample shots, or zoom up to 400% in the high-res Lightbox.
+            </p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">03 • ZERO-LAG SHOOTING</div>
+            <h3>Eliminate the “STORING…” freeze</h3>
+            <p>
+              Toggle <strong>Clean / No-Lag Random</strong> to automatically keep Clarity at <code class="code-inline">0</code> and Grain <code class="code-inline">Off</code>, avoiding the ~1-second shutter pause on X-Trans IV and V sensors.
+            </p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">04 • SAFETY &amp; AUTO-BACKUP</div>
+            <h3>Hardware-safe registers &amp; automatic archives</h3>
+            <p>
+              Only writes standard PTP custom bank properties (<code class="code-inline">0xD18C–0xD1A4</code>) and refuses writes in invalid USB modes. Automatically archives your existing <code class="code-inline">C1–CN</code> (<code class="code-inline">.json</code>) and full camera settings (<code class="code-inline">.DAT</code>) before sending.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Cameras -->
+    <section class="block" id="cameras">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">02 / COMPATIBILITY</div>
+            <h2>Supported Fujifilm cameras</h2>
+          </div>
+          <div class="camera-search">
+            <span style="color:var(--steel);font-family:var(--mono);font-size:11px;">/</span>
+            <input id="cam-filter" type="text" placeholder="Filter model (X-E5, X100VI, X-S20, GFX...)" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sensor / Series</th>
+                <th>Camera Models</th>
+                <th>Custom Banks</th>
+                <th>Film Simulations</th>
+              </tr>
+            </thead>
+            <tbody id="cam-tbody">
+              <tr data-models="x-t6 xt6 x-trans vi 2026">
+                <td class="mono-cell" style="color:var(--brass)">X-Trans VI</td>
+                <td>X-T6</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">21</td>
+              </tr>
+              <tr data-models="x-e5 xe5 x-t50 xt50 x100vi x-t5 xt5 x-h2 xh2 x-h2s xh2s x-trans v">
+                <td class="mono-cell" style="color:var(--brass)">X-Trans V</td>
+                <td>X-E5, X-T50, X100VI, X-T5, X-H2, X-H2S</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">20</td>
+              </tr>
+              <tr data-models="x-t30 iii xt30iii x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td>X-T30 III</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">20</td>
+              </tr>
+              <tr data-models="x-m5 xm5 x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td>X-M5</td>
+                <td class="mono-cell">C1–C4</td>
+                <td class="mono-cell">20</td>
+              </tr>
+              <tr data-models="x-s20 xs20 x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td>X-S20</td>
+                <td class="mono-cell">C1–C4</td>
+                <td class="mono-cell">19</td>
+              </tr>
+              <tr data-models="x-t30 ii xt30ii x-e4 xe4 x-t4 xt4 x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td>X-T30 II, X-E4, X-T4</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">18</td>
+              </tr>
+              <tr data-models="x-s10 xs10 x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td>X-S10</td>
+                <td class="mono-cell">C1–C4</td>
+                <td class="mono-cell">18</td>
+              </tr>
+              <tr data-models="x100v x-pro3 xpro3 x-trans iv">
+                <td class="mono-cell">X-Trans IV</td>
+                <td><strong>X100V</strong><span class="verified-tag">VERIFIED</span>, X-Pro3</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">17</td>
+              </tr>
+              <tr data-models="gfx100rf gfx100s ii gfx100sii gfx100 ii gfx100ii gfx">
+                <td class="mono-cell" style="color:var(--optic)">GFX</td>
+                <td>GFX100RF, GFX100S II, GFX100 II</td>
+                <td class="mono-cell">C1–C7</td>
+                <td class="mono-cell">20</td>
+              </tr>
+              <tr data-models="gfx50s ii gfx50sii gfx100s gfx">
+                <td class="mono-cell" style="color:var(--optic)">GFX</td>
+                <td>GFX50S II, GFX100S</td>
+                <td class="mono-cell">C1–C6</td>
+                <td class="mono-cell">19</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <div>
+            <strong>Film Simulation Dial bodies (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):</strong> Recipes write to your camera's <code class="code-inline">C1–CN</code> Custom Settings banks (not <code class="code-inline">FS1–FS3</code>). Set the physical Film Simulation dial to <code class="code-inline">C</code> when shooting with your <code class="code-inline">C1–CN</code> banks.
+          </div>
+          <div>
+            <strong>Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):</strong> Direct USB bank writing is not supported on X-Trans I–III firmware, though you can still use the app as an offline-cached reference library of 1,000+ recipes and real sample photos.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USB Setup & First Launch -->
+    <section class="block" id="setup">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">03 / QUICK START</div>
+            <h2>Connect in three steps</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-badge">01</span>
+            <h3>Switch camera USB mode</h3>
+            <p>On your Fujifilm body, open <code class="code-inline">SET UP → CONNECTION SETTING → PC CONNECTION MODE</code> (or <code class="code-inline">Network/USB → CONNECTION MODE</code>) and select:</p>
+            <div class="lcd-code">USB RAW CONV. / BACKUP RESTORE</div>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">02</span>
+            <h3>Connect USB-C &amp; power on</h3>
+            <p>Plug a USB-C data cable directly into your Mac or Windows PC and turn the camera on. Quit Apple Photos, Preview, or Fujifilm X RAW Studio if they open automatically.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-badge">03</span>
+            <h3>Scan &amp; send to C1–CN</h3>
+            <p>Click <strong>Scan</strong> (<code class="code-inline">⌘R</code> / <code class="code-inline">Ctrl+R</code>). Your model, firmware, and exact bank count are detected automatically. Pick recipes and hit <strong>Send to Camera</strong>.</p>
+          </div>
+        </div>
+
+        <div class="first-launch-grid">
+          <div class="note-box" style="margin-top:0">
+            <div><strong>First launch on macOS (Gatekeeper):</strong></div>
+            <div>This independent build is not notarized with a paid Apple Developer ID yet. After dragging to <strong>Applications</strong>, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run: <code class="code-inline">xattr -dr com.apple.quarantine "/Applications/Fuji Recipe Bench.app"</code></div>
+          </div>
+          <div class="note-box" style="margin-top:0">
+            <div><strong>First launch on Windows (SmartScreen):</strong></div>
+            <div>Because the indie installer is unsigned, Windows Defender SmartScreen may show a warning on first run. Click <strong>More info → Run anyway</strong>. Zero third-party USB drivers are installed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Recipe Credits -->
+  <footer id="credits">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="credits-title">RECIPE &amp; PHOTOGRAPHY CREDITS</div>
+          <p style="margin:0 0 6px;">
+            All film simulation recipes and sample photographs remain the copyright of their original creators and photographers. Sample photos are loaded on demand via HTTPS from their original public hosts and are not bundled inside the app.
+          </p>
+          <div class="credit-links">
+            <a href="https://fujixweekly.com" target="_blank" rel="noopener">Fuji X Weekly (Ritchie Roesch) ↗</a>
+            <a href="https://film.recipes" target="_blank" rel="noopener">Film.Recipes Archive ↗</a>
+            <span style="color:var(--titanium)">OpenFuji, Reggie Ballesteros, Mike Chudley, Ant Studio &amp; community photographers</span>
+          </div>
+          <p style="margin:6px 0 0;font-size:11px;color:var(--steel);">
+            For attribution updates or removal requests, contact <a href="mailto:outlawcode@gmail.com" style="color:var(--optic)">outlawcode@gmail.com</a>.
+          </p>
+        </div>
+
+        <div>
+          <div class="credits-title">REPOSITORIES &amp; FEEDBACK</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:11.5px;">
+            <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener" style="color:var(--ivory)">
+              macOS Releases &amp; Issues → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench</span>
+            </a>
+            <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener" style="color:var(--ivory)">
+              Windows Releases &amp; Issues → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench-windows</span>
+            </a>
+            <a href="mailto:outlawcode@gmail.com" style="color:var(--titanium)">
+              Contact Author → outlawcode@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright © 2026 outlawcode. All rights reserved.</span>
+        <span>Independent utility for Fujifilm photographers. Not affiliated with FUJIFILM Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Auto-detect visitor OS & highlight corresponding hardware bay + preview
+    (function () {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const isWin = ua.includes("windows");
+      const isMac = ua.includes("macintosh") || ua.includes("mac os x");
+      const cardMac = document.getElementById("card-macos");
+      const cardWin = document.getElementById("card-windows");
+      const tabMac = document.getElementById("tab-mac");
+      const tabWin = document.getElementById("tab-win");
+      const img = document.getElementById("showcase-img");
+      const cap = document.getElementById("showcase-caption");
+
+      function showPlatform(which) {
+        if (which === "win") {
+          tabWin.classList.add("active");
+          tabMac.classList.remove("active");
+          img.src = "assets/Fuji-Recipe-Bench-Windows-Preview.png";
+          img.alt = "Fuji Recipe Bench Windows edition interface";
+          cap.textContent = "REAL CAPTURE — WINDOWS NATIVE RUST + TAURI V2 WORKBENCH";
+        } else {
+          tabMac.classList.add("active");
+          tabWin.classList.remove("active");
+          img.src = "assets/Fuji-Recipe-Bench-Preview.png";
+          img.alt = "Fuji Recipe Bench macOS edition interface";
+          cap.textContent = "REAL CAPTURE — MACOS NATIVE SWIFTUI WORKBENCH (2× RETINA)";
+        }
+      }
+
+      tabMac.addEventListener("click", () => showPlatform("mac"));
+      tabWin.addEventListener("click", () => showPlatform("win"));
+
+      if (isWin) {
+        cardWin.classList.add("detected");
+        showPlatform("win");
+      } else if (isMac) {
+        cardMac.classList.add("detected");
+        showPlatform("mac");
+      } else {
+        cardMac.classList.add("detected");
+      }
+
+      // 2. Live camera compatibility table filter
+      const filterInput = document.getElementById("cam-filter");
+      const rows = Array.from(document.querySelectorAll("#cam-tbody tr"));
+      filterInput.addEventListener("input", () => {
+        const q = filterInput.value.trim().toLowerCase().replace(/[-\s]/g, "");
+        rows.forEach((tr) => {
+          const hay = (tr.getAttribute("data-models") || "").replace(/[-\s]/g, "");
+          tr.style.display = !q || hay.includes(q) ? "" : "none";
+        });
+      });
+
+      // 3. Live GitHub Releases download counts & latest asset links (both repos)
+      async function fetchRepoStats(repo) {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
+            headers: { Accept: "application/vnd.github+json" }
+          });
+          if (!res.ok) return null;
+          const releases = await res.json();
+          if (!Array.isArray(releases) || releases.length === 0) return null;
+          let total = 0;
+          for (const rel of releases) {
+            for (const a of rel.assets || []) {
+              if (!a.name.endsWith(".txt")) total += Number(a.download_count || 0);
+            }
+          }
+          const latest = releases[0];
+          return { total, tag: latest.tag_name, assets: latest.assets || [] };
+        } catch {
+          return null;
+        }
+      }
+
+      Promise.all([
+        fetchRepoStats("outlawcode/fuji-recipe-bench"),
+        fetchRepoStats("outlawcode/fuji-recipe-bench-windows")
+      ]).then(([mac, win]) => {
+        let sum = 0;
+        if (mac) {
+          sum += mac.total;
+          document.getElementById("mac-ver").textContent = mac.tag;
+          document.getElementById("mac-dl-count").textContent = mac.total.toLocaleString();
+          const dmg = mac.assets.find((a) => a.name.endsWith(".dmg"));
+          if (dmg && dmg.browser_download_url) {
+            document.getElementById("btn-mac-dl").href = dmg.browser_download_url;
+          }
+        }
+        if (win) {
+          sum += win.total;
+          document.getElementById("win-ver").textContent = win.tag;
+          document.getElementById("win-dl-count").textContent = win.total.toLocaleString();
+          const setup = win.assets.find((a) => a.name.toLowerCase().includes("setup") && a.name.endsWith(".exe"));
+          if (setup && setup.browser_download_url) {
+            document.getElementById("btn-win-dl").href = setup.browser_download_url;
+          }
+        }
+        if (mac || win) {
+          document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} TOTAL DOWNLOADS`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
