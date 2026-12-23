@@ -133,3 +133,49 @@ Works over **macOS `ImageCaptureCore`** and **Windows `WPD COM`** using the exac
 - Actions: **`Open Folder…`**, **`Open Photo…`**, drag-and-drop folders or files, **Engine switcher (`Studio LUT` / `Camera RAW`)**, **`Before / After`** interactive split slider, **`Export…`** (native Save dialog), **`Batch (N)`** (native folder picker + live progress bar).
 - Filmstrip with `All / RAW / JPG` filter, `RAW`/`JPG` badges, and edited indicator dot.
 - Right inspector: Quick Apply from **`C1–CN`**, **`Collections`**, or **3-column real-photo `Library` picker**, live Fujifilm parameter sliders + `Reset`, and **`Send to C#`** / **`Save Recipe`** back to the main Workbench & Library.
+
+---
+
+## 4. Built-in In-App Auto-Updater (Shared Across macOS & Windows)
+
+Both apps check for new releases automatically ~2 seconds after launch (silent if up-to-date or offline) plus via a manual **`Check for Updates…`** menu/button action.
+
+### 4.1 Update Feed Contract (Zero Rate-Limit Primary + API Fallback)
+- **Primary URL**: `https://outlawcode.github.io/fuji-recipe-bench/releases.json` (auto-synced by GitHub Actions on every release & every 4 hours).
+- **Fallback URL**:
+  - macOS: `https://api.github.com/repos/outlawcode/fuji-recipe-bench/releases/latest`
+  - Windows: `https://api.github.com/repos/outlawcode/fuji-recipe-bench-windows/releases/latest`
+
+```json
+{
+  "generatedAt": "2026-12-23T13:00:00Z",
+  "mac": {
+    "tag": "v2.4",
+    "name": "Fuji Recipe Bench v2.4 (macOS Universal)",
+    "notes": "## What's New ...",
+    "publishedAt": "2026-12-23T12:31:48Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.4",
+    "assets": [
+      { "name": "Fuji-Recipe-Bench-2.4-Universal.dmg", "size": 5448899, "url": "https://github.com/...", "sha256": "<hex>" }
+    ]
+  },
+  "win": {
+    "tag": "v2.4.0",
+    "name": "Fuji Recipe Bench v2.4.0 (Windows)",
+    "notes": "## What's New ...",
+    "publishedAt": "2026-12-23T13:00:00Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.4.0",
+    "assets": [
+      { "name": "Fuji-Recipe-Bench-2.4.0-Windows-x64-Setup.exe", "size": 1600000, "url": "https://github.com/...", "sha256": "<hex>" }
+    ]
+  }
+}
+```
+
+### 4.2 Behavior & Security Requirements
+1. **SemVer Comparison**: Strip leading `v`, split on `.` (`"v2.4.1" > "2.4"`, `"v2.10" > "2.4"`). Ignore drafts/prereleases.
+2. **Host Allowlist & SHA-256 Verification**: Only download installers from HTTPS `github.com` or `*.githubusercontent.com`. If `sha256` is present, verify downloaded file SHA-256 before executing/installing.
+3. **UI**:
+   - Show a compact gold **`UPDATE vX.Y`** pill in the bottom bar when a newer version is available (unless user clicked **`Skip vX.Y`**, persisted in app settings; manual `Check for Updates…` ignores the skip flag).
+   - Update modal displays `currentVersion → latestVersion`, file size, release notes, live download progress bar, and actions: **`Update & Relaunch`** (macOS: mount verified `.dmg`, verify `codesign`, swap `/Applications/Fuji Recipe Bench.app` & relaunch; Windows: download `Setup.exe` to `%TEMP%`, verify SHA-256, launch installer & exit app), **`Release Page`**, **`Skip`**, **`Later`**.
+

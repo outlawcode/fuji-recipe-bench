@@ -92,6 +92,7 @@ Before connecting your Fujifilm camera via USB-C:
 - **Studio Color Engine (GPU 3D LUT):** Apply any of 1,034 recipes, Collections, or `C1–CN` slots to both RAW (`.RAF`) and JPEG photos with live Exposure EV, Film Simulation, WB & R/B Shift, Highlight/Shadow, Color, Color Chrome, FX Blue, Clarity, Sharpness, and Grain controls — plus save tuned looks back to `C1–CN` or your Library.
 - **Native Camera RAW Engine (USB-C):** When a Fujifilm camera is connected in `USB RAW CONV. / BACKUP RESTORE` mode, render compatible `.RAF` files directly on the camera's own X-Processor for authentic in-camera JPEGs.
 - **Single & Batch Export:** Export full-resolution JPEGs (preserving EXIF) for one photo or an entire folder at once.
+- **Built-In App Updates:** Automatic update notifications with one-click download & relaunch, plus manual **Fuji Recipe Bench → Check for Updates…**.
 
 ### v2.3 — Collections, Photo → Recipe & Hosted Catalog
 - **Collections & Shop Packs (`.fujipack` • `⌘K`):** Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, see real-photo thumbnails on every collection slot, edit individual slots independently, export/import `.fujipack` files between macOS and Windows, and load or send an entire pack in one click.

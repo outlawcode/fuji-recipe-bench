@@ -45,19 +45,24 @@ jobs:
                       if not a["name"].endswith(".txt"):
                           total += int(a.get("download_count", 0))
               latest = published[0]
+              assets = []
+              for a in latest.get("assets", []):
+                  digest = a.get("digest") or ""
+                  sha = digest.replace("sha256:", "") if digest.startswith("sha256:") else None
+                  assets.append({
+                      "name": a["name"],
+                      "size": a.get("size", 0),
+                      "url": a["browser_download_url"],
+                      "sha256": sha,
+                  })
               return {
                   "total": total,
                   "tag": latest["tag_name"],
+                  "name": latest.get("name") or latest["tag_name"],
+                  "notes": latest.get("body") or "",
                   "publishedAt": latest.get("published_at", ""),
                   "htmlUrl": latest.get("html_url", ""),
-                  "assets": [
-                      {
-                          "name": a["name"],
-                          "size": a.get("size", 0),
-                          "url": a["browser_download_url"],
-                      }
-                      for a in latest.get("assets", [])
-                  ],
+                  "assets": assets,
               }
 
           out = {
