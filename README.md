@@ -23,6 +23,31 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 
 ---
 
+## Supported Cameras
+
+Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP RESTORE` over USB-C (custom bank slots `C1–CN` are auto-detected on connection):
+
+| Series / Sensor | Supported Models | Custom Slots | Film Sims |
+| :--- | :--- | :---: | :---: |
+| **X-Trans VI** | X-T6 | `C1–C7` | 21 |
+| **X-Trans V** | X-E5, X-T50, X100VI, X-T5, X-H2, X-H2S | `C1–C7` | 20 |
+| **X-Trans IV** | X-T30 III | `C1–C7` | 20 |
+| **X-Trans IV** | X-M5 | `C1–C4` | 20 |
+| **X-Trans IV** | X-S20 | `C1–C4` | 19 |
+| **X-Trans IV** | X-T30 II, X-E4, X-T4 | `C1–C7` | 18 |
+| **X-Trans IV** | X-S10 | `C1–C4` | 18 |
+| **X-Trans IV** | **X100V** *(hardware-verified)*, X-Pro3 | `C1–C7` | 17 |
+| **GFX** | GFX100RF, GFX100S II, GFX100 II | `C1–C7` | 20 |
+| **GFX** | GFX50S II, GFX100S | `C1–C6` | 19 |
+
+**Notes:**
+- **Film Simulation Dial cameras (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):** Recipes are sent to the camera's `C1–CN` Custom Settings banks (not the dedicated `FS1–FS3` dial positions). Set the physical Film Simulation dial to **`C`** when shooting with your `C1–CN` recipes.
+- **Unlisted newer models:** Any Fujifilm camera supporting `USB RAW CONV. / BACKUP RESTORE` is handled via **Universal (Auto)** mode, which probes exact slot counts automatically (`C1–C16`).
+- **Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):** Not supported for direct USB recipe writing, though you can still browse all 1,000+ recipes and real sample photos in the app.
+- **Community testing:** Directly hardware-verified on **X100V**; other X-Trans IV/V/VI & GFX models use the shared Fujifilm USB PTP custom-bank protocol. If you test on another body and notice any field quirk, please open an [Issue](https://github.com/outlawcode/fuji-recipe-bench/issues).
+
+---
+
 ## Installation
 
 1. Download **`Fuji-Recipe-Bench-2.2-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
