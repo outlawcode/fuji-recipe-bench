@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-23T12:13:44Z",
+  "generatedAt": "2026-12-23T12:41:30Z",
   "mac": {
-    "total": 117,
-    "tag": "v2.3",
-    "publishedAt": "2026-12-23T11:53:32Z",
-    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.3",
+    "total": 119,
+    "tag": "v2.4",
+    "publishedAt": "2026-12-23T12:31:48Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.4",
     "assets": [
       {
-        "name": "Fuji-Recipe-Bench-2.3-Universal.dmg",
-        "size": 4734943,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.3/Fuji-Recipe-Bench-2.3-Universal.dmg"
+        "name": "Fuji-Recipe-Bench-2.4-Universal.dmg",
+        "size": 5448899,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.4/Fuji-Recipe-Bench-2.4-Universal.dmg"
       }
     ]
   },
   "win": {
-    "total": 59,
+    "total": 62,
     "tag": "v2.3.0",
     "publishedAt": "2026-12-23T12:12:52Z",
     "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.3.0",
