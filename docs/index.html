@@ -4,18 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Fuji Recipe Bench — Direct USB-C Film Recipes for Fujifilm X &amp; GFX</title>
-  <meta name="description" content="Free native macOS and Windows workbench to browse 1,000+ Fujifilm film simulation recipes with real photos and send them directly to C1–CN over USB-C." />
+  <meta name="description" content="Free macOS and Windows app to browse 1,000+ Fujifilm film recipes with real photos and send them straight to your camera's C1–CN slots over USB-C." />
   <link rel="icon" type="image/png" href="assets/AppIcon.png" />
 
   <!-- Social OpenGraph / Twitter Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fuji Recipe Bench — macOS & Windows" />
-  <meta property="og:description" content="Direct USB-C custom film recipes for Fujifilm X-Series & GFX cameras. 1,034 recipes, 630+ real camera photos, zero third-party USB drivers." />
+  <meta property="og:description" content="Send custom film recipes straight to your Fujifilm camera over USB-C. 1,034 recipes, 630+ real camera photos, free for macOS and Windows." />
   <meta property="og:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
   <meta property="og:url" content="https://outlawcode.github.io/fuji-recipe-bench/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fuji Recipe Bench — Direct USB-C Film Recipes for Fujifilm" />
-  <meta name="twitter:description" content="Free native macOS & Windows desktop app for Fujifilm X-Series & GFX custom banks (C1–CN)." />
+  <meta name="twitter:description" content="Free macOS & Windows app for Fujifilm X-Series & GFX custom recipe slots (C1–CN)." />
   <meta name="twitter:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
 
   <style>
@@ -66,7 +66,7 @@
       padding: 0 24px;
     }
 
-    /* Top Machined Aluminum Navigation Plate */
+    /* Top Bar */
     .topbar {
       position: sticky;
       top: 0;
@@ -191,7 +191,7 @@
       margin: 0 0 32px;
       font-size: 16px;
       color: var(--titanium);
-      max-width: 660px;
+      max-width: 640px;
       line-height: 1.6;
     }
 
@@ -211,7 +211,6 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      position: relative;
       transition: border-color 0.16s ease;
     }
 
@@ -378,7 +377,7 @@
 
     .platform-meta strong { color: var(--optic); font-weight: 700; }
 
-    /* EVF Viewfinder Screenshot Showcase */
+    /* Screenshot Switcher */
     .showcase-wrap {
       background: var(--graphite);
       border: 1px solid var(--hairline);
@@ -407,14 +406,14 @@
 
     .seg-switch button {
       height: 26px;
-      padding: 0 12px;
+      padding: 0 14px;
       background: var(--graphite);
       border: none;
       color: var(--titanium);
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       cursor: pointer;
     }
 
@@ -428,11 +427,10 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--steel);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
     }
 
     .showcase-frame {
-      position: relative;
       background: #08090a;
       display: flex;
       align-items: center;
@@ -479,7 +477,7 @@
       letter-spacing: -0.015em;
     }
 
-    /* Spec Plate 4-Grid */
+    /* Feature Grid */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -518,30 +516,140 @@
       line-height: 1.55;
     }
 
-    /* Camera Compatibility Table */
-    .camera-search {
+    /* Instant Camera Compatibility Checker */
+    .checker-panel {
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checker-input-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      height: 34px;
-      width: 280px;
-      max-width: 100%;
-      padding: 0 11px;
-      background: var(--graphite);
-      border: 1px solid var(--hairline);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .checker-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--chassis);
+      border: 1px solid var(--hairline-hi);
       border-radius: 3px;
     }
 
-    .camera-search input {
+    .checker-input-wrap:focus-within {
+      border-color: var(--brass);
+    }
+
+    .checker-input-wrap input {
       flex: 1;
       background: transparent;
       border: none;
       outline: none;
       color: var(--ivory);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
+    .checker-clear {
+      background: none;
+      border: none;
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chips span {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--steel);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      height: 24px;
+      padding: 0 9px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .checker-result {
+      padding: 13px 15px;
+      border-radius: 3px;
+      background: var(--chassis);
+      border: 1px solid var(--hairline);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .checker-result.visible { display: flex; }
+    .checker-result.ok { border-color: rgba(168, 189, 201, 0.5); }
+    .checker-result.partial { border-color: rgba(224, 158, 56, 0.55); }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-status {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .checker-result.ok .result-status { color: var(--optic); }
+    .checker-result.partial .result-status { color: var(--amber); }
+
+    .result-specs {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--brass);
+    }
+
+    .result-desc {
+      font-size: 12.5px;
+      color: var(--titanium);
+      margin: 0;
+    }
+
+    /* Camera Table */
     .table-wrap {
       border: 1px solid var(--hairline);
       border-radius: 4px;
@@ -749,34 +857,34 @@
   </style>
 </head>
 <body>
-  <!-- Top Machined Bar -->
+  <!-- Top Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="#">
         <img src="assets/AppIcon.png" alt="Fuji Recipe Bench" />
         <div>
           <div class="brand-title">FUJI RECIPE BENCH</div>
-          <div class="brand-sub">X-SERIES &amp; GFX • USB-C WORKBENCH</div>
+          <div class="brand-sub">FUJIFILM X-SERIES &amp; GFX</div>
         </div>
       </a>
 
       <nav class="nav-links">
         <a href="#download">Download</a>
-        <a href="#specs">Specs</a>
-        <a href="#cameras">Cameras</a>
+        <a href="#features">Features</a>
+        <a href="#cameras">Check Camera</a>
         <a href="#setup">USB Setup</a>
         <a href="#credits">Credits</a>
       </nav>
 
-      <div class="telemetry-pill" title="Combined downloads across macOS and Windows GitHub Releases">
+      <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
         <span class="led"></span>
-        <span id="total-downloads">FREE • MACOS &amp; WIN</span>
+        <span id="total-downloads">FREE • MACOS &amp; WINDOWS</span>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero + Dual Download Deck + Live Viewfinder Preview -->
+    <!-- Hero + Dual Download Deck + Preview -->
     <section class="hero" id="download">
       <div class="container">
         <div class="eyebrow">
@@ -784,23 +892,23 @@
           <span>FUJIFILM X-SERIES &amp; GFX • MACOS &amp; WINDOWS</span>
         </div>
 
-        <h1>Custom film recipes, straight to your Fujifilm over USB-C.</h1>
+        <h1>Send film recipes straight to your Fujifilm over USB-C.</h1>
         <p class="hero-lead">
-          Read, back up, and send <code class="code-inline">C1–CN</code> custom settings banks without punching values into camera menus. Includes 1,034 community recipes with 630+ real camera photographs and zero third-party USB drivers.
+          Skip clicking through camera menus. Browse 1,034 recipes with real sample photos, back up your current custom slots, and send new recipes directly to <code class="code-inline">C1–CN</code>.
         </p>
 
         <!-- Dual Platform Cards -->
         <div class="download-deck">
-          <!-- macOS Card -->
+          <!-- macOS -->
           <div class="platform-card" id="card-macos">
             <div class="platform-head">
               <div>
                 <div class="platform-name">
-                  <span>macOS Edition</span>
+                  <span>macOS</span>
                   <span class="os-tag">Your OS</span>
                 </div>
-                <div class="platform-spec" id="mac-spec">
-                  Universal (Apple Silicon &amp; Intel) • macOS 14+ • SwiftUI &amp; ImageCaptureCore
+                <div class="platform-spec">
+                  macOS 14 or later • Apple Silicon &amp; Intel • 3.4 MB
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
@@ -815,7 +923,7 @@
                 href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.2-Universal.dmg"
               >
                 <span class="shutter-ring"></span>
-                <span>Download macOS (.dmg)</span>
+                <span>Download for macOS (.dmg)</span>
               </a>
               <a
                 class="btn-machined"
@@ -828,9 +936,7 @@
             </div>
 
             <div class="alt-links">
-              <span>3.4 MB Universal Binary</span>
-              <span>•</span>
-              <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">outlawcode/fuji-recipe-bench</a>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">github.com/outlawcode/fuji-recipe-bench</a>
             </div>
 
             <div class="platform-meta">
@@ -839,16 +945,16 @@
             </div>
           </div>
 
-          <!-- Windows Card -->
+          <!-- Windows -->
           <div class="platform-card" id="card-windows">
             <div class="platform-head">
               <div>
                 <div class="platform-name">
-                  <span>Windows Edition</span>
+                  <span>Windows</span>
                   <span class="os-tag">Your OS</span>
                 </div>
-                <div class="platform-spec" id="win-spec">
-                  Windows 10 / 11 (x64) • Rust + Tauri v2 • Native Windows WPD (Zero Drivers)
+                <div class="platform-spec">
+                  Windows 10 / 11 (64-bit) • Plug &amp; play USB-C
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">
@@ -863,7 +969,7 @@
                 href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Setup.exe"
               >
                 <span class="shutter-ring"></span>
-                <span>Download Windows (.exe)</span>
+                <span>Download for Windows (.exe)</span>
               </a>
               <a
                 class="btn-machined"
@@ -874,12 +980,9 @@
             </div>
 
             <div class="alt-links">
-              <span>Also:</span>
               <a href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64.msi">.msi Installer</a>
               <span>•</span>
-              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256</a>
-              <span>•</span>
-              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">outlawcode/fuji-recipe-bench-windows</a>
+              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">github.com/outlawcode/fuji-recipe-bench-windows</a>
             </div>
 
             <div class="platform-meta">
@@ -889,97 +992,130 @@
           </div>
         </div>
 
-        <!-- Live Real-Screenshot Switcher -->
+        <!-- Clean Screenshot Switcher -->
         <div class="showcase-wrap">
           <div class="showcase-bar">
-            <div class="seg-switch" role="tablist" aria-label="Platform screenshot">
-              <button id="tab-mac" class="active" type="button">MACOS • SWIFTUI</button>
-              <button id="tab-win" type="button">WINDOWS • RUST</button>
+            <div class="seg-switch" role="tablist" aria-label="Platform preview">
+              <button id="tab-mac" class="active" type="button">macOS</button>
+              <button id="tab-win" type="button">Windows</button>
             </div>
-            <div class="showcase-caption" id="showcase-caption">
-              REAL CAPTURE — MACOS NATIVE HARDWARE WORKBENCH (2× RETINA)
-            </div>
+            <div class="showcase-caption" id="showcase-caption">macOS</div>
           </div>
           <div class="showcase-frame">
             <img
               id="showcase-img"
               src="assets/Fuji-Recipe-Bench-Preview.png"
-              alt="Fuji Recipe Bench macOS interface showing Kodak Portra 400 v2 real sample photo and tactile Fujifilm controls"
+              alt="Fuji Recipe Bench on macOS"
             />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Engineering Specs -->
-    <section class="block" id="specs">
+    <!-- Features -->
+    <section class="block" id="features">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">01 / ARCHITECTURE</div>
-            <h2>Built like a camera tool, not a cloud service.</h2>
+            <div class="section-index">01 / FEATURES</div>
+            <h2>Designed for Fujifilm photographers.</h2>
           </div>
         </div>
 
         <div class="spec-grid">
           <div class="spec-cell">
-            <div class="spec-num">01 • DIRECT USB-C PTP</div>
-            <h3>Native OS camera stack, zero driver hacks</h3>
+            <div class="spec-num">01 • DIRECT USB-C</div>
+            <h3>Plug in and send straight to C1–CN</h3>
             <p>
-              Communicates over Apple <code class="code-inline">ImageCaptureCore</code> on macOS and Microsoft <code class="code-inline">Windows Portable Devices (WPD)</code> on Windows 10/11. No Zadig, no WinUSB overrides, and 100% readback verification after every send.
+              Connect your Fujifilm camera with a regular USB-C cable — no extra drivers to install. Your camera model and exact custom slot count are detected automatically.
             </p>
           </div>
           <div class="spec-cell">
-            <div class="spec-num">02 • 1,034 RECIPES • 630+ REAL PHOTOS</div>
-            <h3>Judge recipes by real photographs</h3>
+            <div class="spec-num">02 • REAL SAMPLE PHOTOS</div>
+            <h3>1,034 recipes with real photos</h3>
             <p>
-              Browse community recipes paired with actual photos shot on Fujifilm bodies — never artificial filter approximations. Swipe horizontally on trackpad or mouse wheel to flip sample shots, or zoom up to 400% in the high-res Lightbox.
+              See actual photos shot on Fujifilm cameras before loading a recipe — never fake preview filters. Swipe sideways to flip multiple sample shots, or zoom in to inspect color and grain.
             </p>
           </div>
           <div class="spec-cell">
-            <div class="spec-num">03 • ZERO-LAG SHOOTING</div>
-            <h3>Eliminate the “STORING…” freeze</h3>
+            <div class="spec-num">03 • NO-LAG SHOOTING</div>
+            <h3>Avoid the “STORING…” delay</h3>
             <p>
-              Toggle <strong>Clean / No-Lag Random</strong> to automatically keep Clarity at <code class="code-inline">0</code> and Grain <code class="code-inline">Off</code>, avoiding the ~1-second shutter pause on X-Trans IV and V sensors.
+              Turn on <strong>Clean / No-Lag Random</strong> to keep Clarity at <code class="code-inline">0</code> and Grain <code class="code-inline">Off</code>, preventing the 1-second pause after every shot on X-Trans IV and V cameras.
             </p>
           </div>
           <div class="spec-cell">
-            <div class="spec-num">04 • SAFETY &amp; AUTO-BACKUP</div>
-            <h3>Hardware-safe registers &amp; automatic archives</h3>
+            <div class="spec-num">04 • AUTOMATIC BACKUP</div>
+            <h3>Safe by default</h3>
             <p>
-              Only writes standard PTP custom bank properties (<code class="code-inline">0xD18C–0xD1A4</code>) and refuses writes in invalid USB modes. Automatically archives your existing <code class="code-inline">C1–CN</code> (<code class="code-inline">.json</code>) and full camera settings (<code class="code-inline">.DAT</code>) before sending.
+              Before sending new recipes, the app backs up your existing <code class="code-inline">C1–CN</code> slots and full camera settings to your Documents folder. It only adjusts custom recipe settings — never camera firmware.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Supported Cameras -->
+    <!-- Instant Camera Compatibility Checker + Full Table -->
     <section class="block" id="cameras">
       <div class="container">
         <div class="section-head">
           <div>
             <div class="section-index">02 / COMPATIBILITY</div>
-            <h2>Supported Fujifilm cameras</h2>
-          </div>
-          <div class="camera-search">
-            <span style="color:var(--steel);font-family:var(--mono);font-size:11px;">/</span>
-            <input id="cam-filter" type="text" placeholder="Filter model (X-E5, X100VI, X-S20, GFX...)" />
+            <h2>Does my Fujifilm camera work?</h2>
           </div>
         </div>
 
+        <!-- Quick Instant Camera Checker -->
+        <div class="checker-panel">
+          <div class="checker-input-row">
+            <div class="checker-input-wrap">
+              <span style="color:var(--brass);font-family:var(--mono);font-size:12px;font-weight:800;">?</span>
+              <input
+                id="cam-checker-input"
+                type="text"
+                placeholder="Type your camera model (e.g. X100VI, X-E5, X-T5, X-S20, X-T3, GFX100S...)"
+                autocomplete="off"
+              />
+              <button class="checker-clear" id="cam-checker-clear" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="quick-chips">
+            <span>Quick check:</span>
+            <button class="chip-btn" type="button" data-pick="X100V">X100V</button>
+            <button class="chip-btn" type="button" data-pick="X100VI">X100VI</button>
+            <button class="chip-btn" type="button" data-pick="X-E5">X-E5</button>
+            <button class="chip-btn" type="button" data-pick="X-T5">X-T5</button>
+            <button class="chip-btn" type="button" data-pick="X-T50">X-T50</button>
+            <button class="chip-btn" type="button" data-pick="X-S20">X-S20</button>
+            <button class="chip-btn" type="button" data-pick="X-M5">X-M5</button>
+            <button class="chip-btn" type="button" data-pick="X-T4">X-T4</button>
+            <button class="chip-btn" type="button" data-pick="X-T3">X-T3</button>
+            <button class="chip-btn" type="button" data-pick="X100F">X100F</button>
+          </div>
+
+          <div class="checker-result" id="cam-checker-result">
+            <div class="result-head">
+              <span class="result-status" id="res-status"></span>
+              <span class="result-specs" id="res-specs"></span>
+            </div>
+            <p class="result-desc" id="res-desc"></p>
+          </div>
+        </div>
+
+        <!-- Full Reference Table -->
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Sensor / Series</th>
+                <th>Generation</th>
                 <th>Camera Models</th>
-                <th>Custom Banks</th>
+                <th>Custom Slots</th>
                 <th>Film Simulations</th>
               </tr>
             </thead>
             <tbody id="cam-tbody">
-              <tr data-models="x-t6 xt6 x-trans vi 2026">
+              <tr data-models="x-t6 xt6 x-trans vi">
                 <td class="mono-cell" style="color:var(--brass)">X-Trans VI</td>
                 <td>X-T6</td>
                 <td class="mono-cell">C1–C7</td>
@@ -1023,7 +1159,7 @@
               </tr>
               <tr data-models="x100v x-pro3 xpro3 x-trans iv">
                 <td class="mono-cell">X-Trans IV</td>
-                <td><strong>X100V</strong><span class="verified-tag">VERIFIED</span>, X-Pro3</td>
+                <td><strong>X100V</strong><span class="verified-tag">TESTED</span>, X-Pro3</td>
                 <td class="mono-cell">C1–C7</td>
                 <td class="mono-cell">17</td>
               </tr>
@@ -1045,16 +1181,16 @@
 
         <div class="note-box">
           <div>
-            <strong>Film Simulation Dial bodies (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):</strong> Recipes write to your camera's <code class="code-inline">C1–CN</code> Custom Settings banks (not <code class="code-inline">FS1–FS3</code>). Set the physical Film Simulation dial to <code class="code-inline">C</code> when shooting with your <code class="code-inline">C1–CN</code> banks.
+            <strong>Cameras with a Film Simulation Dial (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):</strong> Recipes are saved to your <code class="code-inline">C1–CN</code> custom settings (not <code class="code-inline">FS1–FS3</code>). Turn the Film Simulation dial to <code class="code-inline">C</code> when using your saved recipes.
           </div>
           <div>
-            <strong>Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):</strong> Direct USB bank writing is not supported on X-Trans I–III firmware, though you can still use the app as an offline-cached reference library of 1,000+ recipes and real sample photos.
+            <strong>Older cameras (X-T1, X-T2, X-T3, X100F, X-E3, X-Pro2, X-H1):</strong> USB recipe sending is not supported on X-Trans I–III bodies, but you can still use the app to browse all 1,000+ recipes and real sample photos.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- USB Setup & First Launch -->
+    <!-- USB Setup -->
     <section class="block" id="setup">
       <div class="container">
         <div class="section-head">
@@ -1067,66 +1203,66 @@
         <div class="steps-grid">
           <div class="step-card">
             <span class="step-badge">01</span>
-            <h3>Switch camera USB mode</h3>
-            <p>On your Fujifilm body, open <code class="code-inline">SET UP → CONNECTION SETTING → PC CONNECTION MODE</code> (or <code class="code-inline">Network/USB → CONNECTION MODE</code>) and select:</p>
+            <h3>Set camera USB mode</h3>
+            <p>On your camera, open <code class="code-inline">SET UP → CONNECTION SETTING → PC CONNECTION MODE</code> (or <code class="code-inline">Network/USB → CONNECTION MODE</code>) and pick:</p>
             <div class="lcd-code">USB RAW CONV. / BACKUP RESTORE</div>
           </div>
           <div class="step-card">
             <span class="step-badge">02</span>
-            <h3>Connect USB-C &amp; power on</h3>
-            <p>Plug a USB-C data cable directly into your Mac or Windows PC and turn the camera on. Quit Apple Photos, Preview, or Fujifilm X RAW Studio if they open automatically.</p>
+            <h3>Plug in USB-C &amp; turn on</h3>
+            <p>Connect your camera directly to your Mac or Windows PC and power it on. Close Apple Photos, Preview, or Fujifilm X RAW Studio if they open automatically.</p>
           </div>
           <div class="step-card">
             <span class="step-badge">03</span>
-            <h3>Scan &amp; send to C1–CN</h3>
-            <p>Click <strong>Scan</strong> (<code class="code-inline">⌘R</code> / <code class="code-inline">Ctrl+R</code>). Your model, firmware, and exact bank count are detected automatically. Pick recipes and hit <strong>Send to Camera</strong>.</p>
+            <h3>Scan &amp; send recipes</h3>
+            <p>Click <strong>Scan</strong> (<code class="code-inline">⌘R</code> on Mac / <code class="code-inline">Ctrl+R</code> on Windows). Pick your favorite recipes and click <strong>Send to Camera</strong>.</p>
           </div>
         </div>
 
         <div class="first-launch-grid">
           <div class="note-box" style="margin-top:0">
-            <div><strong>First launch on macOS (Gatekeeper):</strong></div>
-            <div>This independent build is not notarized with a paid Apple Developer ID yet. After dragging to <strong>Applications</strong>, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or run: <code class="code-inline">xattr -dr com.apple.quarantine "/Applications/Fuji Recipe Bench.app"</code></div>
+            <div><strong>First launch on macOS:</strong></div>
+            <div>Drag the app into <strong>Applications</strong>. If macOS blocks the first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</div>
           </div>
           <div class="note-box" style="margin-top:0">
-            <div><strong>First launch on Windows (SmartScreen):</strong></div>
-            <div>Because the indie installer is unsigned, Windows Defender SmartScreen may show a warning on first run. Click <strong>More info → Run anyway</strong>. Zero third-party USB drivers are installed.</div>
+            <div><strong>First launch on Windows:</strong></div>
+            <div>If Windows SmartScreen shows a warning on first launch, click <strong>More info → Run anyway</strong>.</div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer & Recipe Credits -->
+  <!-- Footer -->
   <footer id="credits">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="credits-title">RECIPE &amp; PHOTOGRAPHY CREDITS</div>
           <p style="margin:0 0 6px;">
-            All film simulation recipes and sample photographs remain the copyright of their original creators and photographers. Sample photos are loaded on demand via HTTPS from their original public hosts and are not bundled inside the app.
+            All film recipes and sample photographs belong to their original creators and photographers. Sample photos are loaded live from their original public websites and are not bundled inside the app.
           </p>
           <div class="credit-links">
             <a href="https://fujixweekly.com" target="_blank" rel="noopener">Fuji X Weekly (Ritchie Roesch) ↗</a>
-            <a href="https://film.recipes" target="_blank" rel="noopener">Film.Recipes Archive ↗</a>
+            <a href="https://film.recipes" target="_blank" rel="noopener">Film.Recipes ↗</a>
             <span style="color:var(--titanium)">OpenFuji, Reggie Ballesteros, Mike Chudley, Ant Studio &amp; community photographers</span>
           </div>
           <p style="margin:6px 0 0;font-size:11px;color:var(--steel);">
-            For attribution updates or removal requests, contact <a href="mailto:outlawcode@gmail.com" style="color:var(--optic)">outlawcode@gmail.com</a>.
+            For credit updates or removal requests, email <a href="mailto:outlawcode@gmail.com" style="color:var(--optic)">outlawcode@gmail.com</a>.
           </p>
         </div>
 
         <div>
-          <div class="credits-title">REPOSITORIES &amp; FEEDBACK</div>
+          <div class="credits-title">GITHUB &amp; FEEDBACK</div>
           <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:11.5px;">
             <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener" style="color:var(--ivory)">
-              macOS Releases &amp; Issues → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench</span>
+              macOS → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench</span>
             </a>
             <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener" style="color:var(--ivory)">
-              Windows Releases &amp; Issues → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench-windows</span>
+              Windows → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench-windows</span>
             </a>
             <a href="mailto:outlawcode@gmail.com" style="color:var(--titanium)">
-              Contact Author → outlawcode@gmail.com
+              Contact → outlawcode@gmail.com
             </a>
           </div>
         </div>
@@ -1134,14 +1270,14 @@
 
       <div class="footer-bottom">
         <span>Copyright © 2026 outlawcode. All rights reserved.</span>
-        <span>Independent utility for Fujifilm photographers. Not affiliated with FUJIFILM Corporation.</span>
+        <span>Independent app for Fujifilm photographers. Not affiliated with FUJIFILM Corporation.</span>
       </div>
     </div>
   </footer>
 
   <script>
-    // 1. Auto-detect visitor OS & highlight corresponding hardware bay + preview
     (function () {
+      // 1. OS detection & clean macOS / Windows preview switcher
       const ua = (navigator.userAgent || "").toLowerCase();
       const isWin = ua.includes("windows");
       const isMac = ua.includes("macintosh") || ua.includes("mac os x");
@@ -1157,14 +1293,14 @@
           tabWin.classList.add("active");
           tabMac.classList.remove("active");
           img.src = "assets/Fuji-Recipe-Bench-Windows-Preview.png";
-          img.alt = "Fuji Recipe Bench Windows edition interface";
-          cap.textContent = "REAL CAPTURE — WINDOWS NATIVE RUST + TAURI V2 WORKBENCH";
+          img.alt = "Fuji Recipe Bench on Windows";
+          cap.textContent = "Windows";
         } else {
           tabMac.classList.add("active");
           tabWin.classList.remove("active");
           img.src = "assets/Fuji-Recipe-Bench-Preview.png";
-          img.alt = "Fuji Recipe Bench macOS edition interface";
-          cap.textContent = "REAL CAPTURE — MACOS NATIVE SWIFTUI WORKBENCH (2× RETINA)";
+          img.alt = "Fuji Recipe Bench on macOS";
+          cap.textContent = "macOS";
         }
       }
 
@@ -1174,25 +1310,132 @@
       if (isWin) {
         cardWin.classList.add("detected");
         showPlatform("win");
-      } else if (isMac) {
-        cardMac.classList.add("detected");
-        showPlatform("mac");
       } else {
         cardMac.classList.add("detected");
+        showPlatform("mac");
       }
 
-      // 2. Live camera compatibility table filter
-      const filterInput = document.getElementById("cam-filter");
-      const rows = Array.from(document.querySelectorAll("#cam-tbody tr"));
-      filterInput.addEventListener("input", () => {
-        const q = filterInput.value.trim().toLowerCase().replace(/[-\s]/g, "");
-        rows.forEach((tr) => {
-          const hay = (tr.getAttribute("data-models") || "").replace(/[-\s]/g, "");
+      // 2. Instant Camera Compatibility Checker
+      const CAMERAS = [
+        { name: "X-T6", aliases: ["xt6"], ok: true, gen: "X-Trans VI", slots: "C1–C7", films: 21 },
+        { name: "X-T30 III", aliases: ["xt30iii", "xt303"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 20, dial: true },
+        { name: "X-E5", aliases: ["xe5"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20, dial: true },
+        { name: "GFX100RF", aliases: ["gfx100rf"], ok: true, gen: "GFX", slots: "C1–C7", films: 20, dial: true },
+        { name: "X-M5", aliases: ["xm5"], ok: true, gen: "X-Trans IV", slots: "C1–C4", films: 20, dial: true },
+        { name: "GFX100S II", aliases: ["gfx100sii", "gfx100s2"], ok: true, gen: "GFX", slots: "C1–C7", films: 20 },
+        { name: "X-T50", aliases: ["xt50"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20, dial: true },
+        { name: "X100VI", aliases: ["x100vi", "x1006"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20 },
+        { name: "GFX100 II", aliases: ["gfx100ii", "gfx1002"], ok: true, gen: "GFX", slots: "C1–C7", films: 20 },
+        { name: "X-S20", aliases: ["xs20"], ok: true, gen: "X-Trans IV", slots: "C1–C4", films: 19 },
+        { name: "X-T5", aliases: ["xt5"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20 },
+        { name: "X-H2", aliases: ["xh2"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20 },
+        { name: "X-H2S", aliases: ["xh2s"], ok: true, gen: "X-Trans V", slots: "C1–C7", films: 20 },
+        { name: "GFX50S II", aliases: ["gfx50sii", "gfx50s2"], ok: true, gen: "GFX", slots: "C1–C6", films: 19 },
+        { name: "X-T30 II", aliases: ["xt30ii", "xt302"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 18 },
+        { name: "X-E4", aliases: ["xe4"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 18 },
+        { name: "GFX100S", aliases: ["gfx100s"], ok: true, gen: "GFX", slots: "C1–C6", films: 19 },
+        { name: "X-S10", aliases: ["xs10"], ok: true, gen: "X-Trans IV", slots: "C1–C4", films: 18 },
+        { name: "X-T4", aliases: ["xt4"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 18 },
+        { name: "X100V", aliases: ["x100v"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 17, tested: true },
+        { name: "X-Pro3", aliases: ["xpro3"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 17 },
+
+        // Older / unsupported for direct USB writing
+        { name: "X-T3", aliases: ["xt3"], ok: false, gen: "X-Trans IV (Early)", reason: "X-T3 uses an earlier firmware without custom slot naming/USB bank writing." },
+        { name: "X-T30", aliases: ["xt30"], ok: false, gen: "X-Trans IV (Early)", reason: "Original X-T30 uses an earlier firmware (X-T30 II and X-T30 III are supported)." },
+        { name: "X-T2", aliases: ["xt2"], ok: false, gen: "X-Trans III" },
+        { name: "X-T1", aliases: ["xt1"], ok: false, gen: "X-Trans II" },
+        { name: "X100F", aliases: ["x100f"], ok: false, gen: "X-Trans III" },
+        { name: "X100T", aliases: ["x100t"], ok: false, gen: "X-Trans II" },
+        { name: "X100S", aliases: ["x100s"], ok: false, gen: "X-Trans II" },
+        { name: "X-E3", aliases: ["xe3"], ok: false, gen: "X-Trans III" },
+        { name: "X-E2", aliases: ["xe2", "xe2s"], ok: false, gen: "X-Trans II" },
+        { name: "X-Pro2", aliases: ["xpro2"], ok: false, gen: "X-Trans III" },
+        { name: "X-Pro1", aliases: ["xpro1"], ok: false, gen: "X-Trans I" },
+        { name: "X-H1", aliases: ["xh1"], ok: false, gen: "X-Trans III" },
+        { name: "X-T20", aliases: ["xt20"], ok: false, gen: "X-Trans III" },
+        { name: "X-T10", aliases: ["xt10"], ok: false, gen: "X-Trans II" },
+        { name: "X-T200", aliases: ["xt200"], ok: false, gen: "Bayer" },
+        { name: "X-A7", aliases: ["xa7", "xa5", "xa3"], ok: false, gen: "Bayer" },
+        { name: "GFX50S", aliases: ["gfx50s", "gfx50r"], ok: false, gen: "GFX (Gen 1)" }
+      ];
+
+      const input = document.getElementById("cam-checker-input");
+      const clearBtn = document.getElementById("cam-checker-clear");
+      const resultBox = document.getElementById("cam-checker-result");
+      const resStatus = document.getElementById("res-status");
+      const resSpecs = document.getElementById("res-specs");
+      const resDesc = document.getElementById("res-desc");
+      const tableRows = Array.from(document.querySelectorAll("#cam-tbody tr"));
+
+      function norm(str) {
+        return (str || "").toLowerCase().replace(/fujifilm|fuji/g, "").replace(/[-\s]/g, "");
+      }
+
+      function evaluateCamera(raw) {
+        const q = norm(raw);
+        clearBtn.style.display = raw.trim() ? "inline-block" : "none";
+
+        // Filter table simultaneously
+        tableRows.forEach((tr) => {
+          const hay = norm(tr.getAttribute("data-models") || "");
           tr.style.display = !q || hay.includes(q) ? "" : "none";
+        });
+
+        if (!q) {
+          resultBox.className = "checker-result";
+          return;
+        }
+
+        // Exact alias match first, then partial match
+        let hit = CAMERAS.find((c) => norm(c.name) === q || c.aliases.includes(q));
+        if (!hit && q.length >= 2) {
+          hit = CAMERAS.find((c) => norm(c.name).includes(q) || c.aliases.some((a) => a.includes(q)));
+        }
+
+        if (!hit) {
+          resultBox.className = "checker-result visible partial";
+          resStatus.textContent = `Not listed: "${raw.trim()}"`;
+          resSpecs.textContent = "Check camera USB menu";
+          resDesc.textContent =
+            "If your Fujifilm camera has 'USB RAW CONV. / BACKUP RESTORE' in its PC Connection Mode menu (X-Trans IV or newer), Universal mode should detect your slots automatically. Older X-Trans I–III bodies can still use the recipe library.";
+          return;
+        }
+
+        if (hit.ok) {
+          resultBox.className = "checker-result visible ok";
+          resStatus.textContent = hit.tested
+            ? `✓ ${hit.name} — Supported & Hardware Tested`
+            : `✓ ${hit.name} — Supported (Direct USB-C Sync)`;
+          resSpecs.textContent = `${hit.gen} • ${hit.slots} • ${hit.films} Film Simulations`;
+          resDesc.textContent = hit.dial
+            ? `Set USB mode to 'USB RAW CONV. / BACKUP RESTORE' to send recipes straight to ${hit.slots}. On ${hit.name}, turn the Film Simulation dial to 'C' when shooting with your saved recipes.`
+            : `Set USB mode to 'USB RAW CONV. / BACKUP RESTORE', connect via USB-C, and send recipes straight to ${hit.slots} with automatic backup.`;
+        } else {
+          resultBox.className = "checker-result visible partial";
+          resStatus.textContent = `${hit.name} — Recipe Library Only (No USB-C Sync)`;
+          resSpecs.textContent = hit.gen;
+          resDesc.textContent =
+            (hit.reason ? hit.reason + " " : `Direct USB custom slot writing requires X-Trans IV or newer. `) +
+            "You can still download the app for free to browse 1,000+ recipes and real sample photos and enter them manually on your camera.";
+        }
+      }
+
+      input.addEventListener("input", () => evaluateCamera(input.value));
+      clearBtn.addEventListener("click", () => {
+        input.value = "";
+        evaluateCamera("");
+        input.focus();
+      });
+
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const model = btn.getAttribute("data-pick") || "";
+          input.value = model;
+          evaluateCamera(model);
         });
       });
 
-      // 3. Live GitHub Releases download counts & latest asset links (both repos)
+      // 3. Live GitHub Releases download counts (macOS + Windows)
       async function fetchRepoStats(repo) {
         try {
           const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
@@ -1238,7 +1481,7 @@
           }
         }
         if (mac || win) {
-          document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} TOTAL DOWNLOADS`;
+          document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} DOWNLOADS`;
         }
       });
     })();
