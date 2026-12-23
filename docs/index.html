@@ -25,10 +25,10 @@
       --well: #181a1e;
       --face: #202227;
       --hairline: #272930;
-      --hairline-hi: #383b44;
+      --hairline-hi: #3a3e48;
       --ivory: #ecece8;
-      --titanium: #91959e;
-      --steel: #61656e;
+      --titanium: #a1a5ae;
+      --steel: #70747e;
       --shutter-red: #d42e25;
       --shutter-red-hi: #e23b31;
       --brass: #d8a25e;
@@ -49,19 +49,78 @@
     body {
       margin: 0;
       font-family: var(--sans);
+      font-size: 15px;
       background:
-        radial-gradient(1200px 520px at 50% -80px, rgba(255, 255, 255, 0.035), transparent 70%),
+        radial-gradient(1200px 560px at 50% -80px, rgba(255, 255, 255, 0.04), transparent 70%),
         var(--chassis);
       color: var(--ivory);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
 
+    /* Atmospheric Fujifilm Camera Silhouettes in Bottom-Left & Bottom-Right Corners */
+    .ambient-cameras {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-cam {
+      position: absolute;
+      bottom: -54px;
+      width: 470px;
+      max-width: 40vw;
+      height: auto;
+      opacity: 0.14;
+      filter: blur(2.2px) drop-shadow(0 0 42px rgba(168, 189, 201, 0.08));
+      user-select: none;
+    }
+
+    .ambient-cam-left {
+      left: -64px;
+      transform: rotate(-8deg);
+    }
+
+    .ambient-cam-right {
+      right: -64px;
+      transform: rotate(7deg);
+    }
+
+    /* Soft darkroom radial vignette behind each camera */
+    .ambient-glow-left,
+    .ambient-glow-right {
+      position: absolute;
+      bottom: -140px;
+      width: 520px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ambient-glow-left {
+      left: -120px;
+      background: radial-gradient(circle, rgba(216, 162, 94, 0.06) 0%, transparent 70%);
+    }
+
+    .ambient-glow-right {
+      right: -120px;
+      background: radial-gradient(circle, rgba(168, 189, 201, 0.065) 0%, transparent 70%);
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     .container {
       width: 100%;
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -71,54 +130,54 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 12, 13, 0.92);
+      background: rgba(11, 12, 13, 0.90);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--hairline);
     }
 
     .topbar-inner {
-      height: 58px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       display: block;
     }
 
     .brand-title {
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 900;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.1px;
       color: var(--ivory);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand-sub {
       font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 1.2px;
+      font-size: 10.5px;
+      letter-spacing: 1.1px;
       color: var(--steel);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--titanium);
     }
@@ -128,14 +187,14 @@
     .telemetry-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 28px;
-      padding: 0 10px;
+      gap: 8px;
+      height: 32px;
+      padding: 0 12px;
       background: var(--graphite);
       border: 1px solid var(--hairline);
       border-radius: 3px;
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--optic);
@@ -143,8 +202,8 @@
     }
 
     .led {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--optic);
       box-shadow: 0 0 6px rgba(168, 189, 201, 0.55);
@@ -152,65 +211,65 @@
 
     /* Hero */
     .hero {
-      padding: 58px 0 42px;
+      padding: 62px 0 46px;
       border-bottom: 1px solid var(--hairline);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.3px;
       color: var(--brass);
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .red-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--shutter-red);
       display: inline-block;
     }
 
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(30px, 4.4vw, 48px);
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.6vw, 50px);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.08;
-      max-width: 760px;
+      max-width: 780px;
       color: var(--ivory);
     }
 
     .hero-lead {
-      margin: 0 0 32px;
-      font-size: 16px;
+      margin: 0 0 34px;
+      font-size: 17.5px;
       color: var(--titanium);
-      max-width: 640px;
-      line-height: 1.6;
+      max-width: 670px;
+      line-height: 1.62;
     }
 
     /* Dual Platform Download Deck */
     .download-deck {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
+      gap: 16px;
+      margin-bottom: 38px;
     }
 
     .platform-card {
-      background: var(--graphite);
+      background: rgba(18, 19, 22, 0.92);
       border: 1px solid var(--hairline);
       border-radius: 4px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
       transition: border-color 0.16s ease;
     }
 
@@ -219,32 +278,32 @@
     }
 
     .platform-card.detected {
-      border-color: rgba(216, 162, 94, 0.55);
-      background: linear-gradient(180deg, #16171b 0%, #111215 100%);
+      border-color: rgba(216, 162, 94, 0.58);
+      background: linear-gradient(180deg, rgba(24, 25, 30, 0.96) 0%, rgba(17, 18, 21, 0.94) 100%);
     }
 
     .platform-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .platform-name {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 15px;
+      gap: 10px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .os-tag {
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 2px 6px;
+      letter-spacing: 0.7px;
+      padding: 2px 7px;
       border-radius: 2px;
       text-transform: uppercase;
       background: rgba(216, 162, 94, 0.14);
@@ -257,9 +316,9 @@
 
     .platform-spec {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--titanium);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .repo-link {
@@ -267,10 +326,10 @@
       align-items: center;
       gap: 5px;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--optic);
-      padding: 4px 8px;
+      padding: 5px 10px;
       border: 1px solid var(--hairline);
       border-radius: 3px;
       background: var(--chassis);
@@ -285,24 +344,24 @@
     .btn-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .btn-shutter {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      height: 38px;
-      padding: 0 16px 0 11px;
+      gap: 10px;
+      height: 42px;
+      padding: 0 18px 0 13px;
       background: var(--shutter-red);
       color: #fff;
       border: 1px solid var(--shutter-red-hi);
       border-radius: 3px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       white-space: nowrap;
       transition: background 0.14s ease, transform 0.1s ease;
     }
@@ -311,8 +370,8 @@
     .btn-shutter:active { transform: translateY(1px); }
 
     .shutter-ring {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.85);
       background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.4), transparent 70%);
@@ -323,14 +382,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
-      padding: 0 14px;
+      height: 42px;
+      padding: 0 15px;
       background: var(--face);
       color: var(--ivory);
       border: 1px solid var(--hairline-hi);
       border-radius: 3px;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -346,13 +405,13 @@
       gap: 10px;
       flex-wrap: wrap;
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       color: var(--titanium);
     }
 
     .alt-links a {
       color: var(--ivory);
-      opacity: 0.82;
+      opacity: 0.86;
       border-bottom: 1px dotted var(--hairline-hi);
     }
 
@@ -367,10 +426,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--hairline);
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       color: var(--steel);
       font-variant-numeric: tabular-nums;
     }
@@ -379,7 +438,7 @@
 
     /* Screenshot Switcher */
     .showcase-wrap {
-      background: var(--graphite);
+      background: rgba(18, 19, 22, 0.94);
       border: 1px solid var(--hairline);
       border-radius: 4px;
       overflow: hidden;
@@ -390,7 +449,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 11px 16px;
       background: var(--chassis);
       border-bottom: 1px solid var(--hairline);
     }
@@ -405,15 +464,15 @@
     }
 
     .seg-switch button {
-      height: 26px;
-      padding: 0 14px;
+      height: 30px;
+      padding: 0 16px;
       background: var(--graphite);
       border: none;
       color: var(--titanium);
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       cursor: pointer;
     }
 
@@ -425,9 +484,9 @@
 
     .showcase-caption {
       font-family: var(--mono);
-      font-size: 10px;
-      color: var(--steel);
-      letter-spacing: 0.6px;
+      font-size: 12px;
+      color: var(--titanium);
+      letter-spacing: 0.4px;
     }
 
     .showcase-frame {
@@ -435,7 +494,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
     .showcase-frame img {
@@ -448,7 +507,7 @@
 
     /* Sections */
     section.block {
-      padding: 54px 0;
+      padding: 60px 0;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -457,22 +516,22 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
 
     .section-index {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 1.4px;
       color: var(--brass);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     h2 {
       margin: 0;
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.015em;
     }
@@ -489,43 +548,43 @@
     }
 
     .spec-cell {
-      background: var(--graphite);
-      padding: 20px 22px;
+      background: rgba(18, 19, 22, 0.94);
+      padding: 24px 26px;
     }
 
     .spec-num {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--brass);
-      letter-spacing: 1px;
-      margin-bottom: 6px;
+      letter-spacing: 0.9px;
+      margin-bottom: 8px;
     }
 
     .spec-cell h3 {
-      margin: 0 0 6px;
-      font-size: 14.5px;
+      margin: 0 0 8px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--ivory);
     }
 
     .spec-cell p {
       margin: 0;
-      font-size: 13px;
+      font-size: 14.5px;
       color: var(--titanium);
-      line-height: 1.55;
+      line-height: 1.62;
     }
 
     /* Instant Camera Compatibility Checker */
     .checker-panel {
-      background: var(--graphite);
+      background: rgba(18, 19, 22, 0.94);
       border: 1px solid var(--hairline-hi);
       border-radius: 4px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .checker-input-row {
@@ -541,8 +600,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      height: 40px;
-      padding: 0 12px;
+      height: 44px;
+      padding: 0 14px;
       background: var(--chassis);
       border: 1px solid var(--hairline-hi);
       border-radius: 3px;
@@ -559,7 +618,7 @@
       outline: none;
       color: var(--ivory);
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
     }
 
@@ -568,7 +627,7 @@
       border: none;
       color: var(--titanium);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       cursor: pointer;
       display: none;
     }
@@ -576,26 +635,26 @@
     .quick-chips {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .quick-chips span {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       color: var(--steel);
       margin-right: 4px;
     }
 
     .chip-btn {
-      height: 24px;
-      padding: 0 9px;
+      height: 28px;
+      padding: 0 11px;
       background: var(--well);
       border: 1px solid var(--hairline);
       border-radius: 2px;
       color: var(--ivory);
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -606,18 +665,18 @@
     }
 
     .checker-result {
-      padding: 13px 15px;
+      padding: 15px 17px;
       border-radius: 3px;
       background: var(--chassis);
       border: 1px solid var(--hairline);
       display: none;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .checker-result.visible { display: flex; }
-    .checker-result.ok { border-color: rgba(168, 189, 201, 0.5); }
-    .checker-result.partial { border-color: rgba(224, 158, 56, 0.55); }
+    .checker-result.ok { border-color: rgba(168, 189, 201, 0.55); }
+    .checker-result.partial { border-color: rgba(224, 158, 56, 0.58); }
 
     .result-head {
       display: flex;
@@ -629,9 +688,9 @@
 
     .result-status {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .checker-result.ok .result-status { color: var(--optic); }
@@ -639,12 +698,12 @@
 
     .result-specs {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--brass);
     }
 
     .result-desc {
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--titanium);
       margin: 0;
     }
@@ -654,30 +713,30 @@
       border: 1px solid var(--hairline);
       border-radius: 4px;
       overflow-x: auto;
-      background: var(--graphite);
+      background: rgba(18, 19, 22, 0.94);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 14px;
     }
 
     th {
       text-align: left;
-      padding: 10px 14px;
+      padding: 12px 16px;
       background: var(--chassis);
       border-bottom: 1px solid var(--hairline);
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       color: var(--titanium);
       text-transform: uppercase;
     }
 
     td {
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-bottom: 1px solid rgba(39, 41, 48, 0.7);
       vertical-align: middle;
     }
@@ -686,17 +745,17 @@
 
     .mono-cell {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 13px;
       font-variant-numeric: tabular-nums;
     }
 
     .verified-tag {
       display: inline-block;
-      margin-left: 6px;
-      padding: 1px 5px;
+      margin-left: 7px;
+      padding: 2px 6px;
       border-radius: 2px;
       font-family: var(--mono);
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--optic);
       background: rgba(168, 189, 201, 0.12);
@@ -704,16 +763,16 @@
     }
 
     .note-box {
-      margin-top: 14px;
-      padding: 13px 16px;
-      background: var(--well);
+      margin-top: 16px;
+      padding: 15px 18px;
+      background: rgba(24, 26, 30, 0.94);
       border: 1px solid var(--hairline);
       border-radius: 4px;
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--titanium);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .note-box strong { color: var(--ivory); }
@@ -722,68 +781,68 @@
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .step-card {
-      background: var(--graphite);
+      background: rgba(18, 19, 22, 0.94);
       border: 1px solid var(--hairline);
       border-radius: 4px;
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 22px;
+      width: 32px;
+      height: 24px;
       background: var(--brass);
       color: var(--chassis);
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 900;
       border-radius: 2px;
     }
 
     .step-card h3 {
       margin: 2px 0 0;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     .step-card p {
       margin: 0;
-      font-size: 12.5px;
+      font-size: 14px;
       color: var(--titanium);
     }
 
     .lcd-code {
       display: inline-block;
       margin-top: 4px;
-      padding: 5px 8px;
+      padding: 6px 10px;
       background: var(--chassis);
       border: 1px solid var(--hairline);
       border-radius: 2px;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ivory);
     }
 
     .first-launch-grid {
-      margin-top: 14px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .code-inline {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12.5px;
       background: var(--chassis);
       border: 1px solid var(--hairline);
       padding: 2px 6px;
@@ -793,36 +852,36 @@
 
     /* Footer */
     footer {
-      padding: 40px 0 54px;
-      font-size: 12px;
+      padding: 46px 0 60px;
+      font-size: 13.5px;
       color: var(--titanium);
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 28px;
-      padding-bottom: 24px;
+      gap: 30px;
+      padding-bottom: 26px;
       border-bottom: 1px solid var(--hairline);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .credits-title {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 1px;
       color: var(--brass);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .credit-links {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin: 8px 0;
+      margin: 10px 0;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12.5px;
     }
 
     .credit-links a {
@@ -839,7 +898,7 @@
       gap: 14px;
       flex-wrap: wrap;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--steel);
     }
 
@@ -853,10 +912,106 @@
       }
       .nav-links { display: none; }
       .showcase-bar { flex-direction: column; align-items: flex-start; }
+      .ambient-cam { width: 280px; opacity: 0.09; bottom: -36px; }
     }
   </style>
 </head>
 <body>
+  <!-- Subtle Atmospheric Fujifilm Cameras in Bottom-Left & Bottom-Right Corners -->
+  <div class="ambient-cameras" aria-hidden="true">
+    <div class="ambient-glow-left"></div>
+    <div class="ambient-glow-right"></div>
+
+    <!-- Bottom-Left: Fujifilm X100V / X100VI Rangefinder Silhouette -->
+    <svg class="ambient-cam ambient-cam-left" viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top dials -->
+      <rect x="74" y="34" width="52" height="14" rx="2" fill="#2A2D34" stroke="#6B707B" stroke-width="1.5"/>
+      <rect x="330" y="28" width="58" height="20" rx="2" fill="#2A2D34" stroke="#7A808C" stroke-width="1.5"/>
+      <rect x="412" y="36" width="38" height="12" rx="2" fill="#2A2D34" stroke="#6B707B" stroke-width="1.5"/>
+      <!-- Red shutter button glint -->
+      <ellipse cx="431" cy="33" rx="10" ry="3.5" fill="#D42E25" opacity="0.9"/>
+      <!-- Machined Titanium Top Plate -->
+      <path d="M40 72 C40 56 52 48 68 48 H452 C468 48 480 56 480 72 V112 H40 V72 Z" fill="url(#topMetalL)" stroke="#7F8592" stroke-width="1.6"/>
+      <!-- Leatherette Body -->
+      <path d="M40 112 H480 V290 C480 306 468 318 452 318 H68 C52 318 40 306 40 290 V112 Z" fill="#141518" stroke="#4D515B" stroke-width="1.6"/>
+      <!-- Hybrid OVF Viewfinder Window -->
+      <rect x="86" y="64" width="54" height="36" rx="5" fill="#0B0C0E" stroke="#858B97" stroke-width="1.8"/>
+      <rect x="94" y="72" width="38" height="20" rx="2" fill="#1B2228" stroke="#5D6B75" stroke-width="1"/>
+      <!-- Flash / AF assist window -->
+      <rect x="164" y="74" width="22" height="16" rx="3" fill="#1D2025" stroke="#6A707C" stroke-width="1.2"/>
+      <!-- Engraved wordmark bar -->
+      <rect x="218" y="79" width="84" height="6" rx="1" fill="#8C919C" opacity="0.55"/>
+      <!-- OVF/EVF Selector Lever -->
+      <rect x="128" y="138" width="16" height="34" rx="8" fill="#262930" stroke="#7A808B" stroke-width="1.4"/>
+      <circle cx="136" cy="147" r="4" fill="#A8BDC9" opacity="0.6"/>
+      <!-- Fujinon 23mm f/2 Lens Barrel -->
+      <circle cx="288" cy="206" r="102" fill="#1A1C20" stroke="#888E9A" stroke-width="2"/>
+      <circle cx="288" cy="206" r="88" fill="#111215" stroke="#5E636E" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="288" cy="206" r="72" fill="#15171B" stroke="#7B818D" stroke-width="1.6"/>
+      <circle cx="288" cy="206" r="52" fill="#090B0D" stroke="#4F5560" stroke-width="1.5"/>
+      <!-- Super EBC optical glass reflections -->
+      <circle cx="288" cy="206" r="36" fill="url(#lensGlassL)" stroke="#627785" stroke-width="1.2"/>
+      <path d="M266 190 A28 28 0 0 1 304 184" stroke="#A8BDC9" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="305" cy="222" r="5" fill="#D8A25E" opacity="0.45"/>
+      <defs>
+        <linearGradient id="topMetalL" x1="40" y1="48" x2="40" y2="112" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#3E424B"/>
+          <stop offset="1" stop-color="#22252B"/>
+        </linearGradient>
+        <radialGradient id="lensGlassL" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#2A3942"/>
+          <stop offset="65%" stop-color="#0E1317"/>
+          <stop offset="100%" stop-color="#050608"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <!-- Bottom-Right: Fujifilm X-T5 / X-T6 SLR Pentaprism Silhouette -->
+    <svg class="ambient-cam ambient-cam-right" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Twin ISO & Shutter Speed Dials -->
+      <rect x="86" y="42" width="64" height="28" rx="3" fill="#2A2D34" stroke="#7C828E" stroke-width="1.5"/>
+      <rect x="356" y="42" width="64" height="28" rx="3" fill="#2A2D34" stroke="#7C828E" stroke-width="1.5"/>
+      <rect x="432" y="54" width="32" height="16" rx="2" fill="#23262C" stroke="#6E7480" stroke-width="1.4"/>
+      <ellipse cx="448" cy="51" rx="9" ry="3.2" fill="#D42E25" opacity="0.9"/>
+      <!-- Iconic Central EVF Pentaprism Hump -->
+      <path d="M186 70 L206 24 C210 16 218 12 228 12 H292 C302 12 310 16 314 24 L334 70 Z" fill="url(#prismR)" stroke="#888E9B" stroke-width="1.8"/>
+      <!-- Hot shoe plate -->
+      <rect x="234" y="18" width="52" height="8" rx="1.5" fill="#181A1E" stroke="#6B717D" stroke-width="1"/>
+      <!-- Top Plate -->
+      <path d="M46 92 C46 78 58 70 72 70 H448 C462 70 474 78 474 92 V120 H46 V92 Z" fill="url(#topMetalR)" stroke="#7F8592" stroke-width="1.6"/>
+      <!-- Leatherette Body + Sculpted Grip -->
+      <path d="M46 120 H474 V308 C474 324 462 336 446 336 H74 C58 336 46 324 46 308 V120 Z" fill="#141518" stroke="#4D515B" stroke-width="1.6"/>
+      <rect x="58" y="138" width="52" height="176" rx="12" fill="#1B1D22" stroke="#3F434C" stroke-width="1.4"/>
+      <!-- Front Command Dial -->
+      <rect x="74" y="156" width="22" height="10" rx="2" fill="#2C3038" stroke="#7F8592" stroke-width="1.2"/>
+      <!-- Large XF Prime Lens Barrel -->
+      <circle cx="260" cy="222" r="108" fill="#1A1C20" stroke="#8C929F" stroke-width="2"/>
+      <circle cx="260" cy="222" r="93" fill="#121316" stroke="#666C78" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <circle cx="260" cy="222" r="76" fill="#16181C" stroke="#7E8491" stroke-width="1.6"/>
+      <circle cx="260" cy="222" r="56" fill="#090B0D" stroke="#525864" stroke-width="1.5"/>
+      <circle cx="260" cy="222" r="40" fill="url(#lensGlassR)" stroke="#687D8B" stroke-width="1.2"/>
+      <path d="M236 204 A32 32 0 0 1 280 198" stroke="#A8BDC9" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+      <circle cx="278" cy="240" r="5.5" fill="#D8A25E" opacity="0.45"/>
+      <!-- Lens release button -->
+      <circle cx="136" cy="252" r="9" fill="#262930" stroke="#787E8A" stroke-width="1.3"/>
+      <defs>
+        <linearGradient id="prismR" x1="260" y1="12" x2="260" y2="70" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#4A4E58"/>
+          <stop offset="1" stop-color="#252830"/>
+        </linearGradient>
+        <linearGradient id="topMetalR" x1="46" y1="70" x2="46" y2="120" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#3C4049"/>
+          <stop offset="1" stop-color="#21242A"/>
+        </linearGradient>
+        <radialGradient id="lensGlassR" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#2A3942"/>
+          <stop offset="65%" stop-color="#0E1317"/>
+          <stop offset="100%" stop-color="#050608"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
   <!-- Top Bar -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -1069,7 +1224,7 @@
         <div class="checker-panel">
           <div class="checker-input-row">
             <div class="checker-input-wrap">
-              <span style="color:var(--brass);font-family:var(--mono);font-size:12px;font-weight:800;">?</span>
+              <span style="color:var(--brass);font-family:var(--mono);font-size:13px;font-weight:800;">?</span>
               <input
                 id="cam-checker-input"
                 type="text"
@@ -1247,14 +1402,14 @@
             <a href="https://film.recipes" target="_blank" rel="noopener">Film.Recipes ↗</a>
             <span style="color:var(--titanium)">OpenFuji, Reggie Ballesteros, Mike Chudley, Ant Studio &amp; community photographers</span>
           </div>
-          <p style="margin:6px 0 0;font-size:11px;color:var(--steel);">
+          <p style="margin:8px 0 0;font-size:12.5px;color:var(--steel);">
             For credit updates or removal requests, email <a href="mailto:outlawcode@gmail.com" style="color:var(--optic)">outlawcode@gmail.com</a>.
           </p>
         </div>
 
         <div>
           <div class="credits-title">GITHUB &amp; FEEDBACK</div>
-          <div style="display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:11.5px;">
+          <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:13px;">
             <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener" style="color:var(--ivory)">
               macOS → <span style="color:var(--optic)">outlawcode/fuji-recipe-bench</span>
             </a>
@@ -1277,10 +1432,8 @@
 
   <script>
     (function () {
-      // 1. OS detection & clean macOS / Windows preview switcher
       const ua = (navigator.userAgent || "").toLowerCase();
       const isWin = ua.includes("windows");
-      const isMac = ua.includes("macintosh") || ua.includes("mac os x");
       const cardMac = document.getElementById("card-macos");
       const cardWin = document.getElementById("card-windows");
       const tabMac = document.getElementById("tab-mac");
@@ -1315,7 +1468,6 @@
         showPlatform("mac");
       }
 
-      // 2. Instant Camera Compatibility Checker
       const CAMERAS = [
         { name: "X-T6", aliases: ["xt6"], ok: true, gen: "X-Trans VI", slots: "C1–C7", films: 21 },
         { name: "X-T30 III", aliases: ["xt30iii", "xt303"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 20, dial: true },
@@ -1339,7 +1491,6 @@
         { name: "X100V", aliases: ["x100v"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 17, tested: true },
         { name: "X-Pro3", aliases: ["xpro3"], ok: true, gen: "X-Trans IV", slots: "C1–C7", films: 17 },
 
-        // Older / unsupported for direct USB writing
         { name: "X-T3", aliases: ["xt3"], ok: false, gen: "X-Trans IV (Early)", reason: "X-T3 uses an earlier firmware without custom slot naming/USB bank writing." },
         { name: "X-T30", aliases: ["xt30"], ok: false, gen: "X-Trans IV (Early)", reason: "Original X-T30 uses an earlier firmware (X-T30 II and X-T30 III are supported)." },
         { name: "X-T2", aliases: ["xt2"], ok: false, gen: "X-Trans III" },
@@ -1375,7 +1526,6 @@
         const q = norm(raw);
         clearBtn.style.display = raw.trim() ? "inline-block" : "none";
 
-        // Filter table simultaneously
         tableRows.forEach((tr) => {
           const hay = norm(tr.getAttribute("data-models") || "");
           tr.style.display = !q || hay.includes(q) ? "" : "none";
@@ -1386,7 +1536,6 @@
           return;
         }
 
-        // Exact alias match first, then partial match
         let hit = CAMERAS.find((c) => norm(c.name) === q || c.aliases.includes(q));
         if (!hit && q.length >= 2) {
           hit = CAMERAS.find((c) => norm(c.name).includes(q) || c.aliases.some((a) => a.includes(q)));
@@ -1435,7 +1584,6 @@
         });
       });
 
-      // 3. Live GitHub Releases download counts (macOS + Windows)
       async function fetchRepoStats(repo) {
         try {
           const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
