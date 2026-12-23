@@ -12,7 +12,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 [![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20Edition-222428?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
 [![Website](https://img.shields.io/badge/Website-Landing%20Page-D8A25E?style=flat-square)](https://outlawcode.github.io/fuji-recipe-bench/)
 
-**[Download Fuji Recipe Bench v2.3 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.3-Universal.dmg)** — 4.5 MB Universal Binary (Apple Silicon & Intel, macOS 14+)
+**[Download Fuji Recipe Bench v2.4 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4-Universal.dmg)** — Universal Binary (Apple Silicon & Intel, macOS 14+)
 
 > **Looking for Windows or a quick camera check?** Visit the **[Landing Page](https://outlawcode.github.io/fuji-recipe-bench/)** or download the Windows 10/11 edition at **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**.
 
@@ -22,6 +22,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 
 ## Features
 
+- **Darkroom — Develop RAW (`.RAF`) & JPEG (`⌘E`):** Open a single photo or an entire shoot folder, browse on a bottom Filmstrip (`All / RAW / JPEG`), apply any of 1,034 recipes, Collections, or `C1–CN` slots, compare live with an interactive **Before / After** split slider, tune all Fujifilm recipe parameters, or switch to **Camera RAW** over USB-C to develop compatible `.RAF` files directly on your camera's X-Processor — with single & **Batch Export**.
 - **Direct USB-C Sync (`C1–CN`):** Read, compare, back up, and send custom recipe banks straight to your Fujifilm camera over USB-C with readback verification.
 - **Collections & Shop Packs (`.fujipack`):** Build custom 4–7 slot collections by camera body, shooting style, or customer shop package. Add recipes from a 3-column real-photo picker, edit each slot independently, export/import `.fujipack` files across macOS and Windows, and load or send an entire collection in one click.
 - **Photo → Recipe:** Drop an original Fujifilm JPEG, RAF, or HIF photo to read its exact in-camera settings and see whether it matches an existing catalog recipe — or drop any photo to find the closest color look and save a new custom recipe.
@@ -60,7 +61,7 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.3-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
+1. Download **`Fuji-Recipe-Bench-2.4-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
 2. Open the `.dmg` and drag **Fuji Recipe Bench.app** into **Applications**.
 3. **First launch on macOS (Gatekeeper):** Because this independent release is not notarized with a paid Apple Developer ID yet, macOS may block the first launch:
    - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to *Fuji Recipe Bench*.
@@ -85,6 +86,12 @@ Before connecting your Fujifilm camera via USB-C:
 ---
 
 ## Changelog
+
+### v2.4 — Darkroom Studio (RAW & JPEG) & Native Camera RAW Engine
+- **Darkroom (`⌘E`):** Open an entire photo folder or single/multiple `.RAF`, `.JPG`, `.HIF`, or `.PNG` files with smart `RAW+JPG` pairing, bottom Filmstrip browsing (`All / RAW / JPEG`), and interactive **Before / After** split comparison.
+- **Studio Color Engine (GPU 3D LUT):** Apply any of 1,034 recipes, Collections, or `C1–CN` slots to both RAW (`.RAF`) and JPEG photos with live Exposure EV, Film Simulation, WB & R/B Shift, Highlight/Shadow, Color, Color Chrome, FX Blue, Clarity, Sharpness, and Grain controls — plus save tuned looks back to `C1–CN` or your Library.
+- **Native Camera RAW Engine (USB-C):** When a Fujifilm camera is connected in `USB RAW CONV. / BACKUP RESTORE` mode, render compatible `.RAF` files directly on the camera's own X-Processor for authentic in-camera JPEGs.
+- **Single & Batch Export:** Export full-resolution JPEGs (preserving EXIF) for one photo or an entire folder at once.
 
 ### v2.3 — Collections, Photo → Recipe & Hosted Catalog
 - **Collections & Shop Packs (`.fujipack` • `⌘K`):** Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, see real-photo thumbnails on every collection slot, edit individual slots independently, export/import `.fujipack` files between macOS and Windows, and load or send an entire pack in one click.
