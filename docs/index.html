@@ -1464,7 +1464,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  macOS 14 or later • Apple Silicon &amp; Intel • 4.5 MB
+                  macOS 14 or later • Apple Silicon &amp; Intel • <span id="mac-size">4.5 MB</span>
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
@@ -1510,7 +1510,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  Windows 10 / 11 (64-bit) • Plug &amp; play USB-C
+                  Windows 10 / 11 (64-bit) • <span id="win-size">Plug &amp; play USB-C</span>
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">
@@ -1858,7 +1858,7 @@
           </div>
         </div>
 
-        <div class="changelog-list">
+        <div class="changelog-list" id="changelog-list">
           <article class="release-card latest">
             <div class="release-head">
               <div class="release-title-group">
@@ -2279,62 +2279,122 @@
         });
       });
 
-      async function fetchRepoStats(repo) {
-        try {
-          const res = await fetch(`https://api.github.com/repos/${repo}/releases`, {
-            headers: { Accept: "application/vnd.github+json" }
-          });
-          if (!res.ok) return null;
-          const releases = await res.json();
-          if (!Array.isArray(releases) || releases.length === 0) return null;
-          let total = 0;
-          for (const rel of releases) {
-            for (const a of rel.assets || []) {
-              if (!a.name.endsWith(".txt")) total += Number(a.download_count || 0);
-            }
-          }
-          const latest = releases[0];
-          return { total, tag: latest.tag_name, assets: latest.assets || [] };
-        } catch {
-          return null;
-        }
+      const CACHE_KEY = "fujiBenchReleasesV1";
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+
+      function fmtMB(bytes) {
+        if (!bytes || bytes <= 0) return "";
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
       }
 
-      Promise.all([
-        fetchRepoStats("outlawcode/fuji-recipe-bench"),
-        fetchRepoStats("outlawcode/fuji-recipe-bench-windows")
-      ]).then(([mac, win]) => {
+      function normalizeRepoPayload(releases) {
+        const published = (Array.isArray(releases) ? releases : []).filter((r) => !r.draft && !r.prerelease);
+        if (published.length === 0) return null;
+        let total = 0;
+        for (const rel of published) {
+          for (const a of rel.assets || []) {
+            if (!a.name.endsWith(".txt")) total += Number(a.download_count || 0);
+          }
+        }
+        const latest = published[0];
+        const assets = (latest.assets || []).map((a) => ({
+          name: a.name,
+          size: a.size,
+          url: a.browser_download_url || a.url
+        }));
+        return {
+          total,
+          tag: latest.tag_name,
+          publishedAt: latest.published_at || "",
+          htmlUrl: latest.html_url || "",
+          assets
+        };
+      }
+
+      function applyReleaseData(mac, win) {
         let sum = 0;
         if (mac) {
-          sum += mac.total;
+          sum += Number(mac.total || 0);
           document.getElementById("mac-ver").textContent = mac.tag;
-          document.getElementById("mac-dl-count").textContent = mac.total.toLocaleString();
-          const dmg = mac.assets.find((a) => a.name.endsWith(".dmg"));
-          if (dmg && dmg.browser_download_url) {
-            document.getElementById("btn-mac-dl").href = dmg.browser_download_url;
+          document.getElementById("mac-dl-count").textContent = Number(mac.total || 0).toLocaleString();
+          const dmg = (mac.assets || []).find((a) => a.name.toLowerCase().endsWith(".dmg"));
+          if (dmg && dmg.url) {
+            document.getElementById("btn-mac-dl").href = dmg.url;
+            const sz = fmtMB(dmg.size);
+            if (sz) document.getElementById("mac-size").textContent = sz;
           }
         }
         if (win) {
-          sum += win.total;
+          sum += Number(win.total || 0);
           document.getElementById("win-ver").textContent = win.tag;
-          document.getElementById("win-dl-count").textContent = win.total.toLocaleString();
-          const setup = win.assets.find((a) => a.name.toLowerCase().includes("setup") && a.name.endsWith(".exe"));
-          if (setup && setup.browser_download_url) {
-            document.getElementById("btn-win-dl").href = setup.browser_download_url;
+          document.getElementById("win-dl-count").textContent = Number(win.total || 0).toLocaleString();
+          const setup = (win.assets || []).find((a) => a.name.toLowerCase().includes("setup") && a.name.toLowerCase().endsWith(".exe"));
+          if (setup && setup.url) {
+            document.getElementById("btn-win-dl").href = setup.url;
+            const sz = fmtMB(setup.size);
+            if (sz) document.getElementById("win-size").textContent = `${sz} • Plug & play USB-C`;
           }
-          const portable = win.assets.find((a) => a.name.toLowerCase().includes("portable") && a.name.endsWith(".exe"));
-          if (portable && portable.browser_download_url) {
-            document.getElementById("btn-win-portable").href = portable.browser_download_url;
+          const portable = (win.assets || []).find((a) => a.name.toLowerCase().includes("portable") && a.name.toLowerCase().endsWith(".exe"));
+          if (portable && portable.url) {
+            document.getElementById("btn-win-portable").href = portable.url;
           }
-          const msi = win.assets.find((a) => a.name.toLowerCase().endsWith(".msi"));
-          if (msi && msi.browser_download_url) {
-            document.getElementById("btn-win-msi").href = msi.browser_download_url;
+          const msi = (win.assets || []).find((a) => a.name.toLowerCase().endsWith(".msi"));
+          if (msi && msi.url) {
+            document.getElementById("btn-win-msi").href = msi.url;
           }
         }
         if (mac || win) {
           document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} DOWNLOADS`;
         }
-      });
+      }
+
+      async function fetchRepoStats(repo) {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
+            headers: { Accept: "application/vnd.github+json" }
+          });
+          if (!res.ok) return null;
+          return normalizeRepoPayload(await res.json());
+        } catch {
+          return null;
+        }
+      }
+
+      // Layer 1: Instant rate-limit-free snapshot (synced automatically by GitHub Actions)
+      fetch("releases.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((snap) => {
+          if (snap && (snap.mac || snap.win)) {
+            applyReleaseData(snap.mac, snap.win);
+          }
+        })
+        .catch(() => {});
+
+      // Layer 2: Live GitHub Releases API refresh (5-minute localStorage cache)
+      (function syncLiveReleases() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (cached && Date.now() - cached.ts < CACHE_TTL_MS && (cached.mac || cached.win)) {
+              applyReleaseData(cached.mac, cached.win);
+              return;
+            }
+          }
+        } catch {}
+
+        Promise.all([
+          fetchRepoStats("outlawcode/fuji-recipe-bench"),
+          fetchRepoStats("outlawcode/fuji-recipe-bench-windows")
+        ]).then(([mac, win]) => {
+          if (mac || win) {
+            applyReleaseData(mac, win);
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), mac, win }));
+            } catch {}
+          }
+        });
+      })();
     })();
   </script>
 </body>

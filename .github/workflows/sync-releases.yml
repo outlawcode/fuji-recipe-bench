@@ -1,0 +1,81 @@
+name: Sync Latest macOS & Windows Releases
+
+on:
+  release:
+    types: [published, edited]
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest releases for macOS & Windows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "User-Agent": "fuji-recipe-bench-sync"
+          }
+
+          def fetch_repo(repo):
+              req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases?per_page=15", headers=headers)
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  releases = json.loads(resp.read().decode("utf-8"))
+              published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
+              if not published:
+                  return None
+              total = 0
+              for rel in published:
+                  for a in rel.get("assets", []):
+                      if not a["name"].endswith(".txt"):
+                          total += int(a.get("download_count", 0))
+              latest = published[0]
+              return {
+                  "total": total,
+                  "tag": latest["tag_name"],
+                  "publishedAt": latest.get("published_at", ""),
+                  "htmlUrl": latest.get("html_url", ""),
+                  "assets": [
+                      {
+                          "name": a["name"],
+                          "size": a.get("size", 0),
+                          "url": a["browser_download_url"],
+                      }
+                      for a in latest.get("assets", [])
+                  ],
+              }
+
+          out = {
+              "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "mac": fetch_repo("outlawcode/fuji-recipe-bench"),
+              "win": fetch_repo("outlawcode/fuji-recipe-bench-windows"),
+          }
+          with open("docs/releases.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=2)
+          print("Synced:", out["mac"]["tag"] if out["mac"] else None, out["win"]["tag"] if out["win"] else None)
+          PY
+
+      - name: Commit updated docs/releases.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet docs/releases.json; then
+            git add docs/releases.json
+            git commit -m "Auto-sync latest macOS & Windows release metadata"
+            git push
+          else
+            echo "No release metadata changes."
+          fi

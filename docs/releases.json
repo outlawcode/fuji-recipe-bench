@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-23T12:13:44Z",
+  "mac": {
+    "total": 117,
+    "tag": "v2.3",
+    "publishedAt": "2026-12-23T11:53:32Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.3",
+    "assets": [
+      {
+        "name": "Fuji-Recipe-Bench-2.3-Universal.dmg",
+        "size": 4734943,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.3/Fuji-Recipe-Bench-2.3-Universal.dmg"
+      }
+    ]
+  },
+  "win": {
+    "total": 59,
+    "tag": "v2.3.0",
+    "publishedAt": "2026-12-23T12:12:52Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.3.0",
+    "assets": [
+      {
+        "name": "Fuji-Recipe-Bench-2.3.0-Windows-x64-Portable.exe",
+        "size": 6305280,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.3.0/Fuji-Recipe-Bench-2.3.0-Windows-x64-Portable.exe"
+      },
+      {
+        "name": "Fuji-Recipe-Bench-2.3.0-Windows-x64-Setup.exe",
+        "size": 2121409,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.3.0/Fuji-Recipe-Bench-2.3.0-Windows-x64-Setup.exe"
+      },
+      {
+        "name": "Fuji-Recipe-Bench-2.3.0-Windows-x64.msi",
+        "size": 3026944,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.3.0/Fuji-Recipe-Bench-2.3.0-Windows-x64.msi"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 339,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.3.0/SHA256SUMS.txt"
+      }
+    ]
+  }
+}
