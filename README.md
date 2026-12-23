@@ -1,12 +1,19 @@
+<p>
+  <img src="AppIcon.png" width="76" alt="Fuji Recipe Bench Icon" />
+</p>
+
 # Fuji Recipe Bench
 
 Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on macOS.
 
 [![Downloads](https://img.shields.io/github/downloads/outlawcode/fuji-recipe-bench/total?style=flat-square&color=D42E25&label=Downloads)](https://github.com/outlawcode/fuji-recipe-bench/releases)
 [![Latest Release](https://img.shields.io/github/v/release/outlawcode/fuji-recipe-bench?style=flat-square&color=222428&label=Version)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest)
-![Platform](https://img.shields.io/badge/macOS-14%2B%20Universal%20(Apple%20Silicon%20%26%20Intel)-595C63?style=flat-square)
+![Platform](https://img.shields.io/badge/macOS-14%2B%20Universal%20(Apple%20Silicon%20%26%20Intel)-595C63?style=flat-square&logo=apple&logoColor=white)
+[![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20x64%20Edition-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
 
 **[Download Fuji Recipe Bench v2.2 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.2-Universal.dmg)** — 3.4 MB Universal Binary (Apple Silicon & Intel)
+
+> **Looking for Windows?** Download the native Windows 10/11 x64 edition (Zero USB drivers): **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**
 
 ![Fuji Recipe Bench Preview](Fuji-Recipe-Bench-Preview.png)
 
