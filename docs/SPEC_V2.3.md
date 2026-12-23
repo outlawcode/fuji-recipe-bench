@@ -122,6 +122,7 @@ File extension: `.fujipack` (UTF-8 JSON). Storage folder:
 1. **Create / Edit / Delete Collection**:
    - Fields: Name, Shop / Author Name, Target Camera Body (auto-sets `slotCount`: 4 / 6 / 7), Description, Contact/URL, Tags.
    - Changing Target Camera Body adapts `slotCount` and clamps unsupported Film Simulations with a clear notice.
+   - **Delete Confirmation Required**: Every destructive delete action (deleting a collection or removing a recipe slot from a collection) MUST display a confirmation modal naming the item before deleting.
 2. **Independent Slot Editing (Clone-on-Add)**:
    - Adding a recipe from the Library, current Workbench slot, or Photo Analyzer creates an **independent copy** inside the collection.
    - Users can edit `customName`, `notes`, and every `RecipeSettings` parameter (Film Sim, DR, Grain, Color Chrome, FX Blue, WB, R/B Shift, Highlight, Shadow, Color, Sharpness, High ISO NR, Clarity) directly inside the collection without mutating the library recipe.

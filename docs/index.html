@@ -631,14 +631,16 @@
       filter: brightness(0.86);
     }
 
-    .carousel-slide[data-pos="-2"] {
+    .carousel-slide[data-pos="-2"],
+    .carousel-slide[data-pos="-3"] {
       transform: translate3d(-188%, 0, 0) scale(0.76);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
     }
 
-    .carousel-slide[data-pos="2"] {
+    .carousel-slide[data-pos="2"],
+    .carousel-slide[data-pos="3"] {
       transform: translate3d(188%, 0, 0) scale(0.76);
       opacity: 0;
       pointer-events: none;
@@ -1136,6 +1138,112 @@
       color: var(--ivory);
     }
 
+    /* Changelog */
+    .changelog-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .release-card {
+      background: rgba(18, 19, 22, 0.94);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 22px 24px;
+    }
+
+    .release-card.latest {
+      border-color: rgba(216, 162, 94, 0.45);
+    }
+
+    .release-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .release-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .release-badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 2px;
+      background: var(--shutter-red);
+      color: #fff;
+    }
+
+    .release-card:not(.latest) .release-badge {
+      background: var(--face);
+      color: var(--ivory);
+      border: 1px solid var(--hairline-hi);
+    }
+
+    .release-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .release-platforms {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--optic);
+      padding: 2px 7px;
+      border: 1px solid rgba(168, 189, 201, 0.3);
+      border-radius: 2px;
+      background: rgba(168, 189, 201, 0.08);
+    }
+
+    .release-date {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--steel);
+    }
+
+    .release-notes {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.5px;
+      color: var(--titanium);
+    }
+
+    .release-notes li {
+      position: relative;
+      padding-left: 18px;
+      line-height: 1.55;
+    }
+
+    .release-notes li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--brass);
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .release-notes strong {
+      color: var(--ivory);
+    }
+
     /* Footer */
     footer {
       padding: 46px 0 60px;
@@ -1320,6 +1428,7 @@
         <a href="#features">Features</a>
         <a href="#cameras">Check Camera</a>
         <a href="#setup">USB Setup</a>
+        <a href="#changelog">Changelog</a>
         <a href="#credits">Credits</a>
       </nav>
 
@@ -1355,7 +1464,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  macOS 14 or later • Apple Silicon &amp; Intel • 3.4 MB
+                  macOS 14 or later • Apple Silicon &amp; Intel • 4.5 MB
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
@@ -1367,7 +1476,7 @@
               <a
                 class="btn-shutter"
                 id="btn-mac-dl"
-                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.2-Universal.dmg"
+                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.3-Universal.dmg"
               >
                 <span class="shutter-ring"></span>
                 <span>Download for macOS (.dmg)</span>
@@ -1387,7 +1496,7 @@
             </div>
 
             <div class="platform-meta">
-              <span>VERSION <strong id="mac-ver">v2.2</strong></span>
+              <span>VERSION <strong id="mac-ver">v2.3</strong></span>
               <span>DOWNLOADS <strong id="mac-dl-count">—</strong></span>
             </div>
           </div>
@@ -1413,27 +1522,28 @@
               <a
                 class="btn-shutter"
                 id="btn-win-dl"
-                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Setup.exe"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest"
               >
                 <span class="shutter-ring"></span>
                 <span>Download for Windows (.exe)</span>
               </a>
               <a
                 class="btn-machined"
-                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Portable.exe"
+                id="btn-win-portable"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest"
               >
                 Portable .exe
               </a>
             </div>
 
             <div class="alt-links">
-              <a href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64.msi">.msi Installer</a>
+              <a id="btn-win-msi" href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest">.msi Installer</a>
               <span>•</span>
               <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">github.com/outlawcode/fuji-recipe-bench-windows</a>
             </div>
 
             <div class="platform-meta">
-              <span>VERSION <strong id="win-ver">v2.2.0</strong></span>
+              <span>VERSION <strong id="win-ver">Latest</strong></span>
               <span>DOWNLOADS <strong id="win-dl-count">—</strong></span>
             </div>
           </div>
@@ -1444,13 +1554,15 @@
           <div class="showcase-bar">
             <div class="seg-switch" role="tablist" aria-label="App screenshots">
               <button class="slide-tab active" data-slide="0" type="button" role="tab" aria-selected="true">Main</button>
-              <button class="slide-tab" data-slide="1" type="button" role="tab" aria-selected="false">Recipe Library</button>
-              <button class="slide-tab" data-slide="2" type="button" role="tab" aria-selected="false">Initial Setup</button>
-              <button class="slide-tab" data-slide="3" type="button" role="tab" aria-selected="false">Help</button>
-              <button class="slide-tab" data-slide="4" type="button" role="tab" aria-selected="false">Windows</button>
+              <button class="slide-tab" data-slide="1" type="button" role="tab" aria-selected="false">Library</button>
+              <button class="slide-tab" data-slide="2" type="button" role="tab" aria-selected="false">Collections</button>
+              <button class="slide-tab" data-slide="3" type="button" role="tab" aria-selected="false">Photo → Recipe</button>
+              <button class="slide-tab" data-slide="4" type="button" role="tab" aria-selected="false">Setup</button>
+              <button class="slide-tab" data-slide="5" type="button" role="tab" aria-selected="false">Help</button>
+              <button class="slide-tab" data-slide="6" type="button" role="tab" aria-selected="false">Windows</button>
             </div>
             <div class="showcase-tools">
-              <div class="slide-counter"><strong id="slide-idx">01</strong> / 05</div>
+              <div class="slide-counter"><strong id="slide-idx">01</strong> / 07</div>
               <button class="btn-zoom" id="btn-slide-zoom" type="button" title="View full screen">Zoom</button>
             </div>
           </div>
@@ -1465,12 +1577,18 @@
                 <img src="assets/slide-library.jpg" alt="Fuji Recipe Bench Recipe Library showing real Fujifilm sample photos" />
               </div>
               <div class="carousel-slide" data-index="2" data-pos="2">
+                <img src="assets/slide-collections.jpg" alt="Fuji Recipe Bench Collections and Shop Packs manager" />
+              </div>
+              <div class="carousel-slide" data-index="3" data-pos="3">
+                <img src="assets/slide-analyzer.jpg" alt="Fuji Recipe Bench Photo to Recipe analyzer" />
+              </div>
+              <div class="carousel-slide" data-index="4" data-pos="-3">
                 <img src="assets/slide-setup.jpg" alt="Fuji Recipe Bench Initial Setup modal for selecting camera body and USB mode" />
               </div>
-              <div class="carousel-slide" data-index="3" data-pos="-2">
+              <div class="carousel-slide" data-index="5" data-pos="-2">
                 <img src="assets/slide-help.jpg" alt="Fuji Recipe Bench Quick Manual and USB setup guide" />
               </div>
-              <div class="carousel-slide" data-index="4" data-pos="-1">
+              <div class="carousel-slide" data-index="6" data-pos="-1">
                 <img src="assets/Fuji-Recipe-Bench-Windows-Preview.png" alt="Fuji Recipe Bench on Windows 10 and 11" />
               </div>
             </div>
@@ -1484,10 +1602,12 @@
             </p>
             <div class="carousel-pips" aria-label="Slide selector">
               <button class="carousel-pip active" data-slide="0" type="button" aria-label="Slide 1: Main"></button>
-              <button class="carousel-pip" data-slide="1" type="button" aria-label="Slide 2: Recipe Library"></button>
-              <button class="carousel-pip" data-slide="2" type="button" aria-label="Slide 3: Initial Setup"></button>
-              <button class="carousel-pip" data-slide="3" type="button" aria-label="Slide 4: Help"></button>
-              <button class="carousel-pip" data-slide="4" type="button" aria-label="Slide 5: Windows"></button>
+              <button class="carousel-pip" data-slide="1" type="button" aria-label="Slide 2: Library"></button>
+              <button class="carousel-pip" data-slide="2" type="button" aria-label="Slide 3: Collections"></button>
+              <button class="carousel-pip" data-slide="3" type="button" aria-label="Slide 4: Photo to Recipe"></button>
+              <button class="carousel-pip" data-slide="4" type="button" aria-label="Slide 5: Setup"></button>
+              <button class="carousel-pip" data-slide="5" type="button" aria-label="Slide 6: Help"></button>
+              <button class="carousel-pip" data-slide="6" type="button" aria-label="Slide 7: Windows"></button>
             </div>
           </div>
         </div>
@@ -1520,14 +1640,28 @@
             </p>
           </div>
           <div class="spec-cell">
-            <div class="spec-num">03 • NO-LAG SHOOTING</div>
+            <div class="spec-num">03 • COLLECTIONS &amp; SHOP PACKS</div>
+            <h3>Save themed banks &amp; portable .fujipack files</h3>
+            <p>
+              Organize custom 4–7 slot collections by camera model, shooting style, or customer shop package. Edit each slot independently, share <code class="code-inline">.fujipack</code> files across macOS and Windows, and install a full pack in one click.
+            </p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">04 • PHOTO → RECIPE</div>
+            <h3>Extract or match recipes from any photo</h3>
+            <p>
+              Drop an original Fujifilm JPEG, RAF, or HIF photo to read its exact in-camera settings and check if it matches an existing recipe — or drop any photo to find the closest color look and save a new recipe.
+            </p>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-num">05 • NO-LAG SHOOTING</div>
             <h3>Avoid the “STORING…” delay</h3>
             <p>
               Turn on <strong>Clean / No-Lag Random</strong> to keep Clarity at <code class="code-inline">0</code> and Grain <code class="code-inline">Off</code>, preventing the 1-second pause after every shot on X-Trans IV and V cameras.
             </p>
           </div>
           <div class="spec-cell">
-            <div class="spec-num">04 • AUTOMATIC BACKUP</div>
+            <div class="spec-num">06 • AUTOMATIC BACKUP</div>
             <h3>Safe by default</h3>
             <p>
               Before sending new recipes, the app backs up your existing <code class="code-inline">C1–CN</code> slots and full camera settings to your Documents folder. It only adjusts custom recipe settings — never camera firmware.
@@ -1713,6 +1847,53 @@
         </div>
       </div>
     </section>
+
+    <!-- Changelog -->
+    <section class="block" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">04 / CHANGELOG</div>
+            <h2>What’s new</h2>
+          </div>
+        </div>
+
+        <div class="changelog-list">
+          <article class="release-card latest">
+            <div class="release-head">
+              <div class="release-title-group">
+                <span class="release-badge">v2.3</span>
+                <span class="release-title">Collections, Photo → Recipe &amp; Faster Catalog</span>
+                <span class="release-platforms">macOS &amp; Windows</span>
+              </div>
+              <span class="release-date">December 2026</span>
+            </div>
+            <ul class="release-notes">
+              <li><strong>Collections &amp; Shop Packs (<code class="code-inline">.fujipack</code>):</strong> Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, edit individual slots independently, export/import between macOS and Windows, and load or send an entire pack in one click.</li>
+              <li><strong>Photo → Recipe Analyzer:</strong> Drag and drop any Fujifilm JPEG, RAF, or HIF photo to extract its exact in-camera settings and see if it matches an existing catalog recipe — or drop any photo to match its color tone and save a brand new recipe.</li>
+              <li><strong>Hosted Recipe Catalog &amp; Fast Sample Photos:</strong> Recipe library and 1,580 sample photos now load reliably from our dedicated catalog with automatic fallback, plus starter Featured Packs ready out of the box.</li>
+              <li><strong>Refined Top-Bar &amp; Safety Polish:</strong> Moved <strong>Library</strong>, <strong>Collections</strong>, and <strong>Photo → Recipe</strong> to the top bar beside the camera selector, added confirmation dialogs on all delete actions, and updated the built-in Help manual.</li>
+            </ul>
+          </article>
+
+          <article class="release-card">
+            <div class="release-head">
+              <div class="release-title-group">
+                <span class="release-badge">v2.2</span>
+                <span class="release-title">Universal macOS &amp; Windows Launch</span>
+                <span class="release-platforms">macOS &amp; Windows</span>
+              </div>
+              <span class="release-date">December 2026</span>
+            </div>
+            <ul class="release-notes">
+              <li><strong>Direct USB-C Sync (<code class="code-inline">C1–CN</code>):</strong> Read, compare, back up, and send custom film recipes straight to 21 Fujifilm X-Series &amp; GFX cameras with automatic slot detection.</li>
+              <li><strong>1,034 Community Recipes &amp; 632 Real Photos:</strong> Horizontal swipe between multiple sample shots, inline zoom &amp; fullscreen Lightbox, and <strong>Clean / No-Lag Random</strong> mode to prevent the “STORING…” delay.</li>
+              <li><strong>Tactile Fujifilm Controls:</strong> Rotary Custom Bank and Highlight/Shadow dials, 8-way Focus Lever joystick for White Balance Shift, knurled command thumbwheels, and First-Run Camera Setup guide.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -1791,6 +1972,18 @@
           alt: "Fuji Recipe Bench Recipe Library"
         },
         {
+          title: "Collections & Shop Packs",
+          desc: "Organize themed C1–CN collections by camera model, edit each slot independently, share .fujipack files, and install in one click.",
+          src: "assets/slide-collections.jpg",
+          alt: "Fuji Recipe Bench Collections and Shop Packs"
+        },
+        {
+          title: "Photo → Recipe",
+          desc: "Drop any Fujifilm JPEG, RAF, or HIF to extract its exact recipe — or drop any photo to find matching color looks and create a new recipe.",
+          src: "assets/slide-analyzer.jpg",
+          alt: "Fuji Recipe Bench Photo to Recipe analyzer"
+        },
+        {
           title: "Initial Setup",
           desc: "Choose your Fujifilm camera body and follow the quick 3-step USB-C checklist on first launch.",
           src: "assets/slide-setup.jpg",
@@ -1798,7 +1991,7 @@
         },
         {
           title: "Help & USB Manual",
-          desc: "Built-in USB connection guide, keyboard shortcuts, safety notes, and recipe & photography credits.",
+          desc: "Built-in USB connection guide, Collections & Photo → Recipe handbook, shortcuts, and photography credits.",
           src: "assets/slide-help.jpg",
           alt: "Fuji Recipe Bench Help manual"
         },
@@ -1822,7 +2015,7 @@
       const lightboxLabel = document.getElementById("lightbox-label");
 
       const N = SLIDES.length;
-      let activeIndex = isWin ? 4 : 0;
+      let activeIndex = isWin ? (N - 1) : 0;
       const prevPos = new Array(N).fill(0);
 
       function relPos(i, active) {
@@ -2128,6 +2321,14 @@
           const setup = win.assets.find((a) => a.name.toLowerCase().includes("setup") && a.name.endsWith(".exe"));
           if (setup && setup.browser_download_url) {
             document.getElementById("btn-win-dl").href = setup.browser_download_url;
+          }
+          const portable = win.assets.find((a) => a.name.toLowerCase().includes("portable") && a.name.endsWith(".exe"));
+          if (portable && portable.browser_download_url) {
+            document.getElementById("btn-win-portable").href = portable.browser_download_url;
+          }
+          const msi = win.assets.find((a) => a.name.toLowerCase().endsWith(".msi"));
+          if (msi && msi.browser_download_url) {
+            document.getElementById("btn-win-msi").href = msi.browser_download_url;
           }
         }
         if (mac || win) {

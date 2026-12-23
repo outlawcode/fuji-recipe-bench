@@ -2,18 +2,19 @@
   <img src="AppIcon.png" width="76" alt="Fuji Recipe Bench Icon" />
 </p>
 
-# Fuji Recipe Bench
+# Fuji Recipe Bench (macOS)
 
 Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on macOS.
 
 [![Downloads](https://img.shields.io/github/downloads/outlawcode/fuji-recipe-bench/total?style=flat-square&color=D42E25&label=Downloads)](https://github.com/outlawcode/fuji-recipe-bench/releases)
 [![Latest Release](https://img.shields.io/github/v/release/outlawcode/fuji-recipe-bench?style=flat-square&color=222428&label=Version)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest)
-![Platform](https://img.shields.io/badge/macOS-14%2B%20Universal%20(Apple%20Silicon%20%26%20Intel)-595C63?style=flat-square&logo=apple&logoColor=white)
-[![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20x64%20Edition-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
+![Platform](https://img.shields.io/badge/macOS-14%2B%20Universal-595C63?style=flat-square&logo=apple&logoColor=white)
+[![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20Edition-222428?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
+[![Website](https://img.shields.io/badge/Website-Landing%20Page-D8A25E?style=flat-square)](https://outlawcode.github.io/fuji-recipe-bench/)
 
-**[Download Fuji Recipe Bench v2.2 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.2-Universal.dmg)** — 3.4 MB Universal Binary (Apple Silicon & Intel)
+**[Download Fuji Recipe Bench v2.3 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.3-Universal.dmg)** — 4.5 MB Universal Binary (Apple Silicon & Intel, macOS 14+)
 
-> **Looking for Windows?** Download the native Windows 10/11 x64 edition (Zero USB drivers): **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**
+> **Looking for Windows or a quick camera check?** Visit the **[Landing Page](https://outlawcode.github.io/fuji-recipe-bench/)** or download the Windows 10/11 edition at **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**.
 
 ![Fuji Recipe Bench Preview](Fuji-Recipe-Bench-Preview.png)
 
@@ -21,12 +22,14 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 
 ## Features
 
-- **Direct USB-C Sync (`C1–CN`):** Read, compare, back up, and send custom recipe banks directly to your Fujifilm camera over USB PTP (`ImageCaptureCore`) with 100% readback verification.
-- **Universal Fujifilm Support:** Supports X-Trans IV, V, VI & GFX cameras (from X-Pro3 & X100V up to X100VI, X-T5, X-T6, X-S20, X-M5, and GFX bodies), automatically adapting slot counts (`C1–C4`, `C1–C6`, `C1–C7`, or higher) and supported Film Simulations.
-- **1,000+ Community Recipes & Real Sample Photos:** Browse 1,034 recipes including 630+ entries with real photographs shot on Fujifilm cameras. Swipe horizontally on trackpad/mouse to flip multiple sample shots, or zoom in with pinch, double-click, or the high-res Lightbox.
+- **Direct USB-C Sync (`C1–CN`):** Read, compare, back up, and send custom recipe banks straight to your Fujifilm camera over USB-C with readback verification.
+- **Collections & Shop Packs (`.fujipack`):** Build custom 4–7 slot collections by camera body, shooting style, or customer shop package. Add recipes from a 3-column real-photo picker, edit each slot independently, export/import `.fujipack` files across macOS and Windows, and load or send an entire collection in one click.
+- **Photo → Recipe:** Drop an original Fujifilm JPEG, RAF, or HIF photo to read its exact in-camera settings and see whether it matches an existing catalog recipe — or drop any photo to find the closest color look and save a new custom recipe.
+- **1,034 Community Recipes & Real Sample Photos:** Browse 1,034 recipes including 632 entries with real photographs shot on Fujifilm cameras. Swipe horizontally on trackpad/mouse to flip multiple sample shots, or zoom in with pinch, double-click, or the full-screen Lightbox.
+- **Universal Fujifilm Support:** Supports X-Trans IV, V, VI & GFX cameras (from X-Pro3 & X100V up to X100VI, X-T5, X-T6, X-E5, X-S20, X-M5, and GFX bodies), automatically adapting slot counts (`C1–C4`, `C1–C6`, `C1–C7`) and supported Film Simulations.
 - **Zero-Lag Filter (`Clean / No-Lag Random`):** Optional filter keeps Grain Off and Clarity at `0` to prevent the ~1-second *"STORING…"* pause on X-Trans IV/V bodies.
 - **Tactile Hardware Controls:** Rotary Custom Bank & Highlight/Shadow dials, 8-way Focus Lever joystick for White Balance Shift (`R / B`), knurled command thumbwheels, and haptic feedback.
-- **Automatic Backups:** Automatically archives your existing `C1–CN` banks (`.json`) and full camera settings (`.DAT`) to `~/Documents/FujiX100VStudio/Backups/` before sending changes.
+- **Automatic Backups:** Archives your existing `C1–CN` banks (`.json`) and full camera settings (`.DAT`) to `~/Documents/FujiX100VStudio/Backups/` before sending changes.
 
 ---
 
@@ -48,16 +51,16 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 | **GFX** | GFX50S II, GFX100S | `C1–C6` | 19 |
 
 **Notes:**
-- **Film Simulation Dial cameras (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):** Recipes are sent to the camera's `C1–CN` Custom Settings banks (not the dedicated `FS1–FS3` dial positions). Set the physical Film Simulation dial to **`C`** when shooting with your `C1–CN` recipes.
-- **Unlisted newer models:** Any Fujifilm camera supporting `USB RAW CONV. / BACKUP RESTORE` is handled via **Universal (Auto)** mode, which probes exact slot counts automatically (`C1–C16`).
-- **Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):** Not supported for direct USB recipe writing, though you can still browse all 1,000+ recipes and real sample photos in the app.
-- **Community testing:** Directly hardware-verified on **X100V**; other X-Trans IV/V/VI & GFX models use the shared Fujifilm USB PTP custom-bank protocol. If you test on another body and notice any field quirk, please open an [Issue](https://github.com/outlawcode/fuji-recipe-bench/issues).
+- **Film Simulation Dial cameras (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):** Recipes are sent to the camera's `C1–CN` Custom Settings banks (not `FS1–FS3`). Set the Film Simulation dial to **`C`** when shooting with your saved recipes.
+- **Unlisted newer models:** Any Fujifilm camera supporting `USB RAW CONV. / BACKUP RESTORE` is handled via **Universal (Auto)** mode, which detects slot counts automatically.
+- **Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):** Direct USB recipe writing is not supported, though you can still browse all 1,034 recipes, build collections, and analyze photos in the app.
+- **Community testing:** Directly hardware-verified on **X100V**; other X-Trans IV/V/VI & GFX models share the Fujifilm USB custom-bank protocol. If you notice any quirk on another body, please open an [Issue](https://github.com/outlawcode/fuji-recipe-bench/issues).
 
 ---
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.2-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
+1. Download **`Fuji-Recipe-Bench-2.3-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
 2. Open the `.dmg` and drag **Fuji Recipe Bench.app** into **Applications**.
 3. **First launch on macOS (Gatekeeper):** Because this independent release is not notarized with a paid Apple Developer ID yet, macOS may block the first launch:
    - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to *Fuji Recipe Bench*.
@@ -81,10 +84,25 @@ Before connecting your Fujifilm camera via USB-C:
 
 ---
 
+## Changelog
+
+### v2.3 — Collections, Photo → Recipe & Hosted Catalog
+- **Collections & Shop Packs (`.fujipack` • `⌘K`):** Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, see real-photo thumbnails on every collection slot, edit individual slots independently, export/import `.fujipack` files between macOS and Windows, and load or send an entire pack in one click.
+- **Photo → Recipe (`⌘I`):** Drag and drop or select any Fujifilm JPEG, RAF, or HIF photo to extract its exact in-camera recipe and check for catalog matches — or drop any photo for visual color matching and saving a brand new recipe. Includes clear loading feedback during analysis.
+- **Hosted Recipe Catalog & Fast Sample Photos:** Recipe database and 1,580 sample photos now sync reliably with automatic fallback and bundled starter Featured Packs.
+- **Refined Top Bar & Safety Polish:** Moved **Library**, **Collections**, and **Photo → Recipe** to the top bar beside the camera selector, added confirmation dialogs before deleting collections or removing slots, fixed native save/open dialogs inside sheets, and expanded the built-in Help manual.
+
+### v2.2 — Initial Universal macOS Release
+- Direct USB-C custom bank sync (`C1–CN`) for 21 Fujifilm X-Series & GFX bodies with automatic backup and readback verification.
+- 1,034 recipes with 632 real camera-shot sample photos, horizontal swipe, zoom Lightbox, and **Clean / No-Lag Random** filter.
+- Tactile Fujifilm rotary dials, 8-way Focus Lever WB Shift joystick, knurled thumbwheels, and First-Run Camera Setup sheet.
+
+---
+
 ## Safety & Privacy
 
-- **Hardware-safe:** Only sends standard PTP `SetDevicePropValue` writes to the 17 custom recipe bank registers (`0xD18C–0xD1A4`). Never modifies firmware, shutter count, or system NVRAM, and refuses writes if the camera is not in a valid USB mode.
-- **Local-first & Private:** Zero analytics, zero telemetry, zero cookies. The only network requests are HTTPS image fetches for recipe sample photographs (with local disk caching).
+- **Hardware-safe:** Only updates standard custom recipe settings (`C1–CN`). Never modifies camera firmware, shutter count, or system settings, and blocks writes if the camera is not in a valid USB mode.
+- **Private:** Zero analytics, zero telemetry, zero cookies. Photos analyzed in **Photo → Recipe** stay on your Mac.
 
 ---
 
@@ -96,7 +114,7 @@ All film simulation recipes and sample photographs remain the copyright of their
 - [Film.Recipes](https://film.recipes) Community Archive
 - OpenFuji & Fujifilm community contributors (Reggie Ballesteros, Mike Chudley, Ant Studio, and photographers worldwide)
 
-Sample photographs are loaded on demand via HTTPS from their original public hosts and are not bundled inside the application. For attribution updates or removal requests, please email `outlawcode@gmail.com`.
+For attribution updates or removal requests, please email `outlawcode@gmail.com`.
 
 ---
 
