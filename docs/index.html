@@ -1559,10 +1559,9 @@
               <button class="slide-tab" data-slide="3" type="button" role="tab" aria-selected="false">Photo → Recipe</button>
               <button class="slide-tab" data-slide="4" type="button" role="tab" aria-selected="false">Setup</button>
               <button class="slide-tab" data-slide="5" type="button" role="tab" aria-selected="false">Help</button>
-              <button class="slide-tab" data-slide="6" type="button" role="tab" aria-selected="false">Windows</button>
             </div>
             <div class="showcase-tools">
-              <div class="slide-counter"><strong id="slide-idx">01</strong> / 07</div>
+              <div class="slide-counter"><strong id="slide-idx">01</strong> / 06</div>
               <button class="btn-zoom" id="btn-slide-zoom" type="button" title="View full screen">Zoom</button>
             </div>
           </div>
@@ -1582,14 +1581,11 @@
               <div class="carousel-slide" data-index="3" data-pos="3">
                 <img src="assets/slide-analyzer.jpg" alt="Fuji Recipe Bench Photo to Recipe analyzer" />
               </div>
-              <div class="carousel-slide" data-index="4" data-pos="-3">
+              <div class="carousel-slide" data-index="4" data-pos="-2">
                 <img src="assets/slide-setup.jpg" alt="Fuji Recipe Bench Initial Setup modal for selecting camera body and USB mode" />
               </div>
-              <div class="carousel-slide" data-index="5" data-pos="-2">
+              <div class="carousel-slide" data-index="5" data-pos="-1">
                 <img src="assets/slide-help.jpg" alt="Fuji Recipe Bench Quick Manual and USB setup guide" />
-              </div>
-              <div class="carousel-slide" data-index="6" data-pos="-1">
-                <img src="assets/Fuji-Recipe-Bench-Windows-Preview.png" alt="Fuji Recipe Bench on Windows 10 and 11" />
               </div>
             </div>
             <button class="carousel-arrow next" id="slide-next" type="button" aria-label="Next screenshot">›</button>
@@ -1607,7 +1603,6 @@
               <button class="carousel-pip" data-slide="3" type="button" aria-label="Slide 4: Photo to Recipe"></button>
               <button class="carousel-pip" data-slide="4" type="button" aria-label="Slide 5: Setup"></button>
               <button class="carousel-pip" data-slide="5" type="button" aria-label="Slide 6: Help"></button>
-              <button class="carousel-pip" data-slide="6" type="button" aria-label="Slide 7: Windows"></button>
             </div>
           </div>
         </div>
@@ -1941,7 +1936,7 @@
   <!-- Fullscreen Screenshot Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview">
     <div class="lightbox-top">
-      <span id="lightbox-label">01 / 05 — MAIN WORKBENCH</span>
+      <span id="lightbox-label">01 / 06 — MAIN WORKBENCH</span>
       <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
     </div>
     <div class="lightbox-stage">
@@ -1994,12 +1989,6 @@
           desc: "Built-in USB connection guide, Collections & Photo → Recipe handbook, shortcuts, and photography credits.",
           src: "assets/slide-help.jpg",
           alt: "Fuji Recipe Bench Help manual"
-        },
-        {
-          title: "Windows",
-          desc: "The same Fujifilm workbench on Windows 10 & 11 — plug in over USB-C with no extra drivers required.",
-          src: "assets/Fuji-Recipe-Bench-Windows-Preview.png",
-          alt: "Fuji Recipe Bench on Windows"
         }
       ];
 
@@ -2015,7 +2004,7 @@
       const lightboxLabel = document.getElementById("lightbox-label");
 
       const N = SLIDES.length;
-      let activeIndex = isWin ? (N - 1) : 0;
+      let activeIndex = 0;
       const prevPos = new Array(N).fill(0);
 
       function relPos(i, active) {
