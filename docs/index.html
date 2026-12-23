@@ -1562,6 +1562,7 @@
             </div>
             <div class="showcase-tools">
               <div class="slide-counter"><strong id="slide-idx">01</strong> / 06</div>
+              <button class="btn-zoom" id="btn-slide-play" type="button" title="Pause or resume auto slideshow">Pause</button>
               <button class="btn-zoom" id="btn-slide-zoom" type="button" title="View full screen">Zoom</button>
             </div>
           </div>
@@ -2006,6 +2007,38 @@
       const N = SLIDES.length;
       let activeIndex = 0;
       const prevPos = new Array(N).fill(0);
+      const wrapEl = document.getElementById("app-slideshow");
+      const playBtn = document.getElementById("btn-slide-play");
+      const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const AUTO_INTERVAL_MS = 4500;
+      let autoEnabled = !prefersReducedMotion;
+      let isHovering = false;
+      let autoTimer = null;
+
+      function updatePlayButton() {
+        if (!playBtn) return;
+        playBtn.textContent = autoEnabled ? "Pause" : "Play";
+        playBtn.style.borderColor = autoEnabled ? "" : "var(--brass)";
+        playBtn.style.color = autoEnabled ? "" : "var(--brass)";
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAuto() {
+        stopAuto();
+        if (!autoEnabled || isHovering || document.hidden || lightboxEl.classList.contains("open")) {
+          return;
+        }
+        autoTimer = setInterval(() => {
+          activeIndex = (activeIndex + 1) % N;
+          renderSlides(false);
+        }, AUTO_INTERVAL_MS);
+      }
 
       function relPos(i, active) {
         let d = (i - active + N) % N;
@@ -2054,6 +2087,7 @@
       function goTo(index) {
         activeIndex = ((index % N) + N) % N;
         renderSlides(false);
+        restartAuto();
       }
 
       function openLightbox() {
@@ -2063,11 +2097,35 @@
         lightboxImg.alt = cur.alt;
         lightboxLabel.textContent = `${numStr} / 0${N} — ${cur.title.toUpperCase()}`;
         lightboxEl.classList.add("open");
+        stopAuto();
       }
 
       function closeLightbox() {
         lightboxEl.classList.remove("open");
+        restartAuto();
       }
+
+      if (playBtn) {
+        playBtn.addEventListener("click", () => {
+          autoEnabled = !autoEnabled;
+          updatePlayButton();
+          if (autoEnabled) restartAuto();
+          else stopAuto();
+        });
+      }
+
+      wrapEl.addEventListener("mouseenter", () => {
+        isHovering = true;
+        stopAuto();
+      });
+      wrapEl.addEventListener("mouseleave", () => {
+        isHovering = false;
+        restartAuto();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopAuto();
+        else restartAuto();
+      });
 
       document.getElementById("slide-prev").addEventListener("click", () => goTo(activeIndex - 1));
       document.getElementById("slide-next").addEventListener("click", () => goTo(activeIndex + 1));
@@ -2151,6 +2209,8 @@
         cardMac.classList.add("detected");
       }
       renderSlides(true);
+      updatePlayButton();
+      restartAuto();
 
       const CAMERAS = [
         { name: "X-T6", aliases: ["xt6"], ok: true, gen: "X-Trans VI", slots: "C1–C7", films: 21 },
