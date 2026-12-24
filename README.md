@@ -12,7 +12,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 [![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20Edition-222428?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
 [![Website](https://img.shields.io/badge/Website-Landing%20Page-D8A25E?style=flat-square)](https://outlawcode.github.io/fuji-recipe-bench/)
 
-**[Download Fuji Recipe Bench v2.4 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4-Universal.dmg)** — Universal Binary (Apple Silicon & Intel, macOS 14+)
+**[Download Fuji Recipe Bench v2.4.1 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4.1-Universal.dmg)** — Universal Binary (Apple Silicon & Intel, macOS 14+)
 
 > **Looking for Windows or a quick camera check?** Visit the **[Landing Page](https://outlawcode.github.io/fuji-recipe-bench/)** or download the Windows 10/11 edition at **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**.
 
@@ -61,7 +61,7 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.4-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
+1. Download **`Fuji-Recipe-Bench-2.4.1-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
 2. Open the `.dmg` and drag **Fuji Recipe Bench.app** into **Applications**.
 3. **First launch on macOS (Gatekeeper):** Because this independent release is not notarized with a paid Apple Developer ID yet, macOS may block the first launch:
    - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to *Fuji Recipe Bench*.
@@ -86,6 +86,9 @@ Before connecting your Fujifilm camera via USB-C:
 ---
 
 ## Changelog
+
+### v2.4.1 — Stability Fix
+- **Collections Crash Fix:** Fixed an unexpected crash when switching directly from a personal Collection to a Featured Starter Pack in **Collections (`⌘K`)**, and hardened slot-deletion confirmation handling.
 
 ### v2.4 — Darkroom Studio (RAW & JPEG) & Native Camera RAW Engine
 - **Darkroom (`⌘E`):** Open an entire photo folder or single/multiple `.RAF`, `.JPG`, `.HIF`, or `.PNG` files with smart `RAW+JPG` pairing, bottom Filmstrip browsing (`All / RAW / JPEG`), and interactive **Before / After** split comparison.
