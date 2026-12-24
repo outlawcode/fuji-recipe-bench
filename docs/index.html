@@ -1159,6 +1159,111 @@
       color: var(--ivory);
     }
 
+    /* Video Walkthrough */
+    .video-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      background: rgba(18, 19, 22, 0.96);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .video-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 11px 16px;
+      background: var(--chassis);
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--titanium);
+    }
+
+    .video-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--ivory);
+    }
+
+    .video-bar a {
+      color: var(--optic);
+      font-weight: 700;
+    }
+
+    .video-bar a:hover {
+      color: var(--brass);
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #090a0c;
+    }
+
+    .video-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-chapters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--chassis);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .video-chapters-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--steel);
+      margin-right: 4px;
+      text-transform: uppercase;
+    }
+
+    .chapter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ivory);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .chapter-btn span {
+      color: var(--brass);
+      font-weight: 700;
+    }
+
+    .chapter-btn:hover,
+    .chapter-btn.active {
+      border-color: var(--brass);
+      background: rgba(216, 162, 94, 0.12);
+    }
+
     .install-hint {
       margin-top: 14px;
       display: flex;
@@ -1658,12 +1763,12 @@
 
       <nav class="nav-links">
         <a href="#download">Download</a>
-        <a href="#install">Install</a>
+        <a href="#video">Video</a>
         <a href="#features">Features</a>
         <a href="#cameras">Check Camera</a>
+        <a href="#install">Install</a>
         <a href="#setup">USB Setup</a>
         <a href="#changelog">Changelog</a>
-        <a href="#credits">Credits</a>
       </nav>
 
       <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
@@ -1698,7 +1803,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  macOS 14 or later • Apple Silicon &amp; Intel • <span id="mac-size">4.5 MB</span>
+                  macOS 14 or later • Apple Silicon &amp; Intel • <span id="mac-size">5.4 MB</span>
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
@@ -1710,7 +1815,7 @@
               <a
                 class="btn-shutter"
                 id="btn-mac-dl"
-                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4-Universal.dmg"
+                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4.1-Universal.dmg"
               >
                 <span class="shutter-ring"></span>
                 <span>Download for macOS (.dmg)</span>
@@ -1730,7 +1835,7 @@
             </div>
 
             <div class="platform-meta">
-              <span>VERSION <strong id="mac-ver">v2.4</strong></span>
+              <span>VERSION <strong id="mac-ver">v2.4.1</strong></span>
               <span>DOWNLOADS <strong id="mac-dl-count">—</strong></span>
             </div>
           </div>
@@ -1854,12 +1959,59 @@
       </div>
     </section>
 
+    <!-- Video Walkthrough -->
+    <section class="block" id="video">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-index">01 / VIDEO WALKTHROUGH</div>
+            <h2>See every feature in 2 minutes.</h2>
+          </div>
+          <p>
+            A full hands-on tour covering USB-C camera setup, tactile controls, the 1,034-recipe Library, Collections, Photo → Recipe, and Darkroom Studio.
+          </p>
+        </div>
+
+        <div class="video-shell">
+          <div class="video-bar">
+            <div class="video-bar-left">
+              <span class="red-dot"></span>
+              <span>COMPLETE WALKTHROUGH • 2:41 • ENGLISH VOICE &amp; SUBTITLES</span>
+            </div>
+            <a href="https://youtu.be/AxH4-tx7Zks" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+          </div>
+
+          <div class="video-stage">
+            <iframe
+              id="walkthrough-iframe"
+              src="https://www.youtube-nocookie.com/embed/AxH4-tx7Zks?rel=0&modestbranding=1"
+              title="Fuji Recipe Bench — Complete Feature Walkthrough"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="video-chapters" aria-label="Jump to video chapter">
+            <span class="video-chapters-label">Jump to:</span>
+            <button class="chapter-btn" type="button" data-start="10"><span>0:10</span> Setup</button>
+            <button class="chapter-btn" type="button" data-start="33"><span>0:33</span> Workbench &amp; Dials</button>
+            <button class="chapter-btn" type="button" data-start="78"><span>1:18</span> Recipe Library</button>
+            <button class="chapter-btn" type="button" data-start="90"><span>1:30</span> Collections</button>
+            <button class="chapter-btn" type="button" data-start="103"><span>1:43</span> Photo → Recipe</button>
+            <button class="chapter-btn" type="button" data-start="115"><span>1:55</span> Darkroom</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Features -->
     <section class="block" id="features">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">01 / FEATURES</div>
+            <div class="section-index">02 / FEATURES</div>
             <h2>Designed for Fujifilm photographers.</h2>
           </div>
         </div>
@@ -1916,7 +2068,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">02 / COMPATIBILITY</div>
+            <div class="section-index">03 / COMPATIBILITY</div>
             <h2>Does my Fujifilm camera work?</h2>
           </div>
         </div>
@@ -2051,7 +2203,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">03 / INSTALLATION &amp; FIRST LAUNCH</div>
+            <div class="section-index">04 / INSTALLATION &amp; FIRST LAUNCH</div>
             <h2>Install on macOS &amp; Windows</h2>
           </div>
           <p>
@@ -2121,7 +2273,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">04 / USB SETUP</div>
+            <div class="section-index">05 / USB SETUP</div>
             <h2>Connect in three steps</h2>
           </div>
         </div>
@@ -2152,7 +2304,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-index">05 / CHANGELOG</div>
+            <div class="section-index">06 / CHANGELOG</div>
             <h2>What’s new</h2>
           </div>
         </div>
@@ -2813,6 +2965,20 @@
           }
         });
       }
+      // Video Walkthrough interactive chapter jump buttons
+      const ytFrame = document.getElementById("walkthrough-iframe");
+      const chapterBtns = document.querySelectorAll(".chapter-btn");
+      if (ytFrame && chapterBtns.length) {
+        chapterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sec = Number(btn.getAttribute("data-start") || "0");
+            chapterBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            ytFrame.src = `https://www.youtube-nocookie.com/embed/AxH4-tx7Zks?start=${sec}&autoplay=1&rel=0&modestbranding=1`;
+          });
+        });
+      }
+
       // Copy macOS Terminal quarantine command
       const copyBtn = document.getElementById("btn-copy-xattr");
       const cmdEl = document.getElementById("mac-xattr-cmd");
