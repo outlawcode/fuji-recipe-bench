@@ -2394,8 +2394,9 @@
         });
       });
 
-      const CACHE_KEY = "fujiBenchReleasesV1";
-      const CACHE_TTL_MS = 5 * 60 * 1000;
+      const CACHE_KEY = "fujiBenchReleasesV2";
+      const CACHE_TTL_MS = 2 * 60 * 1000;
+      const releaseState = { mac: null, win: null };
 
       function fmtMB(bytes) {
         if (!bytes || bytes <= 0) return "";
@@ -2426,46 +2427,66 @@
         };
       }
 
+      function mergePlatform(current, incoming) {
+        if (!incoming) return current;
+        if (!current) return incoming;
+        const curTotal = Number(current.total || 0);
+        const incTotal = Number(incoming.total || 0);
+        const curDate = Date.parse(current.publishedAt || "") || 0;
+        const incDate = Date.parse(incoming.publishedAt || "") || 0;
+        const pickMeta = incDate >= curDate ? incoming : current;
+        return {
+          ...pickMeta,
+          total: Math.max(curTotal, incTotal)
+        };
+      }
+
       function applyReleaseData(mac, win) {
+        releaseState.mac = mergePlatform(releaseState.mac, mac);
+        releaseState.win = mergePlatform(releaseState.win, win);
+
+        const curMac = releaseState.mac;
+        const curWin = releaseState.win;
         let sum = 0;
-        if (mac) {
-          sum += Number(mac.total || 0);
-          document.getElementById("mac-ver").textContent = mac.tag;
-          document.getElementById("mac-dl-count").textContent = Number(mac.total || 0).toLocaleString();
-          const dmg = (mac.assets || []).find((a) => a.name.toLowerCase().endsWith(".dmg"));
+
+        if (curMac) {
+          sum += Number(curMac.total || 0);
+          document.getElementById("mac-ver").textContent = curMac.tag;
+          document.getElementById("mac-dl-count").textContent = Number(curMac.total || 0).toLocaleString();
+          const dmg = (curMac.assets || []).find((a) => a.name.toLowerCase().endsWith(".dmg"));
           if (dmg && dmg.url) {
             document.getElementById("btn-mac-dl").href = dmg.url;
             const sz = fmtMB(dmg.size);
             if (sz) document.getElementById("mac-size").textContent = sz;
           }
         }
-        if (win) {
-          sum += Number(win.total || 0);
-          document.getElementById("win-ver").textContent = win.tag;
-          document.getElementById("win-dl-count").textContent = Number(win.total || 0).toLocaleString();
-          const setup = (win.assets || []).find((a) => a.name.toLowerCase().includes("setup") && a.name.toLowerCase().endsWith(".exe"));
+        if (curWin) {
+          sum += Number(curWin.total || 0);
+          document.getElementById("win-ver").textContent = curWin.tag;
+          document.getElementById("win-dl-count").textContent = Number(curWin.total || 0).toLocaleString();
+          const setup = (curWin.assets || []).find((a) => a.name.toLowerCase().includes("setup") && a.name.toLowerCase().endsWith(".exe"));
           if (setup && setup.url) {
             document.getElementById("btn-win-dl").href = setup.url;
             const sz = fmtMB(setup.size);
             if (sz) document.getElementById("win-size").textContent = `${sz} • Plug & play USB-C`;
           }
-          const portable = (win.assets || []).find((a) => a.name.toLowerCase().includes("portable") && a.name.toLowerCase().endsWith(".exe"));
+          const portable = (curWin.assets || []).find((a) => a.name.toLowerCase().includes("portable") && a.name.toLowerCase().endsWith(".exe"));
           if (portable && portable.url) {
             document.getElementById("btn-win-portable").href = portable.url;
           }
-          const msi = (win.assets || []).find((a) => a.name.toLowerCase().endsWith(".msi"));
+          const msi = (curWin.assets || []).find((a) => a.name.toLowerCase().endsWith(".msi"));
           if (msi && msi.url) {
             document.getElementById("btn-win-msi").href = msi.url;
           }
         }
-        if (mac || win) {
+        if (curMac && curWin) {
           document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} DOWNLOADS`;
         }
       }
 
       async function fetchRepoStats(repo) {
         try {
-          const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`, {
+          const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, {
             headers: { Accept: "application/vnd.github+json" }
           });
           if (!res.ok) return null;
@@ -2475,8 +2496,23 @@
         }
       }
 
-      // Layer 1: Instant rate-limit-free snapshot (synced automatically by GitHub Actions)
-      fetch("releases.json", { cache: "no-cache" })
+      // 1. Seed immediately from localStorage cache (even if stale, merge never drops counts)
+      let hasFreshCache = false;
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && (cached.mac || cached.win)) {
+            applyReleaseData(cached.mac, cached.win);
+            if (Date.now() - cached.ts < CACHE_TTL_MS && cached.mac && cached.win) {
+              hasFreshCache = true;
+            }
+          }
+        }
+      } catch {}
+
+      // 2. Always fetch rate-limit-free snapshot (merged monotonically, never overwrites higher counts)
+      fetch(`releases.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : null))
         .then((snap) => {
           if (snap && (snap.mac || snap.win)) {
@@ -2485,19 +2521,8 @@
         })
         .catch(() => {});
 
-      // Layer 2: Live GitHub Releases API refresh (5-minute localStorage cache)
-      (function syncLiveReleases() {
-        try {
-          const raw = localStorage.getItem(CACHE_KEY);
-          if (raw) {
-            const cached = JSON.parse(raw);
-            if (cached && Date.now() - cached.ts < CACHE_TTL_MS && (cached.mac || cached.win)) {
-              applyReleaseData(cached.mac, cached.win);
-              return;
-            }
-          }
-        } catch {}
-
+      // 3. Live GitHub Releases API refresh (2-minute localStorage TTL, safe partial-failure merge)
+      if (!hasFreshCache) {
         Promise.all([
           fetchRepoStats("outlawcode/fuji-recipe-bench"),
           fetchRepoStats("outlawcode/fuji-recipe-bench-windows")
@@ -2505,11 +2530,15 @@
           if (mac || win) {
             applyReleaseData(mac, win);
             try {
-              localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), mac, win }));
+              localStorage.setItem(CACHE_KEY, JSON.stringify({
+                ts: Date.now(),
+                mac: releaseState.mac,
+                win: releaseState.win
+              }));
             } catch {}
           }
         });
-      })();
+      }
     })();
   </script>
 </body>
