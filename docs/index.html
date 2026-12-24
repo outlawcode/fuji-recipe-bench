@@ -202,11 +202,49 @@
     }
 
     .led {
+      position: relative;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--optic);
-      box-shadow: 0 0 6px rgba(168, 189, 201, 0.55);
+      background: var(--shutter-red);
+      box-shadow: 0 0 8px rgba(212, 46, 37, 0.85);
+      animation: ledBlink 1.8s ease-in-out infinite;
+    }
+
+    .led::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 46, 37, 0.75);
+      animation: ledPulseRing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes ledBlink {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px rgba(212, 46, 37, 0.9);
+      }
+      50% {
+        opacity: 0.35;
+        box-shadow: 0 0 2px rgba(212, 46, 37, 0.25);
+      }
+    }
+
+    @keyframes ledPulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      70%, 100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .led, .led::after { animation: none; }
+      .led::after { opacity: 0; }
     }
 
     /* Hero */
@@ -1865,7 +1903,7 @@
               <div class="release-title-group">
                 <span class="release-badge">v2.4</span>
                 <span class="release-title">Darkroom Studio (RAW &amp; JPEG) &amp; Native Camera RAW Engine</span>
-                <span class="release-platforms">macOS (Windows spec ready)</span>
+                <span class="release-platforms">macOS &amp; Windows</span>
               </div>
               <span class="release-date">December 2026</span>
             </div>
