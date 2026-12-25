@@ -1512,11 +1512,27 @@
       border-bottom: 1px solid var(--hairline);
     }
 
+    .os-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      flex-shrink: 0;
+      color: var(--ivory);
+    }
+
+    .os-icon-win {
+      width: 17px;
+      height: 17px;
+    }
+
     .install-card-head h3 {
       margin: 0;
       font-size: 18px;
       font-weight: 800;
       color: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
     }
 
     .install-card-sub {
@@ -1662,6 +1678,75 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    .changelog-older-shell {
+      position: relative;
+    }
+
+    .changelog-older {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 162px;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .changelog-older-shell.expanded .changelog-older {
+      max-height: 2400px;
+    }
+
+    .changelog-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 128px;
+      background: linear-gradient(
+        to bottom,
+        rgba(11, 12, 13, 0) 0%,
+        rgba(11, 12, 13, 0.72) 52%,
+        rgba(11, 12, 13, 0.96) 86%,
+        var(--chassis) 100%
+      );
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .changelog-older-shell.expanded .changelog-fade {
+      opacity: 0;
+    }
+
+    .changelog-toggle-row {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .changelog-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 3px;
+      color: var(--brass);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .changelog-toggle-btn:hover {
+      border-color: var(--brass);
+      color: var(--ivory);
+      background: var(--well);
     }
 
     .release-card {
@@ -2035,6 +2120,9 @@
             <div class="platform-head">
               <div>
                 <div class="platform-name">
+                  <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34z"/>
+                  </svg>
                   <span>macOS</span>
                   <span class="os-tag">Your OS</span>
                 </div>
@@ -2081,6 +2169,9 @@
             <div class="platform-head">
               <div>
                 <div class="platform-name">
+                  <svg class="os-icon os-icon-win" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/>
+                  </svg>
                   <span>Windows</span>
                   <span class="os-tag">Your OS</span>
                 </div>
@@ -2459,7 +2550,12 @@
           <!-- macOS Install -->
           <div class="install-card">
             <div class="install-card-head">
-              <h3>macOS</h3>
+              <h3>
+                <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.97 1.08.08 2.16-.54 2.83-1.34z"/>
+                </svg>
+                <span>macOS</span>
+              </h3>
               <span class="install-card-sub">MACOS 14+ • APPLE SILICON &amp; INTEL</span>
             </div>
 
@@ -2488,7 +2584,12 @@
           <!-- Windows Install -->
           <div class="install-card">
             <div class="install-card-head">
-              <h3>Windows</h3>
+              <h3>
+                <svg class="os-icon os-icon-win" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z"/>
+                </svg>
+                <span>Windows</span>
+              </h3>
               <span class="install-card-sub">WINDOWS 10 / 11 • 64-BIT</span>
             </div>
 
@@ -2559,7 +2660,6 @@
               <div class="release-title-group">
                 <span class="release-badge">CATALOG</span>
                 <span class="release-title">1,297 Recipes &amp; 2,190 Real Sample Photos</span>
-                <span class="release-platforms">macOS &amp; Windows</span>
               </div>
               <span class="release-date">December 25, 2026</span>
             </div>
@@ -2570,69 +2670,82 @@
             </ul>
           </article>
 
-          <article class="release-card">
-            <div class="release-head">
-              <div class="release-title-group">
-                <span class="release-badge">v2.4.1</span>
-                <span class="release-title">Collections Stability Fix</span>
-                <span class="release-platforms">macOS &amp; Windows</span>
-              </div>
-              <span class="release-date">December 2026</span>
-            </div>
-            <ul class="release-notes">
-              <li><strong>Collections Switch Fix:</strong> Fixed a crash on macOS when switching directly from a custom Collection to a Featured Starter Pack inside <strong>Collections</strong>, and hardened slot-removal confirmation prompts.</li>
-            </ul>
-          </article>
+          <div class="changelog-older-shell" id="changelog-older-shell">
+            <div class="changelog-older" id="changelog-older">
+              <article class="release-card">
+                <div class="release-head">
+                  <div class="release-title-group">
+                    <span class="release-badge">v2.4.1</span>
+                    <span class="release-title">Collections Stability Fix</span>
+                  </div>
+                  <span class="release-date">December 2026</span>
+                </div>
+                <ul class="release-notes">
+                  <li><strong>Collections Switch Fix:</strong> Fixed a crash on macOS when switching directly from a custom Collection to a Featured Starter Pack inside <strong>Collections</strong>, and hardened slot-removal confirmation prompts.</li>
+                </ul>
+              </article>
 
-          <article class="release-card">
-            <div class="release-head">
-              <div class="release-title-group">
-                <span class="release-badge">v2.4</span>
-                <span class="release-title">Darkroom Studio (RAW &amp; JPEG) &amp; Native Camera RAW Engine</span>
-                <span class="release-platforms">macOS &amp; Windows</span>
-              </div>
-              <span class="release-date">December 2026</span>
-            </div>
-            <ul class="release-notes">
-              <li><strong>Darkroom Folder &amp; Photo Browser:</strong> Open a full shoot folder or single/multiple <code class="code-inline">.RAF</code>, <code class="code-inline">.JPG</code>, <code class="code-inline">.HIF</code>, or <code class="code-inline">.PNG</code> photos, browse on the Filmstrip (All / RAW / JPEG filter), and compare live with an interactive <strong>Before / After</strong> split slider.</li>
-              <li><strong>Instant Studio Color Engine:</strong> Apply any of 1,034 recipes, Collections, or <code class="code-inline">C1–CN</code> slots to both RAW and JPEG photos with live Fujifilm Film Simulation, WB Shift, Highlight/Shadow, Color Chrome, FX Blue, Clarity, and Grain controls.</li>
-              <li><strong>Native Camera RAW Engine (USB-C):</strong> Connect your Fujifilm camera in USB RAW Conv. mode to develop compatible <code class="code-inline">.RAF</code> files directly on the camera’s own processor for authentic in-camera JPEGs — including single and <strong>Batch Export</strong>.</li>
-              <li><strong>Built-In In-App Updates:</strong> Automatically notifies you when a new version is available with one-click download and install, plus manual <strong>Check for Updates…</strong> in the app menu.</li>
-            </ul>
-          </article>
+              <article class="release-card">
+                <div class="release-head">
+                  <div class="release-title-group">
+                    <span class="release-badge">v2.4</span>
+                    <span class="release-title">Darkroom Studio (RAW &amp; JPEG) &amp; Native Camera RAW Engine</span>
+                  </div>
+                  <span class="release-date">December 2026</span>
+                </div>
+                <ul class="release-notes">
+                  <li><strong>Darkroom Folder &amp; Photo Browser:</strong> Open a full shoot folder or single/multiple <code class="code-inline">.RAF</code>, <code class="code-inline">.JPG</code>, <code class="code-inline">.HIF</code>, or <code class="code-inline">.PNG</code> photos, browse on the Filmstrip (All / RAW / JPEG filter), and compare live with an interactive <strong>Before / After</strong> split slider.</li>
+                  <li><strong>Instant Studio Color Engine:</strong> Apply any of 1,297 recipes, Collections, or <code class="code-inline">C1–CN</code> slots to both RAW and JPEG photos with live Fujifilm Film Simulation, WB Shift, Highlight/Shadow, Color Chrome, FX Blue, Clarity, and Grain controls.</li>
+                  <li><strong>Native Camera RAW Engine (USB-C):</strong> Connect your Fujifilm camera in USB RAW Conv. mode to develop compatible <code class="code-inline">.RAF</code> files directly on the camera’s own processor for authentic in-camera JPEGs — including single and <strong>Batch Export</strong>.</li>
+                  <li><strong>Built-In In-App Updates:</strong> Automatically notifies you when a new version is available with one-click download and install, plus manual <strong>Check for Updates…</strong> in the app menu.</li>
+                </ul>
+              </article>
 
-          <article class="release-card">
-            <div class="release-head">
-              <div class="release-title-group">
-                <span class="release-badge">v2.3</span>
-                <span class="release-title">Collections, Photo → Recipe &amp; Faster Catalog</span>
-                <span class="release-platforms">macOS &amp; Windows</span>
-              </div>
-              <span class="release-date">December 2026</span>
-            </div>
-            <ul class="release-notes">
-              <li><strong>Collections &amp; Shop Packs (<code class="code-inline">.fujipack</code>):</strong> Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, edit individual slots independently, export/import between macOS and Windows, and load or send an entire pack in one click.</li>
-              <li><strong>Photo → Recipe Analyzer:</strong> Drag and drop any Fujifilm JPEG, RAF, or HIF photo to extract its exact in-camera settings and see if it matches an existing catalog recipe — or drop any photo to match its color tone and save a brand new recipe.</li>
-              <li><strong>Hosted Recipe Catalog &amp; Fast Sample Photos:</strong> Recipe library and 1,580 sample photos now load reliably from our dedicated catalog with automatic fallback, plus starter Featured Packs ready out of the box.</li>
-              <li><strong>Refined Top-Bar &amp; Safety Polish:</strong> Moved <strong>Library</strong>, <strong>Collections</strong>, and <strong>Photo → Recipe</strong> to the top bar beside the camera selector, added confirmation dialogs on all delete actions, and updated the built-in Help manual.</li>
-            </ul>
-          </article>
+              <article class="release-card">
+                <div class="release-head">
+                  <div class="release-title-group">
+                    <span class="release-badge">v2.3</span>
+                    <span class="release-title">Collections, Photo → Recipe &amp; Faster Catalog</span>
+                  </div>
+                  <span class="release-date">December 2026</span>
+                </div>
+                <ul class="release-notes">
+                  <li><strong>Collections &amp; Shop Packs (<code class="code-inline">.fujipack</code>):</strong> Create camera-specific recipe packs with shop/author details, add recipes from a 3-column real-photo picker, edit individual slots independently, export/import between macOS and Windows, and load or send an entire pack in one click.</li>
+                  <li><strong>Photo → Recipe Analyzer:</strong> Drag and drop any Fujifilm JPEG, RAF, or HIF photo to extract its exact in-camera settings and see if it matches an existing catalog recipe — or drop any photo to match its color tone and save a brand new recipe.</li>
+                  <li><strong>Hosted Recipe Catalog &amp; Fast Sample Photos:</strong> Recipe library and 1,580 sample photos now load reliably from our dedicated catalog with automatic fallback, plus starter Featured Packs ready out of the box.</li>
+                  <li><strong>Refined Top-Bar &amp; Safety Polish:</strong> Moved <strong>Library</strong>, <strong>Collections</strong>, and <strong>Photo → Recipe</strong> to the top bar beside the camera selector, added confirmation dialogs on all delete actions, and updated the built-in Help manual.</li>
+                </ul>
+              </article>
 
-          <article class="release-card">
-            <div class="release-head">
-              <div class="release-title-group">
-                <span class="release-badge">v2.2</span>
-                <span class="release-title">Universal macOS &amp; Windows Launch</span>
-                <span class="release-platforms">macOS &amp; Windows</span>
-              </div>
-              <span class="release-date">December 2026</span>
+              <article class="release-card">
+                <div class="release-head">
+                  <div class="release-title-group">
+                    <span class="release-badge">v2.2</span>
+                    <span class="release-title">Universal macOS &amp; Windows Launch</span>
+                  </div>
+                  <span class="release-date">December 2026</span>
+                </div>
+                <ul class="release-notes">
+                  <li><strong>Direct USB-C Sync (<code class="code-inline">C1–CN</code>):</strong> Read, compare, back up, and send custom film recipes straight to 21 Fujifilm X-Series &amp; GFX cameras with automatic slot detection.</li>
+                  <li><strong>1,034 Community Recipes &amp; 632 Real Photos:</strong> Horizontal swipe between multiple sample shots, inline zoom &amp; fullscreen Lightbox, and <strong>Clean / No-Lag Random</strong> mode to prevent the “STORING…” delay.</li>
+                  <li><strong>Tactile Fujifilm Controls:</strong> Rotary Custom Bank and Highlight/Shadow dials, 8-way Focus Lever joystick for White Balance Shift, knurled command thumbwheels, and First-Run Camera Setup guide.</li>
+                </ul>
+              </article>
             </div>
-            <ul class="release-notes">
-              <li><strong>Direct USB-C Sync (<code class="code-inline">C1–CN</code>):</strong> Read, compare, back up, and send custom film recipes straight to 21 Fujifilm X-Series &amp; GFX cameras with automatic slot detection.</li>
-              <li><strong>1,034 Community Recipes &amp; 632 Real Photos:</strong> Horizontal swipe between multiple sample shots, inline zoom &amp; fullscreen Lightbox, and <strong>Clean / No-Lag Random</strong> mode to prevent the “STORING…” delay.</li>
-              <li><strong>Tactile Fujifilm Controls:</strong> Rotary Custom Bank and Highlight/Shadow dials, 8-way Focus Lever joystick for White Balance Shift, knurled command thumbwheels, and First-Run Camera Setup guide.</li>
-            </ul>
-          </article>
+            <div class="changelog-fade" aria-hidden="true"></div>
+          </div>
+
+          <div class="changelog-toggle-row">
+            <button
+              class="changelog-toggle-btn"
+              id="btn-toggle-changelog"
+              type="button"
+              aria-expanded="false"
+              aria-controls="changelog-older"
+            >
+              View older ↓
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -3266,6 +3379,19 @@
           if (e.key === "Escape" && mobileDrawer.classList.contains("open")) {
             setMobileDrawer(false);
           }
+        });
+      }
+
+      // Expand / collapse older changelogs smoothly
+      const clShell = document.getElementById("changelog-older-shell");
+      const clOlder = document.getElementById("changelog-older");
+      const clBtn = document.getElementById("btn-toggle-changelog");
+      if (clShell && clOlder && clBtn) {
+        clBtn.addEventListener("click", () => {
+          const isOpen = clShell.classList.toggle("expanded");
+          clOlder.style.maxHeight = isOpen ? `${clOlder.scrollHeight + 24}px` : "162px";
+          clBtn.setAttribute("aria-expanded", String(isOpen));
+          clBtn.textContent = isOpen ? "Show less ↑" : "View older ↓";
         });
       }
 
