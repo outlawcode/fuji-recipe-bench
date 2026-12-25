@@ -60,7 +60,7 @@
 
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -1176,9 +1176,10 @@
       drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
       // Library state
+      const DEFAULT_TITLE = document.title;
       let allRecipes = [];
       let filtered = [];
-      let shownCount = PAGE_SIZE;
+      let currentPage = 1;
       let activeCat = "";
       let activeFilm = "";
       let searchQuery = "";
@@ -1275,8 +1276,25 @@
         }
       }
 
-      function applyFilters(resetPage = true) {
-        if (resetPage) shownCount = PAGE_SIZE;
+      function syncUrl(push = false) {
+        const params = new URLSearchParams();
+        if (searchQuery.trim()) params.set("q", searchQuery.trim());
+        if (activeCat) params.set("cat", activeCat);
+        if (activeFilm) params.set("film", activeFilm);
+        if (currentPage > 1) params.set("page", String(currentPage));
+        if (modalRecipe) params.set("recipe", slugFor(modalRecipe));
+        const qs = params.toString();
+        const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        const curUrl = `${window.location.pathname}${window.location.search}`;
+        if (nextUrl === curUrl) return;
+        try {
+          if (push) history.pushState(null, "", nextUrl);
+          else history.replaceState(null, "", nextUrl);
+        } catch {}
+      }
+
+      function applyFilters(resetPage = true, updateUrl = true) {
+        if (resetPage) currentPage = 1;
         const q = searchQuery.trim().toLowerCase();
         filtered = allRecipes.filter((r) => {
           const s = r.settings || {};
@@ -1300,7 +1318,11 @@
           return a.name.localeCompare(b.name);
         });
 
+        const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (currentPage > maxPage) currentPage = maxPage;
+
         shownMeta.textContent = `${filtered.length.toLocaleString()} MATCHING • ${allRecipes.length.toLocaleString()} TOTAL`;
+        if (updateUrl) syncUrl(false);
         renderGrid();
       }
 
@@ -1311,6 +1333,7 @@
           return;
         }
 
+        const shownCount = Math.min(filtered.length, currentPage * PAGE_SIZE);
         const slice = filtered.slice(0, shownCount);
         const grid = document.createElement("div");
         grid.className = "recipe-grid";
@@ -1481,13 +1504,14 @@
         return lines.join("\n");
       }
 
-      function openModal(r, startIdx = 0) {
+      function openModal(r, startIdx = 0, updateUrl = true) {
         modalRecipe = r;
         modalPhotoIdx = startIdx;
         const s = r.settings || {};
         const film = FILM_NAMES[s.film] || "Film";
 
         modalTitle.textContent = r.name;
+        document.title = `${r.name} — Fuji Recipe Bench`;
         modalBadges.innerHTML = "";
         const b1 = document.createElement("span");
         b1.className = "m-badge";
@@ -1542,17 +1566,20 @@
         updateModalPhoto();
         modalBackdrop.classList.add("open");
         document.body.classList.add("no-scroll");
+        if (updateUrl) syncUrl(true);
       }
 
-      function closeModal() {
+      function closeModal(updateUrl = true) {
         modalBackdrop.classList.remove("open");
         document.body.classList.remove("no-scroll");
         modalRecipe = null;
+        document.title = DEFAULT_TITLE;
+        if (updateUrl) syncUrl(false);
       }
 
-      modalClose.addEventListener("click", closeModal);
+      modalClose.addEventListener("click", () => closeModal(true));
       modalBackdrop.addEventListener("click", (e) => {
-        if (e.target === modalBackdrop) closeModal();
+        if (e.target === modalBackdrop) closeModal(true);
       });
       modalPrev.addEventListener("click", () => { modalPhotoIdx -= 1; updateModalPhoto(); });
       modalNext.addEventListener("click", () => { modalPhotoIdx += 1; updateModalPhoto(); });
@@ -1626,23 +1653,44 @@
       });
 
       btnLoadMore.addEventListener("click", () => {
-        shownCount += PAGE_SIZE;
+        currentPage += 1;
         renderGrid();
+        syncUrl(true);
+      });
+
+      function hydrateFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        searchQuery = params.get("q") || "";
+        searchInput.value = searchQuery;
+        clearBtn.classList.toggle("visible", searchQuery.length > 0);
+
+        activeCat = params.get("cat") || "";
+        catChips.forEach((c) => c.classList.toggle("active", (c.getAttribute("data-cat") || "") === activeCat));
+
+        activeFilm = params.get("film") || "";
+        filmSelect.value = activeFilm;
+
+        const rawPage = parseInt(params.get("page") || "1", 10);
+        currentPage = Number.isFinite(rawPage) && rawPage > 1 ? rawPage : 1;
+
+        applyFilters(false, false);
+
+        const targetSlug = params.get("recipe");
+        if (targetSlug) {
+          const hit = allRecipes.find((r) => slugFor(r) === targetSlug);
+          if (hit) openModal(hit, 0, false);
+          else if (modalBackdrop.classList.contains("open")) closeModal(false);
+        } else if (modalBackdrop.classList.contains("open")) {
+          closeModal(false);
+        }
+      }
+
+      window.addEventListener("popstate", () => {
+        if (allRecipes.length > 0) hydrateFromUrl();
       });
 
       // Load live catalog from R2 (with sessionStorage cache for instant back-navigation)
       async function boot() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("q")) {
-          searchQuery = params.get("q");
-          searchInput.value = searchQuery;
-          clearBtn.classList.add("visible");
-        }
-        if (params.get("cat")) {
-          activeCat = params.get("cat");
-          catChips.forEach((c) => c.classList.toggle("active", (c.getAttribute("data-cat") || "") === activeCat));
-        }
-
         try {
           let data = null;
           const cached = sessionStorage.getItem("fujiLibCatalogV1");
@@ -1667,18 +1715,7 @@
           if (drawerCnt) drawerCnt.textContent = allRecipes.length.toLocaleString();
 
           populateFilmDropdown();
-          if (params.get("film")) {
-            activeFilm = params.get("film");
-            filmSelect.value = activeFilm;
-          }
-          applyFilters(true);
-
-          // Direct share link (?recipe=...)
-          const targetSlug = params.get("recipe");
-          if (targetSlug) {
-            const hit = allRecipes.find((r) => slugFor(r) === targetSlug);
-            if (hit) openModal(hit, 0);
-          }
+          hydrateFromUrl();
         } catch (err) {
           libStats.textContent = "UNABLE TO LOAD CATALOG";
           gridContainer.innerHTML = `<div class="state-box">Could not load the recipe catalog right now. Please refresh or download the desktop app for offline access.</div>`;
