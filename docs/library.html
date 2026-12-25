@@ -39,6 +39,7 @@
       scroll-behavior: smooth;
       background: var(--chassis);
       color: var(--ivory);
+      overflow-x: clip;
     }
 
     body {
@@ -51,7 +52,8 @@
       color: var(--ivory);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body.no-scroll { overflow: hidden; }
@@ -81,7 +83,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .brand {
@@ -166,8 +168,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       background: var(--graphite);
       border: 1px solid var(--hairline-hi);
       border-radius: 4px;
@@ -329,6 +331,11 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
+    }
+
+    .lib-hero-row > div {
+      min-width: 0;
+      max-width: 100%;
     }
 
     h1 {
@@ -506,6 +513,21 @@
       gap: 18px;
     }
 
+    .recipe-grid.is-masonry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .masonry-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .recipe-card {
       background: var(--graphite);
       border: 1px solid var(--hairline);
@@ -513,6 +535,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
       cursor: pointer;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
@@ -530,6 +554,11 @@
       overflow: hidden;
     }
 
+    .recipe-grid.is-masonry .card-photo-wrap {
+      aspect-ratio: auto;
+      min-height: 110px;
+    }
+
     .card-photo {
       width: 100%;
       height: 100%;
@@ -538,11 +567,18 @@
       transition: transform 0.3s ease;
     }
 
+    .recipe-grid.is-masonry .card-photo {
+      height: auto;
+      max-height: 320px;
+    }
+
     .recipe-card:hover .card-photo { transform: scale(1.025); }
 
     .card-no-photo {
       width: 100%;
       height: 100%;
+      min-height: 130px;
+      aspect-ratio: 4 / 3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -618,6 +654,7 @@
       flex-direction: column;
       gap: 6px;
       flex: 1;
+      min-width: 0;
     }
 
     .card-top {
@@ -625,6 +662,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
+      min-width: 0;
     }
 
     .card-name {
@@ -634,6 +672,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .card-cat {
@@ -920,7 +959,7 @@
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
-      .filter-top { grid-template-columns: 1fr 1fr; }
+      .filter-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .search-box { grid-column: 1 / -1; }
       .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .recipe-modal { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
@@ -929,12 +968,60 @@
     }
 
     @media (max-width: 600px) {
-      .container { padding: 0 16px; }
       .brand-sub { display: none; }
       .btn-download-sm { display: none; }
+      .lib-stats,
+      .shown-meta { white-space: normal; max-width: 100%; }
       .filter-deck { position: static; }
-      .filter-top { grid-template-columns: 1fr; }
-      .recipe-grid { grid-template-columns: 1fr; }
+      .filter-top { grid-template-columns: minmax(0, 1fr); }
+      .recipe-grid.is-masonry { gap: 10px; }
+      .masonry-col { gap: 10px; }
+      .recipe-grid.is-masonry .card-photo { max-height: 260px; }
+      .card-body { padding: 9px 10px 10px; gap: 4px; }
+      .card-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .card-name {
+        font-size: 13px;
+        line-height: 1.25;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        word-break: break-word;
+      }
+      .card-cat { font-size: 9.5px; }
+      .card-specs {
+        font-size: 10.5px;
+        line-height: 1.35;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        word-break: break-word;
+      }
+      .badge-film {
+        top: 6px;
+        left: 6px;
+        padding: 2px 6px;
+        font-size: 9px;
+        max-width: calc(100% - 12px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .badge-lag {
+        top: auto;
+        right: auto;
+        bottom: 6px;
+        left: 6px;
+        padding: 2px 5px;
+        font-size: 8.5px;
+      }
+      .photo-pager {
+        right: 6px;
+        bottom: 6px;
+        padding: 1px 4px;
+        font-size: 9.5px;
+      }
       .modal-backdrop { padding: 10px; }
     }
   </style>
@@ -1326,6 +1413,107 @@
         renderGrid();
       }
 
+      const masonryMql = window.matchMedia("(max-width: 960px)");
+
+      function buildRecipeCard(r) {
+        const thumbs = getThumbList(r);
+        const fallbacks = r.sampleImageURLs || (r.sampleImageURL ? [r.sampleImageURL] : []);
+        const filmLabel = FILM_NAMES[r.settings.film] || "Film";
+        const zeroLag = isZeroLag(r);
+
+        const card = document.createElement("article");
+        card.className = "recipe-card";
+        card.tabIndex = 0;
+
+        let imgIdx = 0;
+        const photoWrap = document.createElement("div");
+        photoWrap.className = "card-photo-wrap";
+
+        let imgEl = null;
+        if (thumbs.length > 0) {
+          imgEl = document.createElement("img");
+          imgEl.className = "card-photo";
+          imgEl.loading = "lazy";
+          imgEl.decoding = "async";
+          imgEl.src = thumbs[0];
+          imgEl.alt = `${r.name} — ${filmLabel} Fujifilm recipe sample photo`;
+          imgEl.onerror = () => {
+            if (fallbacks[imgIdx] && imgEl.src !== fallbacks[imgIdx]) {
+              imgEl.src = fallbacks[imgIdx];
+            }
+          };
+          photoWrap.appendChild(imgEl);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "card-no-photo";
+          ph.innerHTML = `<span style="font-size:18px;opacity:0.5;">◎</span><span>NO SAMPLE PHOTO</span>`;
+          photoWrap.appendChild(ph);
+        }
+
+        const filmBadge = document.createElement("span");
+        filmBadge.className = "badge-film";
+        filmBadge.textContent = filmLabel;
+        photoWrap.appendChild(filmBadge);
+
+        if (zeroLag) {
+          const lagBadge = document.createElement("span");
+          lagBadge.className = "badge-lag";
+          lagBadge.textContent = "0 LAG";
+          photoWrap.appendChild(lagBadge);
+        }
+
+        if (thumbs.length > 1 && imgEl) {
+          const pager = document.createElement("div");
+          pager.className = "photo-pager";
+          const bPrev = document.createElement("button");
+          bPrev.type = "button";
+          bPrev.textContent = "‹";
+          bPrev.setAttribute("aria-label", "Previous sample");
+          const lbl = document.createElement("span");
+          lbl.textContent = `1/${thumbs.length}`;
+          const bNext = document.createElement("button");
+          bNext.type = "button";
+          bNext.textContent = "›";
+          bNext.setAttribute("aria-label", "Next sample");
+
+          function flip(delta, e) {
+            e.stopPropagation();
+            imgIdx = (imgIdx + delta + thumbs.length) % thumbs.length;
+            imgEl.src = thumbs[imgIdx];
+            lbl.textContent = `${imgIdx + 1}/${thumbs.length}`;
+          }
+
+          bPrev.addEventListener("click", (e) => flip(-1, e));
+          bNext.addEventListener("click", (e) => flip(1, e));
+          pager.addEventListener("click", (e) => e.stopPropagation());
+          pager.append(bPrev, lbl, bNext);
+          photoWrap.appendChild(pager);
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="card-top">
+            <div class="card-name"></div>
+            <div class="card-cat"></div>
+          </div>
+          <div class="card-specs"></div>
+        `;
+        body.querySelector(".card-name").textContent = r.name;
+        body.querySelector(".card-cat").textContent = r.category || "";
+        body.querySelector(".card-specs").textContent = compactSummary(r);
+
+        card.append(photoWrap, body);
+        card.addEventListener("click", () => openModal(r, imgIdx));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(r, imgIdx);
+          }
+        });
+        return card;
+      }
+
       function renderGrid() {
         if (filtered.length === 0) {
           gridContainer.innerHTML = `<div class="state-box">No recipes match your filters. Try clearing your search or unchecking "Zero-Lag Only".</div>`;
@@ -1336,105 +1524,22 @@
         const shownCount = Math.min(filtered.length, currentPage * PAGE_SIZE);
         const slice = filtered.slice(0, shownCount);
         const grid = document.createElement("div");
-        grid.className = "recipe-grid";
+        const useMasonry = masonryMql.matches;
+        grid.className = useMasonry ? "recipe-grid is-masonry" : "recipe-grid";
 
-        for (const r of slice) {
-          const thumbs = getThumbList(r);
-          const fallbacks = r.sampleImageURLs || (r.sampleImageURL ? [r.sampleImageURL] : []);
-          const filmLabel = FILM_NAMES[r.settings.film] || "Film";
-          const zeroLag = isZeroLag(r);
-
-          const card = document.createElement("article");
-          card.className = "recipe-card";
-          card.tabIndex = 0;
-
-          let imgIdx = 0;
-          const photoWrap = document.createElement("div");
-          photoWrap.className = "card-photo-wrap";
-
-          let imgEl = null;
-          if (thumbs.length > 0) {
-            imgEl = document.createElement("img");
-            imgEl.className = "card-photo";
-            imgEl.loading = "lazy";
-            imgEl.decoding = "async";
-            imgEl.src = thumbs[0];
-            imgEl.alt = `${r.name} — ${filmLabel} Fujifilm recipe sample photo`;
-            imgEl.onerror = () => {
-              if (fallbacks[imgIdx] && imgEl.src !== fallbacks[imgIdx]) {
-                imgEl.src = fallbacks[imgIdx];
-              }
-            };
-            photoWrap.appendChild(imgEl);
-          } else {
-            const ph = document.createElement("div");
-            ph.className = "card-no-photo";
-            ph.innerHTML = `<span style="font-size:18px;opacity:0.5;">◎</span><span>NO SAMPLE PHOTO</span>`;
-            photoWrap.appendChild(ph);
-          }
-
-          const filmBadge = document.createElement("span");
-          filmBadge.className = "badge-film";
-          filmBadge.textContent = filmLabel;
-          photoWrap.appendChild(filmBadge);
-
-          if (zeroLag) {
-            const lagBadge = document.createElement("span");
-            lagBadge.className = "badge-lag";
-            lagBadge.textContent = "0 LAG";
-            photoWrap.appendChild(lagBadge);
-          }
-
-          if (thumbs.length > 1 && imgEl) {
-            const pager = document.createElement("div");
-            pager.className = "photo-pager";
-            const bPrev = document.createElement("button");
-            bPrev.type = "button";
-            bPrev.textContent = "‹";
-            bPrev.setAttribute("aria-label", "Previous sample");
-            const lbl = document.createElement("span");
-            lbl.textContent = `1/${thumbs.length}`;
-            const bNext = document.createElement("button");
-            bNext.type = "button";
-            bNext.textContent = "›";
-            bNext.setAttribute("aria-label", "Next sample");
-
-            function flip(delta, e) {
-              e.stopPropagation();
-              imgIdx = (imgIdx + delta + thumbs.length) % thumbs.length;
-              imgEl.src = thumbs[imgIdx];
-              lbl.textContent = `${imgIdx + 1}/${thumbs.length}`;
-            }
-
-            bPrev.addEventListener("click", (e) => flip(-1, e));
-            bNext.addEventListener("click", (e) => flip(1, e));
-            pager.addEventListener("click", (e) => e.stopPropagation());
-            pager.append(bPrev, lbl, bNext);
-            photoWrap.appendChild(pager);
-          }
-
-          const body = document.createElement("div");
-          body.className = "card-body";
-          body.innerHTML = `
-            <div class="card-top">
-              <div class="card-name"></div>
-              <div class="card-cat"></div>
-            </div>
-            <div class="card-specs"></div>
-          `;
-          body.querySelector(".card-name").textContent = r.name;
-          body.querySelector(".card-cat").textContent = r.category || "";
-          body.querySelector(".card-specs").textContent = compactSummary(r);
-
-          card.append(photoWrap, body);
-          card.addEventListener("click", () => openModal(r, imgIdx));
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              openModal(r, imgIdx);
-            }
+        if (useMasonry) {
+          const colA = document.createElement("div");
+          const colB = document.createElement("div");
+          colA.className = "masonry-col";
+          colB.className = "masonry-col";
+          slice.forEach((r, idx) => {
+            (idx % 2 === 0 ? colA : colB).appendChild(buildRecipeCard(r));
           });
-          grid.appendChild(card);
+          grid.append(colA, colB);
+        } else {
+          for (const r of slice) {
+            grid.appendChild(buildRecipeCard(r));
+          }
         }
 
         gridContainer.innerHTML = "";
@@ -1448,6 +1553,16 @@
         } else {
           loadMoreWrap.style.display = "none";
         }
+      }
+
+      if (masonryMql.addEventListener) {
+        masonryMql.addEventListener("change", () => {
+          if (filtered.length > 0) renderGrid();
+        });
+      } else if (masonryMql.addListener) {
+        masonryMql.addListener(() => {
+          if (filtered.length > 0) renderGrid();
+        });
       }
 
       // Modal rendering
