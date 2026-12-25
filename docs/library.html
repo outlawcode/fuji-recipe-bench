@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipe Library — Fuji Recipe Bench (1,297 Fujifilm Film Recipes)</title>
+  <meta name="description" content="Browse 1,297 Fujifilm film simulation recipes with real camera-shot sample photos. Filter by Film Simulation, lighting mood, or Zero-Lag, copy settings, or send straight to your camera over USB-C." />
+  <link rel="icon" type="image/png" href="assets/AppIcon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fuji Recipe Bench — 1,297 Fujifilm Film Recipes" />
+  <meta property="og:description" content="Explore 1,297 Fujifilm X-Series & GFX recipes with real sample photos. Filter by Film Simulation, mood, or Zero-Lag." />
+  <meta property="og:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
+  <meta property="og:url" content="https://outlawcode.github.io/fuji-recipe-bench/library.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --chassis: #0b0c0d;
+      --graphite: #121316;
+      --well: #181a1e;
+      --face: #202227;
+      --hairline: #272930;
+      --hairline-hi: #3a3e48;
+      --ivory: #ecece8;
+      --titanium: #a1a5ae;
+      --steel: #70747e;
+      --shutter-red: #d42e25;
+      --shutter-red-hi: #e23b31;
+      --brass: #d8a25e;
+      --optic: #a8bdc9;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Inter", system-ui, sans-serif;
+      --mono: "SF Mono", "Cascadia Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--chassis);
+      color: var(--ivory);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      background:
+        radial-gradient(1200px 560px at 50% -80px, rgba(255, 255, 255, 0.04), transparent 70%),
+        var(--chassis);
+      color: var(--ivory);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 12, 13, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--ivory);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 1.1px;
+      color: var(--steel);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--titanium);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ivory);
+    }
+
+    .nav-links a.active {
+      color: var(--brass);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-download-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 13px;
+      background: var(--shutter-red);
+      color: #fff;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .btn-download-sm:hover { background: var(--shutter-red-hi); }
+
+    /* Mobile Hamburger Button */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      color: var(--ivory);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* Mobile Slide-Out Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 6, 8, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(310px, 86vw);
+      background: var(--graphite);
+      border-left: 1px solid var(--hairline-hi);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      height: 64px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--chassis);
+    }
+
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--ivory);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      background: var(--well);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ivory);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 4px;
+      background: rgba(24, 26, 30, 0.55);
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a.active {
+      border-color: rgba(216, 162, 94, 0.45);
+      background: rgba(216, 162, 94, 0.1);
+      color: var(--brass);
+    }
+
+    .drawer-foot {
+      padding: 16px;
+      border-top: 1px solid var(--hairline);
+      background: var(--chassis);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 3px;
+      background: var(--shutter-red);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Hero Header */
+    .lib-hero {
+      padding: 40px 0 26px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .red-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--shutter-red);
+      display: inline-block;
+    }
+
+    .lib-hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+
+    .lib-sub {
+      margin: 10px 0 0;
+      max-width: 660px;
+      color: var(--titanium);
+      font-size: 15.5px;
+    }
+
+    .lib-stats {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--optic);
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    /* Sticky Filter Deck */
+    .filter-deck {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(11, 12, 13, 0.94);
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .filter-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      min-width: 0;
+    }
+
+    .search-box:focus-within { border-color: var(--brass); }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .search-box input::placeholder { color: var(--steel); }
+
+    .clear-btn {
+      background: var(--face);
+      border: 1px solid var(--hairline);
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-btn.visible { display: inline-block; }
+
+    .film-select {
+      height: 40px;
+      padding: 0 12px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--titanium);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .toggle-pill input { accent-color: var(--shutter-red); margin: 0; cursor: pointer; }
+    .toggle-pill.active { border-color: rgba(216, 162, 94, 0.55); color: var(--ivory); }
+
+    .cat-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cat-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cat-chip {
+      height: 30px;
+      padding: 0 12px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .cat-chip:hover { color: var(--ivory); border-color: var(--hairline-hi); }
+
+    .cat-chip.active {
+      background: var(--ivory);
+      color: var(--chassis);
+      border-color: var(--ivory);
+    }
+
+    .shown-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--steel);
+      white-space: nowrap;
+    }
+
+    /* Recipe Grid */
+    .grid-section {
+      padding: 26px 0 64px;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .recipe-card {
+      background: var(--graphite);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .recipe-card:hover {
+      border-color: rgba(216, 162, 94, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0d0e11;
+      overflow: hidden;
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .recipe-card:hover .card-photo { transform: scale(1.025); }
+
+    .card-no-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--steel);
+      background: linear-gradient(145deg, #121419, #0c0d10);
+    }
+
+    .badge-film {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .badge-lag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 7px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid rgba(216, 162, 94, 0.45);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--brass);
+    }
+
+    .photo-pager {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 5px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ivory);
+    }
+
+    .photo-pager button {
+      background: transparent;
+      border: 0;
+      color: var(--ivory);
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .photo-pager button:hover { color: var(--brass); }
+
+    .card-body {
+      padding: 13px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-cat {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--steel);
+      flex-shrink: 0;
+    }
+
+    .card-specs {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--titanium);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .load-more-wrap {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-load-more {
+      height: 44px;
+      padding: 0 28px;
+      background: var(--face);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-load-more:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .state-box {
+      padding: 64px 20px;
+      text-align: center;
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 13px;
+      border: 1px dashed var(--hairline);
+      border-radius: 5px;
+      background: rgba(18, 19, 22, 0.6);
+    }
+
+    /* Recipe Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(5, 6, 8, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .recipe-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 6px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .modal-media {
+      position: relative;
+      background: #08090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    .modal-media img {
+      max-width: 100%;
+      max-height: 82vh;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ivory);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-arrow:hover { border-color: var(--brass); color: var(--brass); }
+    .modal-arrow.prev { left: 14px; }
+    .modal-arrow.next { right: 14px; }
+
+    .modal-photo-count {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid var(--hairline-hi);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ivory);
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .modal-head {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chassis);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .modal-badges {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .m-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: var(--face);
+      color: var(--ivory);
+      border: 1px solid var(--hairline-hi);
+    }
+
+    .m-badge.brass { color: var(--brass); border-color: rgba(216, 162, 94, 0.45); background: rgba(216, 162, 94, 0.1); }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 3px;
+      background: var(--well);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ivory);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+
+    .specs-table tr { border-bottom: 1px solid rgba(39, 41, 48, 0.7); }
+    .specs-table td { padding: 8px 20px; }
+    .specs-table td:first-child { color: var(--titanium); }
+    .specs-table td:last-child { text-align: right; font-weight: 700; color: var(--ivory); }
+
+    .modal-actions {
+      padding: 16px 20px 20px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--hairline);
+      background: var(--chassis);
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-m {
+      height: 38px;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--hairline-hi);
+      background: var(--face);
+      color: var(--ivory);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-m:hover { border-color: var(--brass); color: var(--brass); }
+
+    .btn-m-primary {
+      height: 42px;
+      border-radius: 3px;
+      background: var(--shutter-red);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-m-primary:hover { background: var(--shutter-red-hi); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 32px 0 44px;
+      font-size: 13px;
+      color: var(--titanium);
+    }
+
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--optic);
+    }
+
+    .foot-links a:hover { color: var(--ivory); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .filter-top { grid-template-columns: 1fr 1fr; }
+      .search-box { grid-column: 1 / -1; }
+      .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recipe-modal { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+      .modal-info { max-height: none; overflow-y: visible; border-left: 0; border-top: 1px solid var(--hairline); }
+      .modal-media { min-height: 260px; max-height: 44vh; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .brand-sub { display: none; }
+      .btn-download-sm { display: none; }
+      .filter-deck { position: static; }
+      .filter-top { grid-template-columns: 1fr; }
+      .recipe-grid { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <img src="assets/AppIcon.png" alt="Fuji Recipe Bench" />
+        <div>
+          <div class="brand-title">FUJI RECIPE BENCH</div>
+          <div class="brand-sub">RECIPE LIBRARY</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./#download">Download</a>
+        <a href="library.html" class="active">Library</a>
+        <a href="./#video">Video</a>
+        <a href="./#cameras">Check Camera</a>
+        <a href="./#install">Install</a>
+        <a href="./#changelog">Changelog</a>
+      </nav>
+
+      <div class="topbar-right">
+        <a class="btn-download-sm" href="./#download">Download App</a>
+        <button
+          class="menu-toggle"
+          id="menu-open-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="drawer-title">NAVIGATION</span>
+      <button class="drawer-close" id="menu-close-btn" type="button" aria-label="Close menu">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="./">Home <span>↗</span></a>
+      <a href="library.html" class="active">Recipe Library <span id="drawer-lib-count">1,297</span></a>
+      <a href="./#video">Video Walkthrough <span>→</span></a>
+      <a href="./#features">Features <span>→</span></a>
+      <a href="./#cameras">Check Camera <span>→</span></a>
+      <a href="./#install">Install Guide <span>→</span></a>
+      <a href="./#setup">USB Setup <span>→</span></a>
+      <a href="./#changelog">Changelog <span>→</span></a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="drawer-cta" href="./#download">Download Free App (macOS &amp; Win)</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="lib-hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="red-dot"></span>
+          <span>FUJIFILM X-SERIES &amp; GFX • COMMUNITY ARCHIVE</span>
+        </div>
+        <div class="lib-hero-row">
+          <div>
+            <h1>Fujifilm Recipe Library</h1>
+            <p class="lib-sub">
+              Explore real camera-shot recipes across 21 Film Simulations. Click any card for full menu-order settings, copy with one click, or send straight to your camera’s <code style="font-family:var(--mono);color:var(--ivory)">C1–CN</code> slots using the free desktop app.
+            </p>
+          </div>
+          <div class="lib-stats" id="lib-stats">LOADING CATALOG…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-deck">
+      <div class="container">
+        <div class="filter-top">
+          <div class="search-box">
+            <span style="color:var(--steel);font-family:var(--mono);font-size:13px;">⌕</span>
+            <input
+              id="lib-search"
+              type="text"
+              placeholder="Search recipes (Portra, Cuban, Gold, Acros, Classic Chrome, Night…)"
+              autocomplete="off"
+            />
+            <button class="clear-btn" id="lib-clear" type="button">Clear</button>
+          </div>
+
+          <select class="film-select" id="lib-film" aria-label="Filter by Film Simulation">
+            <option value="">All Film Simulations</option>
+          </select>
+
+          <label class="toggle-pill active" id="pill-photos">
+            <input type="checkbox" id="chk-photos" checked />
+            <span>Real Photos Only</span>
+          </label>
+
+          <label class="toggle-pill" id="pill-nolag">
+            <input type="checkbox" id="chk-nolag" />
+            <span>Zero-Lag Only</span>
+          </label>
+        </div>
+
+        <div class="cat-row">
+          <div class="cat-chips" id="cat-chips">
+            <button class="cat-chip active" data-cat="" type="button">All</button>
+            <button class="cat-chip" data-cat="Daylight" type="button">Daylight</button>
+            <button class="cat-chip" data-cat="Warm Film" type="button">Warm Film</button>
+            <button class="cat-chip" data-cat="Portrait" type="button">Portrait</button>
+            <button class="cat-chip" data-cat="Street" type="button">Street</button>
+            <button class="cat-chip" data-cat="Night" type="button">Night</button>
+            <button class="cat-chip" data-cat="Landscape" type="button">Landscape</button>
+            <button class="cat-chip" data-cat="B&W" type="button">B&amp;W</button>
+          </div>
+          <div class="shown-meta" id="shown-meta">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-section">
+      <div class="container">
+        <div id="grid-container">
+          <div class="state-box">Loading recipes and real sample photos…</div>
+        </div>
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button class="btn-load-more" id="btn-load-more" type="button">Load More Recipes</button>
+          <span class="shown-meta" id="load-more-hint"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="recipe-modal">
+      <div class="modal-media" id="modal-media">
+        <img id="modal-img" src="" alt="" />
+        <button class="modal-arrow prev" id="modal-prev" type="button" aria-label="Previous photo">‹</button>
+        <button class="modal-arrow next" id="modal-next" type="button" aria-label="Next photo">›</button>
+        <div class="modal-photo-count" id="modal-photo-count">1 / 1</div>
+      </div>
+
+      <div class="modal-info">
+        <div class="modal-head">
+          <div>
+            <h2 id="modal-title">Recipe Name</h2>
+            <div class="modal-badges" id="modal-badges"></div>
+          </div>
+          <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+
+        <table class="specs-table" id="modal-specs"></table>
+
+        <div class="modal-actions">
+          <div class="modal-btn-row">
+            <button class="btn-m" id="btn-copy-recipe" type="button">Copy Settings</button>
+            <button class="btn-m" id="btn-share-recipe" type="button">Copy Link</button>
+          </div>
+          <a class="btn-m-primary" href="./#download">
+            <span>Send to Camera via USB-C — Free App →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>
+        All film recipes &amp; sample photographs belong to their original creators (Fuji X Weekly, Film.Recipes, FilmSimRecipes, ShutterGroove, RossAndHisJPEGs &amp; Fujifilm community).
+      </div>
+      <div class="foot-links">
+        <a href="./">← Back to Home</a>
+        <a href="./#credits">Full Credits</a>
+        <a href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const R2_RECIPES_URL = "https://pub-4dee418d4f2a45289695919e9e55c893.r2.dev/catalog/recipes.json";
+      const PAGE_SIZE = 24;
+
+      const FILM_NAMES = {
+        1: "Provia / Standard",
+        2: "Velvia / Vivid",
+        3: "Astia / Soft",
+        4: "PRO Neg. Hi",
+        5: "PRO Neg. Std",
+        6: "Monochrome",
+        7: "Monochrome + Ye",
+        8: "Monochrome + R",
+        9: "Monochrome + G",
+        10: "Sepia",
+        11: "Classic Chrome",
+        12: "Acros",
+        13: "Acros + Ye",
+        14: "Acros + R",
+        15: "Acros + G",
+        16: "Eterna / Cinema",
+        17: "Classic Neg.",
+        18: "Eterna Bleach Bypass",
+        19: "Nostalgic Neg.",
+        20: "Reala Ace",
+        21: "Forte Chrome"
+      };
+      const MONO_IDS = new Set([6, 7, 8, 9, 10, 12, 13, 14, 15]);
+
+      // Mobile Drawer logic
+      const openBtn = document.getElementById("menu-open-btn");
+      const closeBtn = document.getElementById("menu-close-btn");
+      const drawer = document.getElementById("mobile-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+
+      function setDrawer(open) {
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+        drawer.setAttribute("aria-hidden", String(!open));
+        openBtn.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("no-scroll", open);
+      }
+
+      openBtn.addEventListener("click", () => setDrawer(true));
+      closeBtn.addEventListener("click", () => setDrawer(false));
+      backdrop.addEventListener("click", () => setDrawer(false));
+      drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+
+      // Library state
+      let allRecipes = [];
+      let filtered = [];
+      let shownCount = PAGE_SIZE;
+      let activeCat = "";
+      let activeFilm = "";
+      let searchQuery = "";
+      let onlyPhotos = true;
+      let onlyNoLag = false;
+
+      const searchInput = document.getElementById("lib-search");
+      const clearBtn = document.getElementById("lib-clear");
+      const filmSelect = document.getElementById("lib-film");
+      const chkPhotos = document.getElementById("chk-photos");
+      const chkNoLag = document.getElementById("chk-nolag");
+      const pillPhotos = document.getElementById("pill-photos");
+      const pillNoLag = document.getElementById("pill-nolag");
+      const catChips = document.querySelectorAll(".cat-chip");
+      const gridContainer = document.getElementById("grid-container");
+      const shownMeta = document.getElementById("shown-meta");
+      const libStats = document.getElementById("lib-stats");
+      const loadMoreWrap = document.getElementById("load-more-wrap");
+      const btnLoadMore = document.getElementById("btn-load-more");
+      const loadMoreHint = document.getElementById("load-more-hint");
+
+      // Modal elements
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      const modalImg = document.getElementById("modal-img");
+      const modalMedia = document.getElementById("modal-media");
+      const modalPrev = document.getElementById("modal-prev");
+      const modalNext = document.getElementById("modal-next");
+      const modalPhotoCount = document.getElementById("modal-photo-count");
+      const modalTitle = document.getElementById("modal-title");
+      const modalBadges = document.getElementById("modal-badges");
+      const modalSpecs = document.getElementById("modal-specs");
+      const modalClose = document.getElementById("modal-close");
+      const btnCopyRecipe = document.getElementById("btn-copy-recipe");
+      const btnShareRecipe = document.getElementById("btn-share-recipe");
+
+      let modalRecipe = null;
+      let modalPhotoIdx = 0;
+
+      function fmtSigned(v) {
+        const n = Number(v || 0);
+        if (Math.abs(Math.round(n) - n) < 0.05) {
+          const i = Math.round(n);
+          return i > 0 ? `+${i}` : `${i}`;
+        }
+        return n > 0 ? `+${n.toFixed(1)}` : n.toFixed(1);
+      }
+
+      function getThumbList(r) {
+        if (r.r2ThumbURLs && r.r2ThumbURLs.length) return r.r2ThumbURLs;
+        if (r.sampleImageURLs && r.sampleImageURLs.length) return r.sampleImageURLs;
+        return r.sampleImageURL ? [r.sampleImageURL] : [];
+      }
+
+      function getFullList(r) {
+        if (r.r2FullURLs && r.r2FullURLs.length) return r.r2FullURLs;
+        if (r.r2ThumbURLs && r.r2ThumbURLs.length) return r.r2ThumbURLs;
+        if (r.sampleImageURLs && r.sampleImageURLs.length) return r.sampleImageURLs;
+        return r.sampleImageURL ? [r.sampleImageURL] : [];
+      }
+
+      function isZeroLag(r) {
+        const s = r.settings || {};
+        return (s.grain === "Off" || !s.grain) && Number(s.clarity || 0) === 0;
+      }
+
+      function compactSummary(r) {
+        const s = r.settings || {};
+        const wb = s.whiteBalance === "Kelvin" ? `${s.wbKelvin || 5500}K` : (s.whiteBalance || "Auto");
+        return `${s.dynamicRange || "DR100"} • ${wb} R${fmtSigned(s.wbRed)} B${fmtSigned(s.wbBlue)} • H${fmtSigned(s.highlight)} S${fmtSigned(s.shadow)}`;
+      }
+
+      function slugFor(r) {
+        return `${r.name}-${r.settings.film}-${r.settings.wbRed}-${r.settings.wbBlue}`
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "");
+      }
+
+      function populateFilmDropdown() {
+        const counts = {};
+        for (const r of allRecipes) {
+          const f = r.settings && r.settings.film;
+          if (f) counts[f] = (counts[f] || 0) + 1;
+        }
+        for (const [idStr, label] of Object.entries(FILM_NAMES)) {
+          const c = counts[Number(idStr)] || 0;
+          if (c > 0) {
+            const opt = document.createElement("option");
+            opt.value = idStr;
+            opt.textContent = `${label} (${c})`;
+            filmSelect.appendChild(opt);
+          }
+        }
+      }
+
+      function applyFilters(resetPage = true) {
+        if (resetPage) shownCount = PAGE_SIZE;
+        const q = searchQuery.trim().toLowerCase();
+        filtered = allRecipes.filter((r) => {
+          const s = r.settings || {};
+          if (onlyPhotos && getThumbList(r).length === 0) return false;
+          if (onlyNoLag && !isZeroLag(r)) return false;
+          if (activeCat && r.category !== activeCat) return false;
+          if (activeFilm && String(s.film) !== activeFilm) return false;
+          if (q) {
+            const filmName = (FILM_NAMES[s.film] || "").toLowerCase();
+            const hay = `${r.name} ${filmName} ${r.category || ""} ${s.whiteBalance || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        // Sort: real-photo recipes first, then newest / alphabetical cleanly
+        filtered.sort((a, b) => {
+          const pa = getThumbList(a).length > 0 ? 1 : 0;
+          const pb = getThumbList(b).length > 0 ? 1 : 0;
+          if (pa !== pb) return pb - pa;
+          return a.name.localeCompare(b.name);
+        });
+
+        shownMeta.textContent = `${filtered.length.toLocaleString()} MATCHING • ${allRecipes.length.toLocaleString()} TOTAL`;
+        renderGrid();
+      }
+
+      function renderGrid() {
+        if (filtered.length === 0) {
+          gridContainer.innerHTML = `<div class="state-box">No recipes match your filters. Try clearing your search or unchecking "Zero-Lag Only".</div>`;
+          loadMoreWrap.style.display = "none";
+          return;
+        }
+
+        const slice = filtered.slice(0, shownCount);
+        const grid = document.createElement("div");
+        grid.className = "recipe-grid";
+
+        for (const r of slice) {
+          const thumbs = getThumbList(r);
+          const fallbacks = r.sampleImageURLs || (r.sampleImageURL ? [r.sampleImageURL] : []);
+          const filmLabel = FILM_NAMES[r.settings.film] || "Film";
+          const zeroLag = isZeroLag(r);
+
+          const card = document.createElement("article");
+          card.className = "recipe-card";
+          card.tabIndex = 0;
+
+          let imgIdx = 0;
+          const photoWrap = document.createElement("div");
+          photoWrap.className = "card-photo-wrap";
+
+          let imgEl = null;
+          if (thumbs.length > 0) {
+            imgEl = document.createElement("img");
+            imgEl.className = "card-photo";
+            imgEl.loading = "lazy";
+            imgEl.decoding = "async";
+            imgEl.src = thumbs[0];
+            imgEl.alt = `${r.name} — ${filmLabel} Fujifilm recipe sample photo`;
+            imgEl.onerror = () => {
+              if (fallbacks[imgIdx] && imgEl.src !== fallbacks[imgIdx]) {
+                imgEl.src = fallbacks[imgIdx];
+              }
+            };
+            photoWrap.appendChild(imgEl);
+          } else {
+            const ph = document.createElement("div");
+            ph.className = "card-no-photo";
+            ph.innerHTML = `<span style="font-size:18px;opacity:0.5;">◎</span><span>NO SAMPLE PHOTO</span>`;
+            photoWrap.appendChild(ph);
+          }
+
+          const filmBadge = document.createElement("span");
+          filmBadge.className = "badge-film";
+          filmBadge.textContent = filmLabel;
+          photoWrap.appendChild(filmBadge);
+
+          if (zeroLag) {
+            const lagBadge = document.createElement("span");
+            lagBadge.className = "badge-lag";
+            lagBadge.textContent = "0 LAG";
+            photoWrap.appendChild(lagBadge);
+          }
+
+          if (thumbs.length > 1 && imgEl) {
+            const pager = document.createElement("div");
+            pager.className = "photo-pager";
+            const bPrev = document.createElement("button");
+            bPrev.type = "button";
+            bPrev.textContent = "‹";
+            bPrev.setAttribute("aria-label", "Previous sample");
+            const lbl = document.createElement("span");
+            lbl.textContent = `1/${thumbs.length}`;
+            const bNext = document.createElement("button");
+            bNext.type = "button";
+            bNext.textContent = "›";
+            bNext.setAttribute("aria-label", "Next sample");
+
+            function flip(delta, e) {
+              e.stopPropagation();
+              imgIdx = (imgIdx + delta + thumbs.length) % thumbs.length;
+              imgEl.src = thumbs[imgIdx];
+              lbl.textContent = `${imgIdx + 1}/${thumbs.length}`;
+            }
+
+            bPrev.addEventListener("click", (e) => flip(-1, e));
+            bNext.addEventListener("click", (e) => flip(1, e));
+            pager.addEventListener("click", (e) => e.stopPropagation());
+            pager.append(bPrev, lbl, bNext);
+            photoWrap.appendChild(pager);
+          }
+
+          const body = document.createElement("div");
+          body.className = "card-body";
+          body.innerHTML = `
+            <div class="card-top">
+              <div class="card-name"></div>
+              <div class="card-cat"></div>
+            </div>
+            <div class="card-specs"></div>
+          `;
+          body.querySelector(".card-name").textContent = r.name;
+          body.querySelector(".card-cat").textContent = r.category || "";
+          body.querySelector(".card-specs").textContent = compactSummary(r);
+
+          card.append(photoWrap, body);
+          card.addEventListener("click", () => openModal(r, imgIdx));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(r, imgIdx);
+            }
+          });
+          grid.appendChild(card);
+        }
+
+        gridContainer.innerHTML = "";
+        gridContainer.appendChild(grid);
+
+        if (filtered.length > shownCount) {
+          loadMoreWrap.style.display = "flex";
+          const rem = filtered.length - shownCount;
+          btnLoadMore.textContent = `Load More (${Math.min(PAGE_SIZE, rem)} more)`;
+          loadMoreHint.textContent = `Showing ${shownCount.toLocaleString()} of ${filtered.length.toLocaleString()} recipes`;
+        } else {
+          loadMoreWrap.style.display = "none";
+        }
+      }
+
+      // Modal rendering
+      function updateModalPhoto() {
+        if (!modalRecipe) return;
+        const fulls = getFullList(modalRecipe);
+        const fallbacks = modalRecipe.sampleImageURLs || (modalRecipe.sampleImageURL ? [modalRecipe.sampleImageURL] : []);
+        if (fulls.length === 0) {
+          modalImg.style.display = "none";
+          modalPrev.style.display = "none";
+          modalNext.style.display = "none";
+          modalPhotoCount.textContent = "NO SAMPLE PHOTO";
+          return;
+        }
+        modalImg.style.display = "block";
+        modalPhotoIdx = (modalPhotoIdx + fulls.length) % fulls.length;
+        modalImg.src = fulls[modalPhotoIdx];
+        modalImg.alt = `${modalRecipe.name} sample photo ${modalPhotoIdx + 1}`;
+        modalImg.onerror = () => {
+          if (fallbacks[modalPhotoIdx] && modalImg.src !== fallbacks[modalPhotoIdx]) {
+            modalImg.src = fallbacks[modalPhotoIdx];
+          }
+        };
+        const multi = fulls.length > 1;
+        modalPrev.style.display = multi ? "block" : "none";
+        modalNext.style.display = multi ? "block" : "none";
+        modalPhotoCount.textContent = `${modalPhotoIdx + 1} / ${fulls.length}`;
+      }
+
+      function buildRecipeText(r) {
+        const s = r.settings || {};
+        const film = FILM_NAMES[s.film] || "Classic Chrome";
+        const wb = s.whiteBalance === "Kelvin" ? `${s.wbKelvin || 5500}K` : (s.whiteBalance || "Auto");
+        const lines = [
+          `${r.name} — Fujifilm Film Recipe`,
+          `Film Simulation: ${film}`,
+          `Dynamic Range: ${s.dynamicRange || "DR100"}`,
+          `D-Range Priority: ${s.dRangePriority || "Off"}`,
+          `Grain Effect: ${s.grain || "Off"}`,
+          `Color Chrome Effect: ${s.colorChrome || "Off"}`,
+          `Color Chrome FX Blue: ${s.colorChromeFxBlue || "Off"}`,
+          `White Balance: ${wb} (R: ${fmtSigned(s.wbRed)}, B: ${fmtSigned(s.wbBlue)})`,
+          `Highlight: ${fmtSigned(s.highlight)}`,
+          `Shadow: ${fmtSigned(s.shadow)}`,
+          `Color: ${fmtSigned(s.color)}`,
+          `Sharpness: ${fmtSigned(s.sharpness)}`,
+          `High ISO NR: ${fmtSigned(s.highIsoNr)}`,
+          `Clarity: ${fmtSigned(s.clarity)}`
+        ];
+        if (MONO_IDS.has(s.film) && (s.monoWarmCool || s.monoMagentaGreen)) {
+          lines.push(`Monochromatic Color: WC ${fmtSigned(s.monoWarmCool)}, MG ${fmtSigned(s.monoMagentaGreen)}`);
+        }
+        lines.push("", "Send directly to your Fujifilm via USB-C: https://outlawcode.github.io/fuji-recipe-bench/");
+        return lines.join("\n");
+      }
+
+      function openModal(r, startIdx = 0) {
+        modalRecipe = r;
+        modalPhotoIdx = startIdx;
+        const s = r.settings || {};
+        const film = FILM_NAMES[s.film] || "Film";
+
+        modalTitle.textContent = r.name;
+        modalBadges.innerHTML = "";
+        const b1 = document.createElement("span");
+        b1.className = "m-badge";
+        b1.textContent = film;
+        modalBadges.appendChild(b1);
+
+        if (r.category) {
+          const b2 = document.createElement("span");
+          b2.className = "m-badge";
+          b2.textContent = r.category;
+          modalBadges.appendChild(b2);
+        }
+        if (isZeroLag(r)) {
+          const b3 = document.createElement("span");
+          b3.className = "m-badge brass";
+          b3.textContent = "0 LAG • CLEAN";
+          modalBadges.appendChild(b3);
+        }
+
+        const wb = s.whiteBalance === "Kelvin" ? `Kelvin (${s.wbKelvin || 5500}K)` : (s.whiteBalance || "Auto");
+        const rows = [
+          ["Film Simulation", film],
+          ["Dynamic Range", s.dynamicRange || "DR100"],
+          ["D-Range Priority", s.dRangePriority || "Off"],
+          ["Grain Effect", s.grain || "Off"],
+          ["Color Chrome Effect", s.colorChrome || "Off"],
+          ["Color Chrome FX Blue", s.colorChromeFxBlue || "Off"],
+          ["White Balance", wb],
+          ["WB Shift", `R ${fmtSigned(s.wbRed)}  /  B ${fmtSigned(s.wbBlue)}`],
+          ["Highlight", fmtSigned(s.highlight)],
+          ["Shadow", fmtSigned(s.shadow)],
+          ["Color", fmtSigned(s.color)],
+          ["Sharpness", fmtSigned(s.sharpness)],
+          ["High ISO NR", fmtSigned(s.highIsoNr)],
+          ["Clarity", fmtSigned(s.clarity)]
+        ];
+        if (MONO_IDS.has(s.film) && (s.monoWarmCool || s.monoMagentaGreen)) {
+          rows.push(["Monochromatic Color", `WC ${fmtSigned(s.monoWarmCool)} / MG ${fmtSigned(s.monoMagentaGreen)}`]);
+        }
+
+        modalSpecs.innerHTML = "";
+        for (const [k, v] of rows) {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          const td2 = document.createElement("td");
+          td1.textContent = k;
+          td2.textContent = v;
+          tr.append(td1, td2);
+          modalSpecs.appendChild(tr);
+        }
+
+        updateModalPhoto();
+        modalBackdrop.classList.add("open");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        document.body.classList.remove("no-scroll");
+        modalRecipe = null;
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      modalPrev.addEventListener("click", () => { modalPhotoIdx -= 1; updateModalPhoto(); });
+      modalNext.addEventListener("click", () => { modalPhotoIdx += 1; updateModalPhoto(); });
+
+      btnCopyRecipe.addEventListener("click", () => {
+        if (!modalRecipe || !navigator.clipboard) return;
+        navigator.clipboard.writeText(buildRecipeText(modalRecipe)).then(() => {
+          btnCopyRecipe.textContent = "Copied ✓";
+          setTimeout(() => { btnCopyRecipe.textContent = "Copy Settings"; }, 1800);
+        }).catch(() => {});
+      });
+
+      btnShareRecipe.addEventListener("click", () => {
+        if (!modalRecipe || !navigator.clipboard) return;
+        const url = `${window.location.origin}${window.location.pathname}?recipe=${encodeURIComponent(slugFor(modalRecipe))}`;
+        navigator.clipboard.writeText(url).then(() => {
+          btnShareRecipe.textContent = "Link Copied ✓";
+          setTimeout(() => { btnShareRecipe.textContent = "Copy Link"; }, 1800);
+        }).catch(() => {});
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (modalBackdrop.classList.contains("open")) closeModal();
+          else if (drawer.classList.contains("open")) setDrawer(false);
+        } else if (modalBackdrop.classList.contains("open")) {
+          if (e.key === "ArrowLeft") { modalPhotoIdx -= 1; updateModalPhoto(); }
+          else if (e.key === "ArrowRight") { modalPhotoIdx += 1; updateModalPhoto(); }
+        }
+      });
+
+      // Filter events
+      searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        clearBtn.classList.toggle("visible", searchQuery.length > 0);
+        applyFilters(true);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearBtn.classList.remove("visible");
+        applyFilters(true);
+        searchInput.focus();
+      });
+
+      filmSelect.addEventListener("change", () => {
+        activeFilm = filmSelect.value;
+        applyFilters(true);
+      });
+
+      chkPhotos.addEventListener("change", () => {
+        onlyPhotos = chkPhotos.checked;
+        pillPhotos.classList.toggle("active", onlyPhotos);
+        applyFilters(true);
+      });
+
+      chkNoLag.addEventListener("change", () => {
+        onlyNoLag = chkNoLag.checked;
+        pillNoLag.classList.toggle("active", onlyNoLag);
+        applyFilters(true);
+      });
+
+      catChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          catChips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          activeCat = chip.getAttribute("data-cat") || "";
+          applyFilters(true);
+        });
+      });
+
+      btnLoadMore.addEventListener("click", () => {
+        shownCount += PAGE_SIZE;
+        renderGrid();
+      });
+
+      // Load live catalog from R2 (with sessionStorage cache for instant back-navigation)
+      async function boot() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("q")) {
+          searchQuery = params.get("q");
+          searchInput.value = searchQuery;
+          clearBtn.classList.add("visible");
+        }
+        if (params.get("cat")) {
+          activeCat = params.get("cat");
+          catChips.forEach((c) => c.classList.toggle("active", (c.getAttribute("data-cat") || "") === activeCat));
+        }
+
+        try {
+          let data = null;
+          const cached = sessionStorage.getItem("fujiLibCatalogV1");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && Date.now() - parsed.ts < 10 * 60 * 1000 && Array.isArray(parsed.recipes)) {
+              data = parsed.recipes;
+            }
+          }
+          if (!data) {
+            const res = await fetch(R2_RECIPES_URL, { cache: "no-cache" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            data = await res.json();
+            try {
+              sessionStorage.setItem("fujiLibCatalogV1", JSON.stringify({ ts: Date.now(), recipes: data }));
+            } catch {}
+          }
+          allRecipes = Array.isArray(data) ? data : [];
+          const realCount = allRecipes.filter((r) => getThumbList(r).length > 0).length;
+          libStats.textContent = `${allRecipes.length.toLocaleString()} RECIPES • ${realCount.toLocaleString()} REAL PHOTOS`;
+          const drawerCnt = document.getElementById("drawer-lib-count");
+          if (drawerCnt) drawerCnt.textContent = allRecipes.length.toLocaleString();
+
+          populateFilmDropdown();
+          if (params.get("film")) {
+            activeFilm = params.get("film");
+            filmSelect.value = activeFilm;
+          }
+          applyFilters(true);
+
+          // Direct share link (?recipe=...)
+          const targetSlug = params.get("recipe");
+          if (targetSlug) {
+            const hit = allRecipes.find((r) => slugFor(r) === targetSlug);
+            if (hit) openModal(hit, 0);
+          }
+        } catch (err) {
+          libStats.textContent = "UNABLE TO LOAD CATALOG";
+          gridContainer.innerHTML = `<div class="state-box">Could not load the recipe catalog right now. Please refresh or download the desktop app for offline access.</div>`;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

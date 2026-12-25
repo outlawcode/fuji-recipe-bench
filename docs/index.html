@@ -60,6 +60,8 @@
       overflow-x: hidden;
     }
 
+    body.no-scroll { overflow: hidden; }
+
     a { color: inherit; text-decoration: none; }
 
     /* Atmospheric Fujifilm Camera Silhouettes in Bottom-Left & Bottom-Right Corners */
@@ -183,6 +185,197 @@
     }
 
     .nav-links a:hover { color: var(--ivory); }
+    .nav-links a.nav-lib { color: var(--brass); }
+    .nav-links a.nav-lib:hover { color: var(--ivory); }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--graphite);
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      color: var(--ivory);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 6, 8, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      width: min(310px, 86vw);
+      background: var(--graphite);
+      border-left: 1px solid var(--hairline-hi);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      height: 64px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--chassis);
+    }
+
+    .drawer-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--ivory);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      background: var(--well);
+      border: 1px solid var(--hairline-hi);
+      color: var(--ivory);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 4px;
+      background: rgba(24, 26, 30, 0.55);
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+
+    .drawer-nav a:hover {
+      border-color: rgba(216, 162, 94, 0.45);
+      background: rgba(216, 162, 94, 0.1);
+      color: var(--brass);
+    }
+
+    .drawer-nav a.drawer-lib {
+      border-color: rgba(216, 162, 94, 0.4);
+      background: rgba(216, 162, 94, 0.08);
+      color: var(--brass);
+    }
+
+    .drawer-foot {
+      padding: 16px;
+      border-top: 1px solid var(--hairline);
+      background: var(--chassis);
+    }
+
+    .drawer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      border-radius: 3px;
+      background: var(--shutter-red);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lib-cta-strip {
+      margin-top: 22px;
+      padding: 20px 24px;
+      background: rgba(18, 19, 22, 0.96);
+      border: 1px solid rgba(216, 162, 94, 0.4);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .lib-cta-strip h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .lib-cta-strip p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--titanium);
+    }
+
+    .lib-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      background: var(--shutter-red);
+      color: #fff;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .lib-cta-btn:hover { background: var(--shutter-red-hi); }
 
     .telemetry-pill {
       display: inline-flex;
@@ -1623,6 +1816,8 @@
     }
 
     @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
       .install-grid {
         grid-template-columns: 1fr;
       }
@@ -1643,6 +1838,8 @@
       .cmd-box code { white-space: pre-wrap; word-break: break-all; }
       .cmd-copy-btn { align-self: flex-end; }
       .nav-links { display: none; }
+      .brand-sub { display: none; }
+      .telemetry-pill { padding: 0 9px; font-size: 10.5px; }
       .showcase-bar { flex-direction: column; align-items: flex-start; }
       .carousel-track { width: 88%; }
       .carousel-stage::before,
@@ -1763,20 +1960,59 @@
 
       <nav class="nav-links">
         <a href="#download">Download</a>
+        <a href="library.html" class="nav-lib">Library</a>
         <a href="#video">Video</a>
         <a href="#features">Features</a>
         <a href="#cameras">Check Camera</a>
         <a href="#install">Install</a>
-        <a href="#setup">USB Setup</a>
         <a href="#changelog">Changelog</a>
       </nav>
 
-      <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
-        <span class="led"></span>
-        <span id="total-downloads">FREE • MACOS &amp; WINDOWS</span>
+      <div class="topbar-right">
+        <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
+          <span class="led"></span>
+          <span id="total-downloads">FREE • MACOS &amp; WINDOWS</span>
+        </div>
+        <button
+          class="menu-toggle"
+          id="menu-open-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Responsive Mobile Menu Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile menu">
+    <div class="drawer-head">
+      <span class="drawer-title">NAVIGATION</span>
+      <button class="drawer-close" id="menu-close-btn" type="button" aria-label="Close menu">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="library.html" class="drawer-lib">Recipe Library <span>1,297 →</span></a>
+      <a href="#download">Download App <span>↓</span></a>
+      <a href="#video">Video Walkthrough <span>↓</span></a>
+      <a href="#features">Features <span>↓</span></a>
+      <a href="#cameras">Check Camera <span>↓</span></a>
+      <a href="#install">Install Guide <span>↓</span></a>
+      <a href="#setup">USB Setup <span>↓</span></a>
+      <a href="#changelog">Changelog <span>↓</span></a>
+      <a href="#credits">Credits <span>↓</span></a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="drawer-cta" href="library.html">Browse 1,297 Recipes Online →</a>
+    </div>
+  </aside>
 
   <main>
     <!-- Hero + Dual Download Deck + Preview -->
@@ -2059,6 +2295,14 @@
               Keep Clarity at <code class="code-inline">0</code> and Grain <code class="code-inline">Off</code> with <strong>Clean / No-Lag Random</strong>, while automatic backups archive your existing <code class="code-inline">C1–CN</code> slots before every change.
             </p>
           </div>
+        </div>
+
+        <div class="lib-cta-strip">
+          <div>
+            <h3>Explore all 1,297 Fujifilm recipes online</h3>
+            <p>Filter by 21 Film Simulations, lighting mood, or Zero-Lag — inspect real camera photos and copy full settings right in your browser.</p>
+          </div>
+          <a class="lib-cta-btn" href="library.html">Open Recipe Library →</a>
         </div>
       </div>
     </section>
@@ -2995,6 +3239,33 @@
             btn.classList.add("active");
             ytFrame.src = `https://www.youtube-nocookie.com/embed/AxH4-tx7Zks?start=${sec}&autoplay=1&rel=0&modestbranding=1`;
           });
+        });
+      }
+
+      // Responsive Mobile Menu Drawer
+      const menuOpenBtn = document.getElementById("menu-open-btn");
+      const menuCloseBtn = document.getElementById("menu-close-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+      function setMobileDrawer(open) {
+        if (!mobileDrawer || !drawerBackdrop || !menuOpenBtn) return;
+        mobileDrawer.classList.toggle("open", open);
+        drawerBackdrop.classList.toggle("open", open);
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        menuOpenBtn.setAttribute("aria-expanded", String(open));
+        document.body.classList.toggle("no-scroll", open);
+      }
+
+      if (menuOpenBtn && menuCloseBtn && mobileDrawer && drawerBackdrop) {
+        menuOpenBtn.addEventListener("click", () => setMobileDrawer(true));
+        menuCloseBtn.addEventListener("click", () => setMobileDrawer(false));
+        drawerBackdrop.addEventListener("click", () => setMobileDrawer(false));
+        mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMobileDrawer(false)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && mobileDrawer.classList.contains("open")) {
+            setMobileDrawer(false);
+          }
         });
       }
 
