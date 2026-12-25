@@ -22,11 +22,11 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 
 ## Features
 
-- **Darkroom — Develop RAW (`.RAF`) & JPEG (`⌘E`):** Open a single photo or an entire shoot folder, browse on a bottom Filmstrip (`All / RAW / JPEG`), apply any of 1,034 recipes, Collections, or `C1–CN` slots, compare live with an interactive **Before / After** split slider, tune all Fujifilm recipe parameters, or switch to **Camera RAW** over USB-C to develop compatible `.RAF` files directly on your camera's X-Processor — with single & **Batch Export**.
+- **Darkroom — Develop RAW (`.RAF`) & JPEG (`⌘E`):** Open a single photo or an entire shoot folder, browse on a bottom Filmstrip (`All / RAW / JPEG`), apply any of 1,297 recipes, Collections, or `C1–CN` slots, compare live with an interactive **Before / After** split slider, tune all Fujifilm recipe parameters, or switch to **Camera RAW** over USB-C to develop compatible `.RAF` files directly on your camera's X-Processor — with single & **Batch Export**.
 - **Direct USB-C Sync (`C1–CN`):** Read, compare, back up, and send custom recipe banks straight to your Fujifilm camera over USB-C with readback verification.
 - **Collections & Shop Packs (`.fujipack`):** Build custom 4–7 slot collections by camera body, shooting style, or customer shop package. Add recipes from a 3-column real-photo picker, edit each slot independently, export/import `.fujipack` files across macOS and Windows, and load or send an entire collection in one click.
 - **Photo → Recipe:** Drop an original Fujifilm JPEG, RAF, or HIF photo to read its exact in-camera settings and see whether it matches an existing catalog recipe — or drop any photo to find the closest color look and save a new custom recipe.
-- **1,034 Community Recipes & Real Sample Photos:** Browse 1,034 recipes including 632 entries with real photographs shot on Fujifilm cameras. Swipe horizontally on trackpad/mouse to flip multiple sample shots, or zoom in with pinch, double-click, or the full-screen Lightbox.
+- **1,297 Community Recipes & Real Sample Photos:** Browse 1,297 recipes including 890+ entries with real photographs shot on Fujifilm cameras. Swipe horizontally on trackpad/mouse to flip multiple sample shots, or zoom in with pinch, double-click, or the full-screen Lightbox.
 - **Universal Fujifilm Support:** Supports X-Trans IV, V, VI & GFX cameras (from X-Pro3 & X100V up to X100VI, X-T5, X-T6, X-E5, X-S20, X-M5, and GFX bodies), automatically adapting slot counts (`C1–C4`, `C1–C6`, `C1–C7`) and supported Film Simulations.
 - **Zero-Lag Filter (`Clean / No-Lag Random`):** Optional filter keeps Grain Off and Clarity at `0` to prevent the ~1-second *"STORING…"* pause on X-Trans IV/V bodies.
 - **Tactile Hardware Controls:** Rotary Custom Bank & Highlight/Shadow dials, 8-way Focus Lever joystick for White Balance Shift (`R / B`), knurled command thumbwheels, and haptic feedback.
@@ -54,7 +54,7 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 **Notes:**
 - **Film Simulation Dial cameras (X-E5, X-T50, X-M5, X-T30 III, GFX100RF):** Recipes are sent to the camera's `C1–CN` Custom Settings banks (not `FS1–FS3`). Set the Film Simulation dial to **`C`** when shooting with your saved recipes.
 - **Unlisted newer models:** Any Fujifilm camera supporting `USB RAW CONV. / BACKUP RESTORE` is handled via **Universal (Auto)** mode, which detects slot counts automatically.
-- **Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):** Direct USB recipe writing is not supported, though you can still browse all 1,034 recipes, build collections, and analyze photos in the app.
+- **Older bodies (X-Trans I / II / III such as X-T1, X-T2, X-T3, X100F, X-E3):** Direct USB recipe writing is not supported, though you can still browse all 1,297 recipes, build collections, and analyze photos in the app.
 - **Community testing:** Directly hardware-verified on **X100V**; other X-Trans IV/V/VI & GFX models share the Fujifilm USB custom-bank protocol. If you notice any quirk on another body, please open an [Issue](https://github.com/outlawcode/fuji-recipe-bench/issues).
 
 ---
@@ -123,6 +123,9 @@ All film simulation recipes and sample photographs remain the copyright of their
 
 - [Fuji X Weekly](https://fujixweekly.com) (Ritchie Roesch)
 - [Film.Recipes](https://film.recipes) Community Archive
+- [FilmSimRecipes](https://filmsimrecipes.com)
+- [ShutterGroove / Ivan Yolo](https://www.shuttergroove.com)
+- [RossAndHisJPEGs](https://www.rossandhisjpegs.com)
 - OpenFuji & Fujifilm community contributors (Reggie Ballesteros, Mike Chudley, Ant Studio, and photographers worldwide)
 
 For attribution updates or removal requests, please email `outlawcode@gmail.com`.
