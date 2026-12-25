@@ -87,6 +87,11 @@ Before connecting your Fujifilm camera via USB-C:
 
 ## Changelog
 
+### Catalog Update (Dec 25, 2026) — 1,297 Recipes & 2,190 Real Sample Photos
+- **+263 New Community Recipes (100% Real Photos):** Expanded the catalog from 1,034 to **1,297 recipes** with curated additions from **FilmSimRecipes** (+155), **ShutterGroove / Ivan Yolo** (+80), and **RossAndHisJPEGs** (+28).
+- **Stronger Photo → Recipe Matching:** Expanded the visual color index from 631 to **893 real-photo recipes** (2,190 mirrored sample photos total).
+- **Automatic Sync:** Delivered automatically to all macOS & Windows (`v2.3+`) installations on launch — no reinstall required.
+
 ### v2.4.1 — Stability Fix
 - **Collections Crash Fix:** Fixed an unexpected crash when switching directly from a personal Collection to a Featured Starter Pack in **Collections (`⌘K`)**, and hardened slot-deletion confirmation handling.
 
