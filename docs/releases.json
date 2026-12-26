@@ -1,58 +1,58 @@
 {
-  "generatedAt": "2026-12-26T13:55:48Z",
+  "generatedAt": "2026-12-26T14:32:01Z",
   "mac": {
-    "total": 603,
-    "tag": "v2.4.3",
-    "name": "Fuji Recipe Bench v2.4.3 (macOS Universal)",
-    "notes": "## What's New in v2.4.3\n\n- **Exact Recipe Library Imports:** Fixed a bug where the default-on **Clean / No-Lag Random** toggle silently overrode recipes picked manually from the Library \u2014 resetting `DR400` / `DR200` / `Auto` to `DR100` (and altering Grain, Clarity, Sharpness, and NR). Manually picking any recipe from the Library now keeps **100% of its exact original settings**.\n- **Clean / No-Lag Random Fix:** Removed the unintended `DR100` override from **Clean / No-Lag Random** (`DR200`/`DR400` does not cause shutter lag) and switched the checkbox off by default.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Download `Fuji-Recipe-Bench-2.4.3-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications**.\n2. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.",
-    "publishedAt": "2026-12-26T13:55:37Z",
-    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.4.3",
+    "total": 606,
+    "tag": "v2.5.0",
+    "name": "Fuji Recipe Bench v2.5.0 (macOS Universal)",
+    "notes": "## What's New in v2.5.0\n\n- **Darkroom Reference Look Match (`Pick Ref\u2026`):** Pick any graded reference photo directly inside Darkroom to transfer its exact darkness/exposure curve, contrast, and 3-zone split-tone color palette (Shadows / Midtones / Highlights) onto your `.RAF` or `.JPG` photos using a GPU-accelerated 33\u00d733\u00d733 OKLab 3D LUT \u2014 with a live **Match Strength** slider, **Match Darkness & Contrast** toggle, and instant switching between **Ref Look (Exact)** and **Fuji Recipe Only**.\n- **Upgraded Photo \u2192 Recipe (`\u2318I`) with Recommended Camera EV & Saved Reference Look:** Analyzing graded non-EXIF photos now extracts calibrated `Dynamic Range`, `Highlight / Shadow`, full-range `WB / R / B`, and **Recommended Camera EV** (e.g. `-0.7 EV` for moody low-key looks), plus automatically attaches the OKLab Reference Look profile when saved as a new recipe so Darkroom reproduces the exact moody look on your RAW files.\n- **Full Export Support:** Reference Look grades export cleanly to full-resolution **JPEG** and lossless **16-bit TIFF (LZW)** for both single photos and **Batch Export**.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Download `Fuji-Recipe-Bench-2.5.0-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications**.\n2. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.",
+    "publishedAt": "2026-12-26T14:31:51Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.5.0",
     "assets": [
       {
-        "name": "Fuji-Recipe-Bench-2.4.3-Universal.dmg",
-        "size": 5696849,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.4.3/Fuji-Recipe-Bench-2.4.3-Universal.dmg",
-        "sha256": "7e6477ee7d6656f9d2ac065c123fc1718d3aae75b70287a64f81549325d7e01e"
+        "name": "Fuji-Recipe-Bench-2.5.0-Universal.dmg",
+        "size": 5862874,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.5.0/Fuji-Recipe-Bench-2.5.0-Universal.dmg",
+        "sha256": "05b30e4e2e794fddaf99fbf2f39959450bffc3efabf49e883125d73950aebaa1"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 104,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.4.3/SHA256SUMS.txt",
-        "sha256": "f4b34950a82171ef2e2e3959ac97ead91bd10538cfb5d5778d0111973157f5a9"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.5.0/SHA256SUMS.txt",
+        "sha256": "d90dae02ea5ec2be6e93e79c4e5a9258b7539a4d2f4ad573ae8c2366df19a0b5"
       }
     ]
   },
   "win": {
-    "total": 389,
-    "tag": "v2.4.2",
-    "name": "Fuji Recipe Bench v2.4.2 (Windows)",
-    "notes": "## Fuji Recipe Bench v2.4.2 \u2014 Windows 10/11 (x64)\n\nFeature parity update matching **macOS v2.4.2**, adding lossless **16-bit RGB TIFF export** in Darkroom Studio and **Load Any Backup File (`Ctrl+Shift+O`)** \u2014 still with **zero Zadig/WinUSB drivers** and **zero third-party DLL / VC++ Redistributable dependencies**.\n\n### Downloads\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe`** *(Recommended, 2.14 MB)* \u2014 Fujifilm-styled NSIS installer (per-user install, no Administrator rights required)\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64.msi`** *(3.04 MB)* \u2014 Standard Windows Installer package\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe`** *(6.34 MB)* \u2014 Standalone single-file executable (no installation needed)\n- **`SHA256SUMS.txt`** \u2014 SHA-256 verification checksums\n\n### What's New in v2.4.2\n1. **Darkroom 16-bit Lossless TIFF Export (`JPG | TIFF 16b`):**\n   - Added a **`JPG | TIFF 16b`** export format toggle in the Darkroom Studio toolbar (defaults to **JPG**).\n   - Enabled in **Studio LUT** mode; automatically locked to **JPG** in **Camera RAW** USB mode (since Fujifilm X-Processor bodies output authentic in-camera JPEGs).\n   - Full `f32` 9-stage Studio LUT pipeline outputs directly to lossless **16-bit RGB TIFF** (`colortype::RGB16`, LZW compressed with Horizontal predictor) for both single **`Export\u2026`** and **`Batch Export`**.\n2. **Load Any Backup File (`Ctrl+Shift+O`):**\n   - Added **`Load backup file\u2026`** to the **Custom Banks `\u2022\u2022\u2022` menu** and the **top deck `\u2022\u2022\u2022` menu**, plus global shortcut **`Ctrl+Shift+O`**.\n   - Opens a native Windows `.json` file picker defaulting to `Documents\\FujiRecipeBench\\Backups\\`, parses `CameraBackupBundle`, loads all custom slots straight into the Workbench, and displays a confirmation toast notification.\n3. **Quality & Verification:**\n   - **29/29 Rust unit tests passing** (`0 warnings`), including lossless 16-bit RGB TIFF roundtrip and `CameraBackupBundle` restore tests, plus verified zero third-party DLLs via `dumpbin`.\n\n### SHA-256 Checksums\n```text\n731051f89a3ce3a147feaca076de7afd106df8b39db87af3662cbe3302fe651c  Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe\ndacc54de432236ee52246db26357da95b4b5df9cd6ac31bce791f3fdfa1f43d2  Fuji-Recipe-Bench-2.4.2-Windows-x64.msi\na44a693769aebc18e8a427d3e8ecffa1e42218a4edf9d4774293fda580799ada  Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe\n```\n\n> **In-App Auto-Update:** Existing v2.4.0 Windows users can update directly from the in-app **Updates** button or gold **`UPDATE v2.4.2`** bottom-bar pill with automatic SHA-256 verification.\n",
-    "publishedAt": "2026-12-26T11:23:41Z",
-    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.4.2",
+    "total": 398,
+    "tag": "v2.4.3",
+    "name": "Fuji Recipe Bench v2.4.3 (Windows)",
+    "notes": "## Fuji Recipe Bench v2.4.3 \u2014 Windows 10/11 (x64)\n\nBugfix release matching **macOS v2.4.3** to preserve 100% of original recipe settings (including `DR400`/`DR200`/`Auto`, Grain, Clarity, Sharpness, and High ISO NR) when applying recipes from the Library and keep `DR200`/`DR400` intact in Clean / No-Lag Random mode.\n\n### Downloads\n- **`Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe`** *(Recommended, 2.14 MB)* \u2014 Fujifilm-styled NSIS installer (per-user install, no Administrator rights required)\n- **`Fuji-Recipe-Bench-2.4.3-Windows-x64.msi`** *(3.04 MB)* \u2014 Standard Windows Installer package\n- **`Fuji-Recipe-Bench-2.4.3-Windows-x64-Portable.exe`** *(6.34 MB)* \u2014 Standalone single-file executable (no installation needed)\n- **`SHA256SUMS.txt`** \u2014 SHA-256 verification checksums\n\n### What's Fixed in v2.4.3\n- **Preserve 100% of Original Recipe Settings on Manual Library Import:** Manually applying any recipe from the Recipe Library now always passes `clean_sharp_no_lag = false` via `materialize_library_recipe`, keeping original `DR400`/`DR200`/`Auto`, Grain, Clarity, Sharpness, and High ISO NR intact (only clamping settings unsupported by the selected camera profile).\n- **Preserve Dynamic Range in Clean / No-Lag Random:** Confirmed `DR200`/`DR400` is never overridden to `DR100` in Clean / No-Lag Random mode (only Clarity causes the ~1s shutter pause).\n- **Default Filter Off:** Changed the default `clean_sharp_no_lag_filter` from `true` to `false` (and default initial slots to `clean_sharp_no_lag = false`).\n- **Testing:** Expanded Rust unit test suite to **30/30 passing tests** (`0 warnings`), including `dr400_is_preserved_in_manual_import_and_no_lag_random_modes`.\n\n### SHA-256 Checksums\n```text\n8acf9d2024c6809abb6f9dd5d81ce7243476ce8304e8f97d683702e6875fc03e  Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe\n10443614b0afb75b6b2d1c96e4bf9ec43a1666a05bc11d268eefb7341fb41a9c  Fuji-Recipe-Bench-2.4.3-Windows-x64.msi\nf642c6d53795188713817d11813f9290858c618bd466bea09fac080330fca8de  Fuji-Recipe-Bench-2.4.3-Windows-x64-Portable.exe\n```\n\n> **In-App Auto-Update:** Existing v2.4.x Windows users can update directly from the in-app **Updates** button or gold **`UPDATE v2.4.3`** bottom-bar pill with automatic SHA-256 verification.\n",
+    "publishedAt": "2026-12-26T14:10:51Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.4.3",
     "assets": [
       {
-        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe",
+        "name": "Fuji-Recipe-Bench-2.4.3-Windows-x64-Portable.exe",
         "size": 6646272,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe",
-        "sha256": "a44a693769aebc18e8a427d3e8ecffa1e42218a4edf9d4774293fda580799ada"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.3/Fuji-Recipe-Bench-2.4.3-Windows-x64-Portable.exe",
+        "sha256": "f642c6d53795188713817d11813f9290858c618bd466bea09fac080330fca8de"
       },
       {
-        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe",
-        "size": 2244296,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe",
-        "sha256": "731051f89a3ce3a147feaca076de7afd106df8b39db87af3662cbe3302fe651c"
+        "name": "Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe",
+        "size": 2243792,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.3/Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe",
+        "sha256": "8acf9d2024c6809abb6f9dd5d81ce7243476ce8304e8f97d683702e6875fc03e"
       },
       {
-        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64.msi",
+        "name": "Fuji-Recipe-Bench-2.4.3-Windows-x64.msi",
         "size": 3190784,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64.msi",
-        "sha256": "dacc54de432236ee52246db26357da95b4b5df9cd6ac31bce791f3fdfa1f43d2"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.3/Fuji-Recipe-Bench-2.4.3-Windows-x64.msi",
+        "sha256": "10443614b0afb75b6b2d1c96e4bf9ec43a1666a05bc11d268eefb7341fb41a9c"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 333,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/SHA256SUMS.txt",
-        "sha256": "c68e7aec4de2a2b7fe65d1fd40f6ce418e7d066f7cfc2d1fb306546b08199942"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.3/SHA256SUMS.txt",
+        "sha256": "7569e76d7e2c939ee50a3c4b58ed19ba369622703b0d7a8ed76255b7d3bbe3d0"
       }
     ]
   }
