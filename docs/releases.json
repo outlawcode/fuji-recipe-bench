@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T11:06:06Z",
+  "generatedAt": "2026-12-26T11:25:22Z",
   "mac": {
-    "total": 588,
+    "total": 589,
     "tag": "v2.4.2",
     "name": "Fuji Recipe Bench v2.4.2 (macOS Universal)",
     "notes": "## What's New in v2.4.2\n\n- **Darkroom 16-Bit TIFF Export:** Export full-resolution lossless **16-bit TIFF (LZW)** alongside JPEG in Darkroom Studio \u2014 for both single photos and **Batch Export**, preserving original EXIF metadata.\n- **Load Any Backup File (`\u21e7\u2318O`):** Pick any saved `.json` camera backup directly from the `\u2022\u2022\u2022` menu in **Custom Banks** or **Camera \u2192 Load Backup File into Workbench\u2026** to restore slots back into the editor.\n- **Deduplicated 1,057-Recipe Catalog Bundled:** Includes the freshly cleaned 1,057-recipe catalog (850 real-photo recipes, 350+ restored full titles, zero duplicates).\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Download `Fuji-Recipe-Bench-2.4.2-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications**.\n2. Existing `v2.4+` users can also update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.",
@@ -23,36 +23,36 @@
     ]
   },
   "win": {
-    "total": 369,
-    "tag": "v2.4.0",
-    "name": "Fuji Recipe Bench v2.4.0 (Windows)",
-    "notes": "## Fuji Recipe Bench v2.4.0 \u2014 Windows 10/11 (x64)\n\nMajor v2.4 release bringing **Darkroom Studio (Phase 1 Studio 3D LUT + Phase 2 Camera Native RAW over Windows WPD COM)** and the **Built-In In-App Auto-Updater** with 100% cross-platform parity with macOS v2.4 \u2014 still with **zero Zadig/WinUSB drivers** and **zero third-party DLL / VC++ Redistributable dependencies**.\n\n### Downloads\n- **`Fuji-Recipe-Bench-2.4.0-Windows-x64-Setup.exe`** *(Recommended, 2.11 MB)* \u2014 Fujifilm-styled NSIS installer (per-user install, no Administrator rights required)\n- **`Fuji-Recipe-Bench-2.4.0-Windows-x64.msi`** *(3.00 MB)* \u2014 Standard Windows Installer package\n- **`Fuji-Recipe-Bench-2.4.0-Windows-x64-Portable.exe`** *(6.26 MB)* \u2014 Standalone single-file executable (no installation needed)\n- **`SHA256SUMS.txt`** \u2014 SHA-256 verification checksums\n\n### What's New in v2.4.0\n1. **Darkroom Studio (`Ctrl+E`) \u2014 Dual-Engine RAW & JPEG Workbench:**\n   - **Folder & Photo Ingestion:** Open an entire photo folder or single/multiple photos (`.RAF`, `.JPG`, `.JPEG`, `.HIF`, `.HEIC`, `.PNG`) via native Windows dialogs or drag-and-drop, with smart **`RAW+JPG` pairing**, `.RAF` camera model detection, automatic EXIF orientation, and a filterable bottom **Filmstrip** (`All / RAW / JPG` + `\u2190`/`\u2192` keyboard navigation).\n   - **Phase 1 \u2014 Studio 3D LUT Engine (Offline):** 33\u00d733\u00d733 3D LUT + 9-stage Fujifilm color science pipeline (Exposure Bias, DR/DRP, Highlight-Protected White Balance & R/B Shift, 7-axis hue-selective color sculpting & film curves for all **21 Film Simulations**, Color Chrome & FX Blue, Highlight/Shadow tone curve, Vibrance Color, Clarity, Sharpness, and organic soft-light Film Grain) \u2014 works instantly offline on both `.RAF` and `.JPG`.\n   - **Phase 2 \u2014 Camera Native RAW Engine (USB-C WPD COM):** Connect a Fujifilm camera in `USB RAW CONV. / BACKUP RESTORE` mode and switch to **Camera RAW** to upload `.RAF` files directly to your camera's own X-Processor (`0x900C`/`0x900D`/`0xD185`/`0xD183`) for 100% authentic in-camera JPEGs (with `.RAF` staging cache and mandatory `DeleteObject` cleanup).\n   - **Before / After & Export:** Image-locked interactive **Before / After** split slider, Quick Apply from `C1\u2013CN`, Collections, or the 1,034-recipe Library, **Send to C#** / **Save Recipe**, single **Export\u2026** (EXIF-preserving), and **Batch Export** with live progress.\n2. **Built-In In-App Auto-Updater:**\n   - Automatically checks for new stable releases ~2 seconds after launch via `releases.json` with automatic GitHub Releases API fallback (silent when up-to-date or offline), plus manual **Updates / Check for Updates\u2026** in the bottom telemetry bar and About dialog.\n   - Strict SemVer comparison (ignores drafts/prereleases), HTTPS host allowlist (`github.com` / `*.githubusercontent.com`, enforced across redirects), streaming download to `%TEMP%` with real-time progress bar, and mandatory **SHA-256 verification** before execution.\n   - Auto-detects **Installed** (`Setup.exe` / `.msi`) vs **Portable** (`Portable.exe` atomic swap with `.old` backup & relaunch) builds.\n   - Gold **`UPDATE vX.Y`** bottom-bar pill (respecting persisted **Skip vX.Y** setting) and full **Software Update** modal.\n3. **Quality & Security Verification:**\n   - **27/27 Rust unit tests passing** (`0 warnings`), verified zero third-party DLLs via `dumpbin`, expanded Quick Manual (`Help`), and hardened startup `ErrorBoundary`.\n\n### SHA-256 Checksums\n```text\n767039c48b3df39d44944d26907e43a9d849e7e8d72cb0d16ea23449bd88b1aa  Fuji-Recipe-Bench-2.4.0-Windows-x64-Setup.exe\n3cbd8f9019ae1498bbd3b3ad8a2ce44d5287d85f9503e83343209009caf7885d  Fuji-Recipe-Bench-2.4.0-Windows-x64.msi\nfdb638aa67e3027ce082b205c5d3e7cdb43090299c38adeee016cd961831c13e  Fuji-Recipe-Bench-2.4.0-Windows-x64-Portable.exe\n```\n\n> **First-launch note (Windows SmartScreen):** Because this independent release is not signed with a commercial Authenticode certificate yet, Windows SmartScreen may show *\"Windows protected your PC\"* on first run \u2014 click **More info \u2192 Run anyway**.\n",
-    "publishedAt": "2026-12-23T13:25:10Z",
-    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.4.0",
+    "total": 371,
+    "tag": "v2.4.2",
+    "name": "Fuji Recipe Bench v2.4.2 (Windows)",
+    "notes": "## Fuji Recipe Bench v2.4.2 \u2014 Windows 10/11 (x64)\n\nFeature parity update matching **macOS v2.4.2**, adding lossless **16-bit RGB TIFF export** in Darkroom Studio and **Load Any Backup File (`Ctrl+Shift+O`)** \u2014 still with **zero Zadig/WinUSB drivers** and **zero third-party DLL / VC++ Redistributable dependencies**.\n\n### Downloads\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe`** *(Recommended, 2.14 MB)* \u2014 Fujifilm-styled NSIS installer (per-user install, no Administrator rights required)\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64.msi`** *(3.04 MB)* \u2014 Standard Windows Installer package\n- **`Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe`** *(6.34 MB)* \u2014 Standalone single-file executable (no installation needed)\n- **`SHA256SUMS.txt`** \u2014 SHA-256 verification checksums\n\n### What's New in v2.4.2\n1. **Darkroom 16-bit Lossless TIFF Export (`JPG | TIFF 16b`):**\n   - Added a **`JPG | TIFF 16b`** export format toggle in the Darkroom Studio toolbar (defaults to **JPG**).\n   - Enabled in **Studio LUT** mode; automatically locked to **JPG** in **Camera RAW** USB mode (since Fujifilm X-Processor bodies output authentic in-camera JPEGs).\n   - Full `f32` 9-stage Studio LUT pipeline outputs directly to lossless **16-bit RGB TIFF** (`colortype::RGB16`, LZW compressed with Horizontal predictor) for both single **`Export\u2026`** and **`Batch Export`**.\n2. **Load Any Backup File (`Ctrl+Shift+O`):**\n   - Added **`Load backup file\u2026`** to the **Custom Banks `\u2022\u2022\u2022` menu** and the **top deck `\u2022\u2022\u2022` menu**, plus global shortcut **`Ctrl+Shift+O`**.\n   - Opens a native Windows `.json` file picker defaulting to `Documents\\FujiRecipeBench\\Backups\\`, parses `CameraBackupBundle`, loads all custom slots straight into the Workbench, and displays a confirmation toast notification.\n3. **Quality & Verification:**\n   - **29/29 Rust unit tests passing** (`0 warnings`), including lossless 16-bit RGB TIFF roundtrip and `CameraBackupBundle` restore tests, plus verified zero third-party DLLs via `dumpbin`.\n\n### SHA-256 Checksums\n```text\n731051f89a3ce3a147feaca076de7afd106df8b39db87af3662cbe3302fe651c  Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe\ndacc54de432236ee52246db26357da95b4b5df9cd6ac31bce791f3fdfa1f43d2  Fuji-Recipe-Bench-2.4.2-Windows-x64.msi\na44a693769aebc18e8a427d3e8ecffa1e42218a4edf9d4774293fda580799ada  Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe\n```\n\n> **In-App Auto-Update:** Existing v2.4.0 Windows users can update directly from the in-app **Updates** button or gold **`UPDATE v2.4.2`** bottom-bar pill with automatic SHA-256 verification.\n",
+    "publishedAt": "2026-12-26T11:23:41Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/tag/v2.4.2",
     "assets": [
       {
-        "name": "Fuji-Recipe-Bench-2.4.0-Windows-x64-Portable.exe",
-        "size": 6566400,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.0/Fuji-Recipe-Bench-2.4.0-Windows-x64-Portable.exe",
-        "sha256": "fdb638aa67e3027ce082b205c5d3e7cdb43090299c38adeee016cd961831c13e"
+        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe",
+        "size": 6646272,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe",
+        "sha256": "a44a693769aebc18e8a427d3e8ecffa1e42218a4edf9d4774293fda580799ada"
       },
       {
-        "name": "Fuji-Recipe-Bench-2.4.0-Windows-x64-Setup.exe",
-        "size": 2213252,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.0/Fuji-Recipe-Bench-2.4.0-Windows-x64-Setup.exe",
-        "sha256": "767039c48b3df39d44944d26907e43a9d849e7e8d72cb0d16ea23449bd88b1aa"
+        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe",
+        "size": 2244296,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe",
+        "sha256": "731051f89a3ce3a147feaca076de7afd106df8b39db87af3662cbe3302fe651c"
       },
       {
-        "name": "Fuji-Recipe-Bench-2.4.0-Windows-x64.msi",
-        "size": 3149824,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.0/Fuji-Recipe-Bench-2.4.0-Windows-x64.msi",
-        "sha256": "3cbd8f9019ae1498bbd3b3ad8a2ce44d5287d85f9503e83343209009caf7885d"
+        "name": "Fuji-Recipe-Bench-2.4.2-Windows-x64.msi",
+        "size": 3190784,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/Fuji-Recipe-Bench-2.4.2-Windows-x64.msi",
+        "sha256": "dacc54de432236ee52246db26357da95b4b5df9cd6ac31bce791f3fdfa1f43d2"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 333,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.0/SHA256SUMS.txt",
-        "sha256": "a4ebf66f285f5f9fdb62b0f97171a5d7a60dd0dd93186367fbacc78604b42b0d"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.4.2/SHA256SUMS.txt",
+        "sha256": "c68e7aec4de2a2b7fe65d1fd40f6ce418e7d066f7cfc2d1fb306546b08199942"
       }
     ]
   }
