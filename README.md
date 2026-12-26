@@ -87,6 +87,10 @@ Before connecting your Fujifilm camera via USB-C:
 
 ## Changelog
 
+### v2.5.0 — Reference Look Color Match & Smart Camera EV Estimation
+- **Darkroom Reference Look Match (`Pick Ref…`):** Pick any graded reference photo in Darkroom to transfer its exact darkness/exposure curve, contrast, and 3-zone split-tone color palette (Shadows / Midtones / Highlights) onto your `.RAF` or `.JPG` photos — with live **Match Strength** (`0–100%`), **Match Darkness & Contrast** toggle, and instant switching between **Ref Look (Exact)** and **Fuji Recipe Only** (works with JPEG, 16-bit TIFF, and Batch Export).
+- **Upgraded Photo → Recipe (`⌘I`):** Analyzing graded non-EXIF photos now extracts calibrated `Dynamic Range`, `Highlight / Shadow`, full-range `WB / R / B`, and **Recommended Camera EV** (e.g. `-0.7 EV` for moody low-key looks), plus saves the perceptual Reference Look profile with your new recipe so Darkroom reproduces the exact look automatically.
+
 ### v2.4.3 — Recipe Import Accuracy Fix
 - **Preserve Exact Library Settings:** Fixed a bug where the default-on **Clean / No-Lag Random** toggle overrode manually picked Library recipes and forced `Dynamic Range` back to `DR100` (along with Grain, Clarity, Sharpness, and NR). Manually selecting any recipe from the Library now keeps 100% of its exact original settings.
 - **No-Lag Random Cleanup:** Removed the unintended `DR100` override from **Clean / No-Lag Random** (`DR200`/`DR400` does not cause shutter lag) and changed the toggle to off by default.
