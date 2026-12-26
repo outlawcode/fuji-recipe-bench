@@ -87,7 +87,7 @@ jobs:
             git add docs/releases.json
             git commit -m "Auto-sync latest macOS & Windows release metadata"
             git pull --rebase origin main
-  git push origin HEAD:main
+            git push origin HEAD:main
           else
             echo "No release metadata changes."
           fi
