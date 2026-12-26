@@ -22,7 +22,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 
 ## Features
 
-- **Darkroom — Develop RAW (`.RAF`) & JPEG (`⌘E`):** Open a single photo or an entire shoot folder, browse on a bottom Filmstrip (`All / RAW / JPEG`), apply any of 1,057 recipes, Collections, or `C1–CN` slots, compare live with an interactive **Before / After** split slider, tune all Fujifilm recipe parameters, or switch to **Camera RAW** over USB-C to develop compatible `.RAF` files directly on your camera's X-Processor — with single & **Batch Export**.
+- **Darkroom — Develop RAW (`.RAF`) & JPEG (`⌘E`):** Open a single photo or an entire shoot folder, browse on a bottom Filmstrip (`All / RAW / JPEG`), apply any of 1,057 recipes, Collections, or `C1–CN` slots, compare live with an interactive **Before / After** split slider, tune all Fujifilm recipe parameters, or switch to **Camera RAW** over USB-C to develop compatible `.RAF` files directly on your camera's X-Processor — with single & **Batch Export** in **JPEG** or lossless **16-bit TIFF**.
 - **Direct USB-C Sync (`C1–CN`):** Read, compare, back up, and send custom recipe banks straight to your Fujifilm camera over USB-C with readback verification.
 - **Collections & Shop Packs (`.fujipack`):** Build custom 4–7 slot collections by camera body, shooting style, or customer shop package. Add recipes from a 3-column real-photo picker, edit each slot independently, export/import `.fujipack` files across macOS and Windows, and load or send an entire collection in one click.
 - **Photo → Recipe:** Drop an original Fujifilm JPEG, RAF, or HIF photo to read its exact in-camera settings and see whether it matches an existing catalog recipe — or drop any photo to find the closest color look and save a new custom recipe.
@@ -86,6 +86,11 @@ Before connecting your Fujifilm camera via USB-C:
 ---
 
 ## Changelog
+
+### v2.4.2 — 16-Bit TIFF Export, Backup File Picker & Deduplicated Library
+- **Darkroom 16-Bit TIFF Export:** Export lossless **16-bit TIFF (LZW)** alongside JPEG in Darkroom Studio — for both single photos and **Batch Export**, preserving EXIF metadata.
+- **Load Any Backup File (`⇧⌘O`):** Choose any saved `.json` camera backup file directly from the `•••` menu in **Custom Banks** or **Camera → Load Backup File into Workbench…** to restore slots back into the editor.
+- **Bundled Deduplicated Catalog (`1,057` Recipes):** Bundles the freshly deduplicated 1,057-recipe catalog (850 real-photo recipes, 350+ restored full titles, zero duplicates).
 
 ### Catalog Update (Dec 26, 2026) — 1,057 Clean Unique Recipes & 2,039 Real Sample Photos
 - **Curated Expansion + Full Deduplication:** Added verified real-photo recipes from **FilmSimRecipes**, **ShutterGroove / Ivan Yolo**, and **RossAndHisJPEGs**, recovered 350+ truncated recipe titles to their full names, and removed 240+ duplicates down to **1,057 unique recipes**.
