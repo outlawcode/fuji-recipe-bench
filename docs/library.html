@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Recipe Library — Fuji Recipe Bench (1,297 Fujifilm Film Recipes)</title>
-  <meta name="description" content="Browse 1,297 Fujifilm film simulation recipes with real camera-shot sample photos. Filter by Film Simulation, lighting mood, or Zero-Lag, copy settings, or send straight to your camera over USB-C." />
+  <title>Recipe Library — Fuji Recipe Bench (1,057 Fujifilm Film Recipes)</title>
+  <meta name="description" content="Browse 1,057 deduplicated Fujifilm film simulation recipes with real camera-shot sample photos. Filter by Film Simulation, lighting mood, or Zero-Lag, copy settings, or send straight to your camera over USB-C." />
   <link rel="icon" type="image/png" href="assets/AppIcon.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fuji Recipe Bench — 1,297 Fujifilm Film Recipes" />
-  <meta property="og:description" content="Explore 1,297 Fujifilm X-Series & GFX recipes with real sample photos. Filter by Film Simulation, mood, or Zero-Lag." />
+  <meta property="og:title" content="Fuji Recipe Bench — 1,057 Fujifilm Film Recipes" />
+  <meta property="og:description" content="Explore 1,057 unique Fujifilm X-Series & GFX recipes with real sample photos. Filter by Film Simulation, mood, or Zero-Lag." />
   <meta property="og:image" content="https://outlawcode.github.io/fuji-recipe-bench/assets/Fuji-Recipe-Bench-Preview.png" />
   <meta property="og:url" content="https://outlawcode.github.io/fuji-recipe-bench/library.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -1076,7 +1076,7 @@
     </div>
     <nav class="drawer-nav">
       <a href="./">Home <span>↗</span></a>
-      <a href="library.html" class="active">Recipe Library <span id="drawer-lib-count">1,297</span></a>
+      <a href="library.html" class="active">Recipe Library <span id="drawer-lib-count">1,057</span></a>
       <a href="./#video">Video Walkthrough <span>→</span></a>
       <a href="./#features">Features <span>→</span></a>
       <a href="./#cameras">Check Camera <span>→</span></a>
@@ -1215,7 +1215,7 @@
 
   <script>
     (function () {
-      const R2_RECIPES_URL = "https://pub-4dee418d4f2a45289695919e9e55c893.r2.dev/catalog/recipes.json";
+      const R2_RECIPES_URL = "https://pub-4dee418d4f2a45289695919e9e55c893.r2.dev/catalog/recipes.json?v=20261226";
       const PAGE_SIZE = 24;
 
       const FILM_NAMES = {
@@ -1808,7 +1808,7 @@
       async function boot() {
         try {
           let data = null;
-          const cached = sessionStorage.getItem("fujiLibCatalogV1");
+          const cached = sessionStorage.getItem("fujiLibCatalogV2");
           if (cached) {
             const parsed = JSON.parse(cached);
             if (parsed && Date.now() - parsed.ts < 10 * 60 * 1000 && Array.isArray(parsed.recipes)) {
@@ -1820,7 +1820,7 @@
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             data = await res.json();
             try {
-              sessionStorage.setItem("fujiLibCatalogV1", JSON.stringify({ ts: Date.now(), recipes: data }));
+              sessionStorage.setItem("fujiLibCatalogV2", JSON.stringify({ ts: Date.now(), recipes: data }));
             } catch {}
           }
           allRecipes = Array.isArray(data) ? data : [];
