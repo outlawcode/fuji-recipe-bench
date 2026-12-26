@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T14:38:23Z",
+  "generatedAt": "2026-12-26T14:48:37Z",
   "mac": {
-    "total": 607,
+    "total": 608,
     "tag": "v2.5.0",
     "name": "Fuji Recipe Bench v2.5.0 (macOS Universal)",
     "notes": "## What's New in v2.5.0\n\n- **Darkroom Reference Look Match (`Pick Ref\u2026`):** Pick any graded reference photo directly inside Darkroom to transfer its exact darkness/exposure curve, contrast, and 3-zone split-tone color palette (Shadows / Midtones / Highlights) onto your `.RAF` or `.JPG` photos using a GPU-accelerated 33\u00d733\u00d733 OKLab 3D LUT \u2014 with a live **Match Strength** slider, **Match Darkness & Contrast** toggle, and instant switching between **Ref Look (Exact)** and **Fuji Recipe Only**.\n- **Upgraded Photo \u2192 Recipe (`\u2318I`) with Recommended Camera EV & Saved Reference Look:** Analyzing graded non-EXIF photos now extracts calibrated `Dynamic Range`, `Highlight / Shadow`, full-range `WB / R / B`, and **Recommended Camera EV** (e.g. `-0.7 EV` for moody low-key looks), plus automatically attaches the OKLab Reference Look profile when saved as a new recipe so Darkroom reproduces the exact moody look on your RAW files.\n- **Full Export Support:** Reference Look grades export cleanly to full-resolution **JPEG** and lossless **16-bit TIFF (LZW)** for both single photos and **Batch Export**.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Download `Fuji-Recipe-Bench-2.5.0-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications**.\n2. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.",
