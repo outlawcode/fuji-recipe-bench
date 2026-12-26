@@ -87,6 +87,10 @@ Before connecting your Fujifilm camera via USB-C:
 
 ## Changelog
 
+### v2.4.3 — Recipe Import Accuracy Fix
+- **Preserve Exact Library Settings:** Fixed a bug where the default-on **Clean / No-Lag Random** toggle overrode manually picked Library recipes and forced `Dynamic Range` back to `DR100` (along with Grain, Clarity, Sharpness, and NR). Manually selecting any recipe from the Library now keeps 100% of its exact original settings.
+- **No-Lag Random Cleanup:** Removed the unintended `DR100` override from **Clean / No-Lag Random** (`DR200`/`DR400` does not cause shutter lag) and changed the toggle to off by default.
+
 ### v2.4.2 — 16-Bit TIFF Export, Backup File Picker & Deduplicated Library
 - **Darkroom 16-Bit TIFF Export:** Export lossless **16-bit TIFF (LZW)** alongside JPEG in Darkroom Studio — for both single photos and **Batch Export**, preserving EXIF metadata.
 - **Load Any Backup File (`⇧⌘O`):** Choose any saved `.json` camera backup file directly from the `•••` menu in **Custom Banks** or **Camera → Load Backup File into Workbench…** to restore slots back into the editor.
