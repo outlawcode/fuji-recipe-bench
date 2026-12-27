@@ -394,6 +394,103 @@
       white-space: nowrap;
     }
 
+    .donate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      background: rgba(216, 162, 94, 0.10);
+      border: 1px solid rgba(216, 162, 94, 0.45);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--brass);
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .donate-pill:hover {
+      background: rgba(216, 162, 94, 0.20);
+      border-color: var(--brass);
+      color: var(--ivory);
+    }
+
+    .donate-pill svg,
+    .donate-cta-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .support-band {
+      padding: 28px 0 34px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .support-card {
+      padding: 22px 24px;
+      background: rgba(18, 19, 22, 0.96);
+      border: 1px solid rgba(216, 162, 94, 0.35);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .support-card h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+
+    .support-card p {
+      margin: 0;
+      max-width: 640px;
+      font-size: 14px;
+      color: var(--titanium);
+    }
+
+    .donate-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      background: var(--brass);
+      color: var(--chassis);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .donate-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .drawer-donate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      border-radius: 3px;
+      background: rgba(216, 162, 94, 0.12);
+      border: 1px solid rgba(216, 162, 94, 0.5);
+      color: var(--brass);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
     .led {
       position: relative;
       width: 7px;
@@ -1924,6 +2021,7 @@
       .cmd-copy-btn { align-self: flex-end; }
       .nav-links { display: none; }
       .brand-sub { display: none; }
+      .donate-pill { display: none; }
       .telemetry-pill { padding: 0 9px; font-size: 10.5px; }
       .showcase-bar { flex-direction: column; align-items: flex-start; }
       .carousel-track { width: 88%; }
@@ -2054,6 +2152,18 @@
       </nav>
 
       <div class="topbar-right">
+        <a
+          class="donate-pill"
+          href="https://www.paypal.com/donate/?business=buivanduong.dev%40gmail.com&no_recurring=0&item_name=Support+Fuji+Recipe+Bench&currency_code=USD"
+          target="_blank"
+          rel="noopener"
+          title="Support Fuji Recipe Bench via PayPal"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span>Donate</span>
+        </a>
         <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
           <span class="led"></span>
           <span id="total-downloads">FREE • MACOS &amp; WINDOWS</span>
@@ -2096,6 +2206,14 @@
     </nav>
     <div class="drawer-foot">
       <a class="drawer-cta" href="library.html">Browse 1,057 Recipes Online →</a>
+      <a
+        class="drawer-donate"
+        href="https://www.paypal.com/donate/?business=buivanduong.dev%40gmail.com&no_recurring=0&item_name=Support+Fuji+Recipe+Bench&currency_code=USD"
+        target="_blank"
+        rel="noopener"
+      >
+        ♥ Donate via PayPal ↗
+      </a>
     </div>
   </aside>
 
@@ -2139,7 +2257,7 @@
               <a
                 class="btn-shutter"
                 id="btn-mac-dl"
-                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.4.1-Universal.dmg"
+                href="https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.5.0-Universal.dmg"
               >
                 <span class="shutter-ring"></span>
                 <span>Download for macOS (.dmg)</span>
@@ -2787,6 +2905,31 @@
               View older ↓
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support / PayPal Donate -->
+    <section class="support-band" id="donate">
+      <div class="container">
+        <div class="support-card">
+          <div>
+            <h3>Enjoying Fuji Recipe Bench?</h3>
+            <p>
+              Built and maintained independently as a free tool for the Fujifilm community — no subscriptions, no paywalls. If it saves you time clicking through camera menus, a coffee via PayPal helps keep updates coming.
+            </p>
+          </div>
+          <a
+            class="donate-cta-btn"
+            href="https://www.paypal.com/donate/?business=buivanduong.dev%40gmail.com&no_recurring=0&item_name=Support+Fuji+Recipe+Bench&currency_code=USD"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>Donate via PayPal ↗</span>
+          </a>
         </div>
       </div>
     </section>
