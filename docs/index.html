@@ -2274,7 +2274,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  macOS 14 or later • Apple Silicon &amp; Intel • <span id="mac-size">5.4 MB</span>
+                  macOS 14+ • Apple Silicon &amp; Intel • <span id="mac-size">5.6 MB</span>
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench" target="_blank" rel="noopener">
@@ -2323,7 +2323,7 @@
                   <span class="os-tag">Your OS</span>
                 </div>
                 <div class="platform-spec">
-                  Windows 10 / 11 (64-bit) • <span id="win-size">Plug &amp; play USB-C</span>
+                  Windows 10 / 11 (64-bit) • USB-C • <span id="win-size">2.2 MB</span>
                 </div>
               </div>
               <a class="repo-link" href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">
@@ -3512,7 +3512,7 @@
           if (setup && setup.url) {
             document.getElementById("btn-win-dl").href = setup.url;
             const sz = fmtMB(setup.size);
-            if (sz) document.getElementById("win-size").textContent = `${sz} • Plug & play USB-C`;
+            if (sz) document.getElementById("win-size").textContent = sz;
           }
           const portable = (curWin.assets || []).find((a) => a.name.toLowerCase().includes("portable") && a.name.toLowerCase().endsWith(".exe"));
           if (portable && portable.url) {
