@@ -44,6 +44,8 @@
       scroll-behavior: smooth;
       background: var(--chassis);
       color: var(--ivory);
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
@@ -57,7 +59,8 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body.no-scroll { overflow: hidden; }
@@ -151,6 +154,7 @@
       align-items: center;
       gap: 12px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand img {
@@ -197,7 +201,7 @@
     .nav-links a.nav-donate:hover { color: var(--ivory); }
 
     .topbar-right {
-      display: flex;
+      display: none;
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
@@ -322,10 +326,50 @@
       color: var(--brass);
     }
 
+    .drawer-downloads {
+      margin: 14px 16px 2px;
+      padding: 11px 13px;
+      background: var(--chassis);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-downloads svg {
+      width: 18px;
+      height: 18px;
+      color: var(--shutter-red);
+      flex-shrink: 0;
+    }
+
+    .drawer-downloads-num {
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .drawer-downloads-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      color: var(--steel);
+      text-transform: uppercase;
+      margin-left: auto;
+    }
+
     .drawer-foot {
       padding: 16px;
       border-top: 1px solid var(--hairline);
       background: var(--chassis);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .drawer-cta {
@@ -575,9 +619,71 @@
       .led::after { opacity: 0; }
     }
 
+    /* Prominent Total Downloads Band (between Header & Hero Content) */
+    .downloads-banner {
+      padding: 26px 0 0;
+    }
+
+    .downloads-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 20px;
+      background: rgba(18, 19, 22, 0.86);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      max-width: 100%;
+    }
+
+    .downloads-icon {
+      width: 30px;
+      height: 30px;
+      color: var(--shutter-red);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(212, 46, 37, 0.35));
+    }
+
+    .downloads-num {
+      font-family: var(--mono);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .downloads-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-left: 14px;
+      border-left: 1px solid var(--hairline-hi);
+      min-width: 0;
+    }
+
+    .downloads-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: var(--ivory);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .downloads-sub {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      color: var(--steel);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
     /* Hero */
     .hero {
-      padding: 62px 0 46px;
+      padding: 34px 0 46px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -636,6 +742,8 @@
       display: flex;
       flex-direction: column;
       gap: 15px;
+      min-width: 0;
+      max-width: 100%;
       transition: border-color 0.16s ease;
     }
 
@@ -773,12 +881,16 @@
       font-family: var(--mono);
       font-size: 11.5px;
       color: var(--titanium);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .alt-links a {
       color: var(--ivory);
       opacity: 0.86;
       border-bottom: 1px dotted var(--hairline-hi);
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .alt-links a:hover {
@@ -1485,6 +1597,8 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--ivory);
+      max-width: 100%;
+      overflow-wrap: break-word;
     }
 
     /* Video Walkthrough */
@@ -2037,33 +2151,69 @@
 
     @media (max-width: 1040px) {
       .nav-links { display: none; }
+      .topbar-right { display: flex; }
       .menu-toggle { display: inline-flex; }
     }
 
     @media (max-width: 960px) {
       .install-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     @media (max-width: 820px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { gap: 12px; }
+      .downloads-banner { padding: 18px 0 0; }
+      .downloads-stat {
+        width: 100%;
+        gap: 12px;
+        padding: 11px 14px;
+      }
+      .downloads-icon { width: 24px; height: 24px; }
+      .downloads-num { font-size: 26px; }
+      .downloads-meta { padding-left: 12px; }
+      .hero { padding: 24px 0 38px; }
       .download-deck,
       .install-grid,
       .spec-grid,
       .steps-grid,
       .first-launch-grid,
       .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .platform-card,
+      .step-card,
+      .spec-cell,
+      .checker-panel,
+      .release-card,
+      .support-card,
+      .lib-cta-strip,
+      .showcase-wrap,
+      .video-shell,
+      .note-box {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .checker-input-wrap { min-width: 0; width: 100%; }
+      .btn-shutter,
+      .btn-machined {
+        max-width: 100%;
+        font-size: 12px;
       }
       .install-card { padding: 18px 16px; }
       .warn-guide { padding: 13px 13px; }
       .cmd-box { flex-direction: column; align-items: stretch; gap: 8px; }
-      .cmd-box code { white-space: pre-wrap; word-break: break-all; }
+      .cmd-box code {
+        white-space: pre-wrap;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
       .cmd-copy-btn { align-self: flex-end; }
       .nav-links { display: none; }
       .brand-sub { display: none; }
+      .brand-title { font-size: 13px; letter-spacing: 1.6px; }
       .donate-pill { display: none; }
-      .telemetry-pill { padding: 0 9px; font-size: 10.5px; }
       .showcase-bar { flex-direction: column; align-items: flex-start; }
       .carousel-track { width: 88%; }
       .carousel-stage::before,
@@ -2193,10 +2343,6 @@
       </nav>
 
       <div class="topbar-right">
-        <div class="telemetry-pill" title="Combined downloads across macOS and Windows">
-          <span class="led"></span>
-          <span id="total-downloads">FREE • MACOS &amp; WINDOWS</span>
-        </div>
         <button
           class="menu-toggle"
           id="menu-open-btn"
@@ -2221,6 +2367,15 @@
     <div class="drawer-head">
       <span class="drawer-title">NAVIGATION</span>
       <button class="drawer-close" id="menu-close-btn" type="button" aria-label="Close menu">×</button>
+    </div>
+    <div class="drawer-downloads" title="Combined downloads across macOS and Windows">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"></path>
+        <path d="M7 10l5 5 5-5"></path>
+        <path d="M4 19h16"></path>
+      </svg>
+      <span class="drawer-downloads-num" id="drawer-total-downloads">—</span>
+      <span class="drawer-downloads-label">Downloads</span>
     </div>
     <nav class="drawer-nav">
       <a href="library.html" class="drawer-lib">Recipe Library <span>1,057 →</span></a>
@@ -2247,6 +2402,24 @@
   </aside>
 
   <main>
+    <!-- Prominent Total Downloads Band (between Header & Content) -->
+    <div class="downloads-banner">
+      <div class="container">
+        <div class="downloads-stat" title="Combined downloads across macOS and Windows">
+          <svg class="downloads-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="M7 10l5 5 5-5"></path>
+            <path d="M4 19h16"></path>
+          </svg>
+          <span class="downloads-num" id="total-downloads">—</span>
+          <div class="downloads-meta">
+            <span class="downloads-label">Total Downloads</span>
+            <span class="downloads-sub">macOS &amp; Windows • Free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Hero + Dual Download Deck + Preview -->
     <section class="hero" id="download">
       <div class="container">
@@ -2740,16 +2913,15 @@
             </ol>
 
             <div class="warn-guide">
-              <div class="warn-guide-title">If macOS shows “Apple could not verify…”</div>
+              <div class="warn-guide-title">If macOS blocks the app or the icon bounces in the Dock</div>
               <p>This is standard macOS Gatekeeper protection for free apps outside the Mac App Store. You only need to allow it once:</p>
               <ol>
                 <li>On the alert popup, click <strong>Done</strong> <em>(do not click Move to Trash)</em>.</li>
-                <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
-                <li>Scroll down to <strong>Security</strong>, click <strong>Open Anyway</strong> next to <em>Fuji Recipe Bench</em>, and confirm with your password or Touch ID.</li>
+                <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to <strong>Security</strong>, click <strong>Open Anyway</strong> next to <em>Fuji Recipe Bench</em>, and confirm with your password or Touch ID.</li>
+                <li><strong>Still bouncing in the Dock without opening?</strong> Make sure there is only one <code class="code-inline">Fuji Recipe Bench.app</code> in <strong>Applications</strong>, then open <strong>Terminal</strong> and run this one-line fix to clear quarantine, refresh the local signature, and launch the app:</li>
               </ol>
-              <p style="margin-top:4px;font-size:12.5px;color:var(--steel);">Or clear the macOS download flag in one line via Terminal:</p>
               <div class="cmd-box">
-                <code id="mac-xattr-cmd">xattr -dr com.apple.quarantine "/Applications/Fuji Recipe Bench.app"</code>
+                <code id="mac-xattr-cmd">killall FujiRecipeBench 2&gt;/dev/null; xattr -cr "/Applications/Fuji Recipe Bench.app" &amp;&amp; codesign --force --deep --sign - "/Applications/Fuji Recipe Bench.app" &amp;&amp; open "/Applications/Fuji Recipe Bench.app"</code>
                 <button class="cmd-copy-btn" id="btn-copy-xattr" type="button">Copy</button>
               </div>
             </div>
@@ -3524,7 +3696,11 @@
           }
         }
         if (curMac && curWin) {
-          document.getElementById("total-downloads").textContent = `${sum.toLocaleString()} DOWNLOADS`;
+          const totalText = `${sum.toLocaleString()}`;
+          const totalEl = document.getElementById("total-downloads");
+          if (totalEl) totalEl.textContent = totalText;
+          const drawerTotalEl = document.getElementById("drawer-total-downloads");
+          if (drawerTotalEl) drawerTotalEl.textContent = totalText;
         }
       }
 
