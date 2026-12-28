@@ -12,7 +12,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 [![Windows Edition](https://img.shields.io/badge/Windows-10%2F11%20Edition-222428?style=flat-square&logo=windows&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench-windows)
 [![Website](https://img.shields.io/badge/Website-Landing%20Page-D8A25E?style=flat-square)](https://outlawcode.github.io/fuji-recipe-bench/)
 
-**[Download Fuji Recipe Bench v2.5.0 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.5.0-Universal.dmg)** — Universal Binary (Apple Silicon & Intel, macOS 14+)
+**[Download Fuji Recipe Bench v2.5.1 (.dmg)](https://github.com/outlawcode/fuji-recipe-bench/releases/latest/download/Fuji-Recipe-Bench-2.5.1-Universal.dmg)** — Universal Binary (Apple Silicon & Intel, macOS 14+)
 
 > **Looking for Windows or a quick camera check?** Visit the **[Landing Page](https://outlawcode.github.io/fuji-recipe-bench/)** or download the Windows 10/11 edition at **[outlawcode/fuji-recipe-bench-windows](https://github.com/outlawcode/fuji-recipe-bench-windows)**.
 
@@ -61,7 +61,7 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.5.0-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
+1. Download **`Fuji-Recipe-Bench-2.5.1-Universal.dmg`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench/releases/latest).
 2. Open the `.dmg` and drag **Fuji Recipe Bench.app** into **Applications** *(choose **Replace** if updating an older copy)*.
 3. **First launch on macOS (Gatekeeper / bouncing Dock icon):** Because this independent release is not notarized with a paid Apple Developer ID yet, macOS may block the first launch:
    - Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to *Fuji Recipe Bench*.
@@ -86,6 +86,10 @@ Before connecting your Fujifilm camera via USB-C:
 ---
 
 ## Changelog
+
+### v2.5.1 — Recipe Library, Collections & Darkroom Pointer / Click Fix
+- **Library & Picker Hover / Click Fix:** Fixed a macOS hit-testing bug where tall portrait sample photos in a card below extended their invisible hover/click bounds upward over the **Apply** (or **+ Add**) button of the card above, causing the card underneath to highlight and blocking clicks.
+- **Full-Area Action Buttons:** Expanded the clickable area on Library **Apply** and Collections **+ Add** buttons cleanly across the entire button frame.
 
 ### v2.5.0 — Reference Look Color Match & Smart Camera EV Estimation
 - **Darkroom Reference Look Match (`Pick Ref…`):** Pick any graded reference photo in Darkroom to transfer its exact darkness/exposure curve, contrast, and 3-zone split-tone color palette (Shadows / Midtones / Highlights) onto your `.RAF` or `.JPG` photos — with live **Match Strength** (`0–100%`), **Match Darkness & Contrast** toggle, and instant switching between **Ref Look (Exact)** and **Fuji Recipe Only** (works with JPEG, 16-bit TIFF, and Batch Export).
