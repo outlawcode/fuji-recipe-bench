@@ -87,6 +87,9 @@ Before connecting your Fujifilm camera via USB-C:
 
 ## Changelog
 
+### v2.6.1 — In-App Auto-Updater Reliability Fix
+- **Native Zero-Console Update Handoff (Windows):** Replaced the legacy helper batch script (`tasklist | find`) in **Update & Relaunch** with a direct native Win32 GUI helper using OS kernel synchronization (`WaitForSingleObject`) — eliminating background `cmd.exe` / `find.exe` hangs in Task Manager and launching `Setup.exe` / Portable updates cleanly.
+
 ### v2.6.0 — Darkroom Grid View, Zoom & Pan, Photo Picks ★, Export Badges & Favorite Recipes
 - **Resizable & Persistent Darkroom Window:** Darkroom now opens in a dedicated resizable, expandable window — switching windows or closing Darkroom never wipes your loaded shoot folder, selections, or edits (plus one-click **Reopen Last Folder** across restarts).
 - **Contact Sheet Grid View (`G`) & 400% Zoom / Pan:** Toggle between **Loupe + Filmstrip** and a multi-column **Grid View** (`S / M / L` thumbnail density) for large shoots, and pinch / `⌘`-scroll / double-click to zoom up to 400% and pan across both single photos and **Before / After** split comparisons.

@@ -3004,21 +3004,33 @@
           <article class="release-card latest">
             <div class="release-head">
               <div class="release-title-group">
-                <span class="release-badge">v2.6.0</span>
-                <span class="release-title">Darkroom Grid View, Zoom &amp; Pan, Photo Picks ★, Export Badges &amp; Favorite Recipes</span>
+                <span class="release-badge">v2.6.1</span>
+                <span class="release-title">In-App Auto-Updater Reliability Fix</span>
               </div>
-              <span class="release-date">December 31, 2026</span>
+              <span class="release-date">January 1, 2027</span>
             </div>
             <ul class="release-notes">
-              <li><strong>Resizable &amp; Persistent Darkroom Workspace:</strong> Darkroom can now be freely resized and expanded to fill your screen — and clicking outside or closing Darkroom never wipes your loaded shoot folder, selections, or edits (with one-click <strong>Reopen Last Folder</strong> across restarts).</li>
-              <li><strong>Contact Sheet Grid View (<code class="code-inline">G</code>) &amp; 400% Photo Zoom:</strong> Switch between <strong>Loupe + Filmstrip</strong> and a multi-column <strong>Grid View</strong> (<code class="code-inline">S / M / L</code> thumbnail sizes) for large shoots, and zoom/pan up to 400% across both single photos and <strong>Before / After</strong> split comparisons.</li>
-              <li><strong>Photo Picks (<code class="code-inline">★</code>), Persistent Export Badges &amp; Selective Multi-Export:</strong> Flag keepers with <strong>★ Pick</strong> (<code class="code-inline">P</code>), filter by <strong>Picks</strong> or <strong>Unexported</strong>, see persistent <code class="code-inline">✓ JPG</code> / <code class="code-inline">✓ TIF</code> / <code class="code-inline">✓ JPG·TIF</code> checkmarks across sessions, and select specific shots for <strong>Export Selected</strong> or <strong>Export ★ Picks</strong>.</li>
-              <li><strong>Favorite Recipes (<code class="code-inline">♥ Favorites</code>):</strong> Pin your go-to recipes with <code class="code-inline">♥</code> in the Recipe Library and apply them in one click from the new <strong>♥ Favorites</strong> tab inside Darkroom.</li>
+              <li><strong>Native Zero-Console Update Handoff:</strong> Replaced the legacy helper batch script (<code class="code-inline">tasklist | find</code>) in <strong>Update &amp; Relaunch</strong> with a direct native Win32 GUI helper using OS kernel process synchronization (<code class="code-inline">WaitForSingleObject</code>) — eliminating background <code class="code-inline">cmd.exe</code> / <code class="code-inline">find.exe</code> hangs in Task Manager and launching <code class="code-inline">Setup.exe</code> / Portable updates cleanly.</li>
             </ul>
           </article>
 
           <div class="changelog-older-shell" id="changelog-older-shell">
             <div class="changelog-older" id="changelog-older">
+              <article class="release-card">
+                <div class="release-head">
+                  <div class="release-title-group">
+                    <span class="release-badge">v2.6.0</span>
+                    <span class="release-title">Darkroom Grid View, Zoom &amp; Pan, Photo Picks ★, Export Badges &amp; Favorite Recipes</span>
+                  </div>
+                  <span class="release-date">December 31, 2026</span>
+                </div>
+                <ul class="release-notes">
+                  <li><strong>Resizable &amp; Persistent Darkroom Workspace:</strong> Darkroom can now be freely resized and expanded to fill your screen — and clicking outside or closing Darkroom never wipes your loaded shoot folder, selections, or edits (with one-click <strong>Reopen Last Folder</strong> across restarts).</li>
+                  <li><strong>Contact Sheet Grid View (<code class="code-inline">G</code>) &amp; 400% Photo Zoom:</strong> Switch between <strong>Loupe + Filmstrip</strong> and a multi-column <strong>Grid View</strong> (<code class="code-inline">S / M / L</code> thumbnail sizes) for large shoots, and zoom/pan up to 400% across both single photos and <strong>Before / After</strong> split comparisons.</li>
+                  <li><strong>Photo Picks (<code class="code-inline">★</code>), Persistent Export Badges &amp; Selective Multi-Export:</strong> Flag keepers with <strong>★ Pick</strong> (<code class="code-inline">P</code>), filter by <strong>Picks</strong> or <strong>Unexported</strong>, see persistent <code class="code-inline">✓ JPG</code> / <code class="code-inline">✓ TIF</code> / <code class="code-inline">✓ JPG·TIF</code> checkmarks across sessions, and select specific shots for <strong>Export Selected</strong> or <strong>Export ★ Picks</strong>.</li>
+                  <li><strong>Favorite Recipes (<code class="code-inline">♥ Favorites</code>):</strong> Pin your go-to recipes with <code class="code-inline">♥</code> in the Recipe Library and apply them in one click from the new <strong>♥ Favorites</strong> tab inside Darkroom.</li>
+                </ul>
+              </article>
               <article class="release-card">
                 <div class="release-head">
                   <div class="release-title-group">
