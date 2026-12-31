@@ -1,29 +1,29 @@
 {
-  "generatedAt": "2026-12-31T05:29:04Z",
+  "generatedAt": "2026-12-31T12:29:56Z",
   "mac": {
-    "total": 918,
-    "tag": "v2.5.1",
-    "name": "Fuji Recipe Bench v2.5.1 (macOS Universal)",
-    "notes": "## What's New in v2.5.1\n\n- **Recipe Library, Collections & Darkroom Pointer / Click Fix:** Fixed a macOS hit-testing bug where tall portrait sample photos inside the card below extended their invisible hover/click bounds upward over the **Apply** (or **+ Add**) button of the card above \u2014 causing hover highlights to trigger on the card below and blocking clicks.\n- **Full-Area Action Buttons:** Expanded the clickable area on Library **Apply** and Collections **+ Add** buttons to cover the entire button frame cleanly.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.\n2. Or download `Fuji-Recipe-Bench-2.5.1-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications** (choose **Replace** if updating).\n3. If macOS blocks first launch or the icon bounces in the Dock, run once in Terminal:\n   ```zsh\n   killall FujiRecipeBench 2>/dev/null; xattr -cr \"/Applications/Fuji Recipe Bench.app\" && codesign --force --deep --sign - \"/Applications/Fuji Recipe Bench.app\" && open \"/Applications/Fuji Recipe Bench.app\"\n   ```",
-    "publishedAt": "2026-12-28T16:37:29Z",
-    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.5.1",
+    "total": 928,
+    "tag": "v2.6.0",
+    "name": "Fuji Recipe Bench v2.6.0 (macOS Universal)",
+    "notes": "## What's New in v2.6.0\n\n- **Dedicated Resizable & Persistent Darkroom Window:** Darkroom now opens in its own resizable, expandable macOS window (with Full Screen and one-click Expand/Restore) \u2014 switching windows or closing Darkroom never wipes your loaded folder, selections, or edits, plus one-click **Reopen Last Folder** across restarts.\n- **Contact Sheet Grid View ():** Toggle between **Loupe + Filmstrip** and a multi-column **Grid View** ( thumbnail density) for scanning large shoot folders, flagging keepers, multi-selecting, and double-clicking to jump straight into Loupe.\n- **Photo Zoom & Pan ():** Pinch on trackpad, -scroll, double-click, or use the floating  controls to zoom and drag-to-pan across both single photos and **Before / After** split comparisons.\n- **Photo Picks (), Persistent Export Checkmarks & Selective Multi-Export:** Flag keepers with  (), filter by **\u2605 Picks** or **Unexported**, see persistent ** /  / ** badges across sessions, and select specific shots (-click, -click, or checkboxes) for **Export Selected (N)\u2026** or **Export \u2605 Picks\u2026**.\n- **Favorite Recipes ():** Pin favorite recipes with  across the Recipe Library, Collections picker, and Darkroom's new **** Quick Apply tab.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.\n2. Or download `Fuji-Recipe-Bench-2.6.0-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications** (choose **Replace** if updating).",
+    "publishedAt": "2026-12-31T12:29:43Z",
+    "htmlUrl": "https://github.com/outlawcode/fuji-recipe-bench/releases/tag/v2.6.0",
     "assets": [
       {
-        "name": "Fuji-Recipe-Bench-2.5.1-Universal.dmg",
-        "size": 5933113,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.5.1/Fuji-Recipe-Bench-2.5.1-Universal.dmg",
-        "sha256": "4a9c75b1b7f1348ef0d87d0bf74ec11ed0edf7c5cd24b2e0f63b0116b97fac74"
+        "name": "Fuji-Recipe-Bench-2.6.0-Universal.dmg",
+        "size": 6505501,
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.6.0/Fuji-Recipe-Bench-2.6.0-Universal.dmg",
+        "sha256": "257a0261142e4925a8cfda8150e166209bcc771ab60b5b78b27c4e4ffe0334ac"
       },
       {
-        "name": "SHA256SUMS_251.txt",
+        "name": "SHA256SUMS_260_mac.txt",
         "size": 104,
-        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.5.1/SHA256SUMS_251.txt",
-        "sha256": "fac3c2daf196b7d878bb35853a76c7b3ab869865e88b66e4dbc1344792911c2b"
+        "url": "https://github.com/outlawcode/fuji-recipe-bench/releases/download/v2.6.0/SHA256SUMS_260_mac.txt",
+        "sha256": "a63b8192f02566c879f14305930ed2ca9c32f6a348b9574f67dcc21fecb32fe4"
       }
     ]
   },
   "win": {
-    "total": 645,
+    "total": 649,
     "tag": "v2.5.0",
     "name": "Fuji Recipe Bench v2.5.0 (Windows)",
     "notes": "## Fuji Recipe Bench v2.5.0 (Windows)\n\nFull Windows parity for macOS v2.5.0, introducing the **Perceptual OKLab Reference Look Engine**, upgraded **Photo \u2192 Recipe** OKLab calibration + Camera EV control, and the Darkroom **`MATCH REFERENCE LOOK`** panel.\n\n### What's New\n- **Perceptual OKLab Reference Look Engine (`ReferenceLookProfile`):**\n  - Extracts a compact perceptual profile from any image (`160\u00d7160` sRGB \u2192 OKLab): 17 lightness quantiles (`lQuantiles`, trimming 1% endpoints), `meanL`/`stdL`, global `(a, b)`, 3 percentile-weighted luminance zone chromaticity stats (`shadows` `p < 0.48`, `midtones`, `highlights` `p > 0.52`), `meanSaturation`, and `recommendedEV` (`[-2.0, +2.0]`, rounded to 1/3 stops).\n  - Builds a 33\u00d733\u00d733 3D LUT transferring monotonic smoothed luminance (`matchTone`) and damped per-zone OKLab `(a, b)` chromaticity with soft gamut compression and continuous `strength` (`0..1`).\n- **Upgraded Photo \u2192 Recipe Analyzer:**\n  - Calibrates `DR`, `Highlight`, `Shadow`, full-range `WB / Kelvin / R / B (-9..+9)`, `Color`, and `recommendedEV` from OKLab perceptual statistics.\n  - Added editable **Camera EV** (`-2.0..+2.0`, 1/3-stop steps), inline **Kelvin** control, and the **`REF LOOK SAVED FOR DARKROOM`** badge.\n  - User-saved `CuratedRecipe` entries in **My Library** store optional `recommendedEV` + `referenceLook` (surfaced with a `REF LOOK` badge and reference thumbnail in the Recipe Library).\n- **Darkroom `MATCH REFERENCE LOOK` Panel:**\n  - Added **`Pick Ref\u2026`** / **`Clear`**, thumbnail preview, **`Ref Look (Exact)`** vs **`Fuji Recipe Only`** switcher, **`Match Strength (0\u2013100%)`** slider, and **`Match Darkness / Exposure & Contrast`** checkbox (`matchTone`).\n  - Auto-activates **`Ref Look (Exact)`** whenever a saved recipe containing `referenceLook` is applied in Darkroom.\n  - Applies consistently across live preview, EXIF-preserving JPEG, lossless 16-bit RGB TIFF (`JPG | TIFF 16b`), and Batch Export.\n\n### Verification & Checksums\n- **35/35 Rust unit tests passing** (`0 warnings`), including OKLab roundtrip & soft gamut compression, 17-quantile/3-zone/1/3-stop EV extraction, monotonic 33\u00d733\u00d733 3D LUT transfer, OKLab visual recipe calibration, and Darkroom Reference Look pipeline + `CuratedRecipe` serialization.\n- **Zero third-party DLL dependencies** (verified with `dumpbin /dependents`; native Windows 10/11 system DLLs + UCRT only).\n\n| File | Size | SHA-256 |\n| :--- | :---: | :--- |\n| `Fuji-Recipe-Bench-2.5.0-Windows-x64-Setup.exe` | 2.17 MB | `365b58e65943b7a5f1e6b3cfd07826944c4a7014df0e668df8afb64d81ce2b1b` |\n| `Fuji-Recipe-Bench-2.5.0-Windows-x64.msi` | 3.08 MB | `b3371519f59e514fb039b960e8e01404859fe3e0ed0cb2461d838397fcbdf049` |\n| `Fuji-Recipe-Bench-2.5.0-Windows-x64-Portable.exe` | 6.42 MB | `b3a07a442c6176ff0b0a50e014304a35295da7a7a3005881d1eecc72efa9671b` |\n",
