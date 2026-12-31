@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-30T23:23:17Z",
+  "generatedAt": "2026-12-31T05:29:04Z",
   "mac": {
-    "total": 916,
+    "total": 918,
     "tag": "v2.5.1",
     "name": "Fuji Recipe Bench v2.5.1 (macOS Universal)",
     "notes": "## What's New in v2.5.1\n\n- **Recipe Library, Collections & Darkroom Pointer / Click Fix:** Fixed a macOS hit-testing bug where tall portrait sample photos inside the card below extended their invisible hover/click bounds upward over the **Apply** (or **+ Add**) button of the card above \u2014 causing hover highlights to trigger on the card below and blocking clicks.\n- **Full-Area Action Buttons:** Expanded the clickable area on Library **Apply** and Collections **+ Add** buttons to cover the entire button frame cleanly.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.\n2. Or download `Fuji-Recipe-Bench-2.5.1-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications** (choose **Replace** if updating).\n3. If macOS blocks first launch or the icon bounces in the Dock, run once in Terminal:\n   ```zsh\n   killall FujiRecipeBench 2>/dev/null; xattr -cr \"/Applications/Fuji Recipe Bench.app\" && codesign --force --deep --sign - \"/Applications/Fuji Recipe Bench.app\" && open \"/Applications/Fuji Recipe Bench.app\"\n   ```",
