@@ -633,6 +633,30 @@
       border: 1px solid var(--hairline);
       border-radius: 5px;
       max-width: 100%;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    a.downloads-stat:hover {
+      border-color: rgba(216, 162, 94, 0.55);
+      background: rgba(22, 24, 28, 0.96);
+    }
+
+    .downloads-jump {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--brass);
+      padding: 4px 8px;
+      margin-left: 4px;
+      border-radius: 3px;
+      background: rgba(216, 162, 94, 0.10);
+      border: 1px solid rgba(216, 162, 94, 0.34);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 560px) {
+      .downloads-jump { display: none; }
     }
 
     .downloads-icon {
@@ -731,7 +755,220 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 38px;
+      margin-bottom: 16px;
+    }
+
+    /* Daily Downloads Telemetry Chart */
+    .dl-telemetry-card {
+      background: rgba(18, 19, 22, 0.92);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 18px 20px 16px;
+      margin-bottom: 32px;
+      position: relative;
+      max-width: 100%;
+    }
+
+    .dl-telemetry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .dl-telemetry-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dl-telemetry-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: var(--ivory);
+      text-transform: uppercase;
+    }
+
+    .dl-kpis {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dl-kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--titanium);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dl-kpi-chip strong {
+      color: var(--ivory);
+      font-weight: 800;
+    }
+
+    .dl-kpi-chip.peak strong {
+      color: var(--brass);
+    }
+
+    .dl-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dl-seg {
+      display: inline-flex;
+      align-items: center;
+      background: var(--well);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .dl-seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--titanium);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 9px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .dl-seg-btn:hover {
+      color: var(--ivory);
+    }
+
+    .dl-seg-btn.active {
+      background: var(--face);
+      color: var(--ivory);
+      box-shadow: inset 0 0 0 1px var(--hairline-hi);
+    }
+
+    .dl-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dl-swatch.mac { background: var(--shutter-red); }
+    .dl-swatch.win { background: var(--brass); }
+
+    .dl-lcd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      background: rgba(12, 13, 15, 0.82);
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dl-lcd-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dl-lcd-date {
+      color: var(--brass);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .dl-lcd-val {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .dl-lcd-cum {
+      color: var(--steel);
+      font-size: 11px;
+    }
+
+    .dl-lcd-split {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--titanium);
+      font-size: 11px;
+    }
+
+    .dl-lcd-plat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dl-lcd-plat strong {
+      color: var(--ivory);
+    }
+
+    .dl-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .dl-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 175px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    @media (max-width: 680px) {
+      .dl-telemetry-card {
+        padding: 14px 14px 12px;
+      }
+      .dl-lcd-bar {
+        padding: 7px 10px;
+        font-size: 10.5px;
+      }
+      .dl-chart-svg {
+        min-height: 156px;
+      }
     }
 
     .platform-card {
@@ -2405,7 +2642,7 @@
     <!-- Prominent Total Downloads Band (between Header & Content) -->
     <div class="downloads-banner">
       <div class="container">
-        <div class="downloads-stat" title="Combined downloads across macOS and Windows">
+        <a href="#download-telemetry" class="downloads-stat" title="View daily downloads breakdown across macOS and Windows">
           <svg class="downloads-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12"></path>
             <path d="M7 10l5 5 5-5"></path>
@@ -2416,7 +2653,8 @@
             <span class="downloads-label">Total Downloads</span>
             <span class="downloads-sub">macOS &amp; Windows • Free</span>
           </div>
-        </div>
+          <span class="downloads-jump">Daily Chart ↓</span>
+        </a>
       </div>
     </div>
 
@@ -2532,6 +2770,62 @@
               <span>VERSION <strong id="win-ver">Latest</strong></span>
               <span>DOWNLOADS <strong id="win-dl-count">—</strong></span>
             </div>
+          </div>
+        </div>
+
+        <!-- Daily Downloads Telemetry Chart -->
+        <div class="dl-telemetry-card" id="download-telemetry" aria-label="Daily downloads chart">
+          <div class="dl-telemetry-head">
+            <div class="dl-telemetry-title-wrap">
+              <div class="dl-telemetry-title">
+                <span class="led" aria-hidden="true"></span>
+                <span>Downloads by Day</span>
+              </div>
+              <div class="dl-kpis">
+                <span class="dl-kpi-chip">TODAY <strong id="dl-kpi-today">—</strong></span>
+                <span class="dl-kpi-chip peak">PEAK <strong id="dl-kpi-peak">—</strong></span>
+                <span class="dl-kpi-chip">AVG/DAY <strong id="dl-kpi-avg">—</strong></span>
+              </div>
+            </div>
+
+            <div class="dl-controls">
+              <div class="dl-seg" role="group" aria-label="Chart mode">
+                <button class="dl-seg-btn active" type="button" data-dl-mode="daily">Daily</button>
+                <button class="dl-seg-btn" type="button" data-dl-mode="cumulative">Cumulative</button>
+              </div>
+              <div class="dl-seg" role="group" aria-label="Platform filter">
+                <button class="dl-seg-btn active" type="button" data-dl-plat="all">All</button>
+                <button class="dl-seg-btn" type="button" data-dl-plat="mac"><span class="dl-swatch mac"></span>macOS</button>
+                <button class="dl-seg-btn" type="button" data-dl-plat="win"><span class="dl-swatch win"></span>Windows</button>
+              </div>
+              <div class="dl-seg" id="dl-range-seg" role="group" aria-label="Date range" style="display: none;">
+                <button class="dl-seg-btn" type="button" data-dl-range="14">14D</button>
+                <button class="dl-seg-btn active" type="button" data-dl-range="30">30D</button>
+                <button class="dl-seg-btn" type="button" data-dl-range="0">All</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-lcd-bar" id="dl-lcd-bar">
+            <div class="dl-lcd-main">
+              <span class="dl-lcd-date" id="dl-lcd-date">LOADING TELEMETRY…</span>
+              <span class="dl-lcd-val" id="dl-lcd-val">—</span>
+              <span class="dl-lcd-cum" id="dl-lcd-cum"></span>
+            </div>
+            <div class="dl-lcd-split">
+              <span class="dl-lcd-plat"><span class="dl-swatch mac"></span>macOS <strong id="dl-lcd-mac">—</strong></span>
+              <span class="dl-lcd-plat"><span class="dl-swatch win"></span>Windows <strong id="dl-lcd-win">—</strong></span>
+            </div>
+          </div>
+
+          <div class="dl-svg-wrap">
+            <svg
+              class="dl-chart-svg"
+              id="dl-chart-svg"
+              viewBox="0 0 960 214"
+              role="img"
+              aria-label="Fuji Recipe Bench daily downloads chart"
+            ></svg>
           </div>
         </div>
 
@@ -3742,7 +4036,431 @@
           const drawerTotalEl = document.getElementById("drawer-total-downloads");
           if (drawerTotalEl) drawerTotalEl.textContent = totalText;
         }
+        refreshTelemetryChart();
       }
+
+      // =========================================================================
+      // Daily Downloads Telemetry Chart (SVG, Zero Dependencies, Live-Merged)
+      // =========================================================================
+      const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dlChartState = {
+        rawDays: [],
+        mergedDays: [],
+        visibleDays: [],
+        mode: "daily",    // "daily" | "cumulative"
+        plat: "all",      // "all" | "mac" | "win"
+        range: 0,         // 0 = All, 14 = 14D, 30 = 30D
+        activeIdx: -1,
+        autoRangeApplied: false
+      };
+
+      function nextIsoDate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + 1));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      function fmtAxisDate(iso) {
+        const [, m, d] = iso.split("-").map(Number);
+        return `${MONTHS_SHORT[(m - 1) % 12]} ${d}`;
+      }
+
+      function fmtLcdDate(iso, isLatest) {
+        const [y, m, d] = iso.split("-").map(Number);
+        const base = `${MONTHS_SHORT[(m - 1) % 12].toUpperCase()} ${d}, ${y}`;
+        return isLatest ? `${base} • LIVE` : base;
+      }
+
+      function niceAxisMax(maxVal) {
+        if (maxVal <= 10) return 10;
+        const mag = Math.pow(10, Math.floor(Math.log10(maxVal)));
+        const norm = maxVal / mag;
+        let step;
+        if (norm <= 1.2) step = 1.2;
+        else if (norm <= 1.5) step = 1.5;
+        else if (norm <= 2) step = 2;
+        else if (norm <= 2.5) step = 2.5;
+        else if (norm <= 3) step = 3;
+        else if (norm <= 4) step = 4;
+        else if (norm <= 5) step = 5;
+        else if (norm <= 6) step = 6;
+        else if (norm <= 8) step = 8;
+        else step = 10;
+        return Math.ceil((step * mag) / 2) * 2;
+      }
+
+      function buildMergedDays() {
+        const byDay = new Map();
+        for (const row of dlChartState.rawDays) {
+          if (!row || !row.date) continue;
+          byDay.set(row.date, {
+            macTotal: Number(row.macTotal || 0),
+            winTotal: Number(row.winTotal || 0)
+          });
+        }
+
+        const todayUtc = new Date().toISOString().slice(0, 10);
+        if (releaseState.mac && releaseState.win) {
+          const liveMac = Number(releaseState.mac.total || 0);
+          const liveWin = Number(releaseState.win.total || 0);
+          const prev = byDay.get(todayUtc) || { macTotal: 0, winTotal: 0 };
+          byDay.set(todayUtc, {
+            macTotal: Math.max(prev.macTotal, liveMac),
+            winTotal: Math.max(prev.winTotal, liveWin)
+          });
+        }
+
+        if (byDay.size === 0) return [];
+        const dates = Array.from(byDay.keys()).sort();
+        const startIso = dates[0];
+        const endIso = dates[dates.length - 1] > todayUtc ? dates[dates.length - 1] : (byDay.has(todayUtc) ? todayUtc : dates[dates.length - 1]);
+
+        const out = [];
+        let runMac = 0;
+        let runWin = 0;
+        let cur = startIso;
+        let guard = 0;
+        while (cur <= endIso && guard < 2000) {
+          guard++;
+          const rec = byDay.get(cur);
+          if (rec) {
+            runMac = Math.max(runMac, rec.macTotal);
+            runWin = Math.max(runWin, rec.winTotal);
+          }
+          const prevMac = out.length ? out[out.length - 1].macTotal : 0;
+          const prevWin = out.length ? out[out.length - 1].winTotal : 0;
+          const macDaily = Math.max(0, runMac - prevMac);
+          const winDaily = Math.max(0, runWin - prevWin);
+          out.push({
+            date: cur,
+            macTotal: runMac,
+            winTotal: runWin,
+            total: runMac + runWin,
+            macDaily,
+            winDaily,
+            daily: macDaily + winDaily
+          });
+          cur = nextIsoDate(cur);
+        }
+        return out;
+      }
+
+      function dayDailyForPlat(d, plat) {
+        if (plat === "mac") return d.macDaily;
+        if (plat === "win") return d.winDaily;
+        return d.daily;
+      }
+
+      function dayTotalForPlat(d, plat) {
+        if (plat === "mac") return d.macTotal;
+        if (plat === "win") return d.winTotal;
+        return d.total;
+      }
+
+      function updateLcdReadout(idx) {
+        const days = dlChartState.visibleDays;
+        if (!days.length) return;
+        const clamped = Math.max(0, Math.min(days.length - 1, idx));
+        const d = days[clamped];
+        const isLatest = d.date === dlChartState.mergedDays[dlChartState.mergedDays.length - 1].date;
+        const dailyVal = dayDailyForPlat(d, dlChartState.plat);
+        const cumVal = dayTotalForPlat(d, dlChartState.plat);
+
+        const dateEl = document.getElementById("dl-lcd-date");
+        const valEl = document.getElementById("dl-lcd-val");
+        const cumEl = document.getElementById("dl-lcd-cum");
+        const macEl = document.getElementById("dl-lcd-mac");
+        const winEl = document.getElementById("dl-lcd-win");
+
+        if (dateEl) dateEl.textContent = fmtLcdDate(d.date, isLatest);
+        if (dlChartState.mode === "daily") {
+          if (valEl) valEl.textContent = `+${dailyVal.toLocaleString()} downloads`;
+          if (cumEl) cumEl.textContent = `(${cumVal.toLocaleString()} cumulative)`;
+        } else {
+          if (valEl) valEl.textContent = `${cumVal.toLocaleString()} total`;
+          if (cumEl) cumEl.textContent = `(+${dailyVal.toLocaleString()} on this day)`;
+        }
+        if (macEl) {
+          macEl.textContent = dlChartState.mode === "daily"
+            ? `+${d.macDaily.toLocaleString()} (${d.macTotal.toLocaleString()})`
+            : `${d.macTotal.toLocaleString()} (+${d.macDaily.toLocaleString()})`;
+        }
+        if (winEl) {
+          winEl.textContent = dlChartState.mode === "daily"
+            ? `+${d.winDaily.toLocaleString()} (${d.winTotal.toLocaleString()})`
+            : `${d.winTotal.toLocaleString()} (+${d.winDaily.toLocaleString()})`;
+        }
+      }
+
+      function renderTelemetrySvg() {
+        const svg = document.getElementById("dl-chart-svg");
+        const days = dlChartState.visibleDays;
+        if (!svg || !days.length) return;
+
+        const W = 960;
+        const H = 214;
+        const padL = 46;
+        const padR = 16;
+        const padT = 24;
+        const padB = 28;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const baseY = padT + plotH;
+        const n = days.length;
+
+        const activeIdx = dlChartState.activeIdx >= 0 && dlChartState.activeIdx < n
+          ? dlChartState.activeIdx
+          : n - 1;
+
+        const vals = days.map((d) =>
+          dlChartState.mode === "daily"
+            ? dayDailyForPlat(d, dlChartState.plat)
+            : dayTotalForPlat(d, dlChartState.plat)
+        );
+        const yMax = niceAxisMax(Math.max(10, ...vals));
+
+        const parts = [];
+        parts.push(`<defs>
+          <linearGradient id="dlAreaAll" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d42e25" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#d42e25" stop-opacity="0.02"/>
+          </linearGradient>
+          <linearGradient id="dlAreaWin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8a25e" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#d8a25e" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>`);
+
+        // Horizontal Y-axis gridlines & labels
+        const yTicks = [0, Math.round(yMax / 2), yMax];
+        for (const tv of yTicks) {
+          const y = baseY - (tv / yMax) * plotH;
+          const dash = tv === 0 ? "" : `stroke-dasharray="3 4"`;
+          const stroke = tv === 0 ? "#3a3e48" : "#252830";
+          parts.push(`<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="1" ${dash}/>`);
+          parts.push(`<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#70747e" font-family="SF Mono, Cascadia Mono, monospace" font-size="10.5">${tv.toLocaleString()}</text>`);
+        }
+
+        const slotW = plotW / n;
+        const cxFor = (i) => padL + slotW * (i + 0.5);
+
+        // Active column viewfinder highlight
+        const actX = cxFor(activeIdx);
+        parts.push(`<rect x="${(padL + slotW * activeIdx).toFixed(1)}" y="${padT - 8}" width="${slotW.toFixed(1)}" height="${(plotH + 8).toFixed(1)}" fill="rgba(255,255,255,0.03)" rx="2"/>`);
+        parts.push(`<line x1="${actX.toFixed(1)}" y1="${padT - 6}" x2="${actX.toFixed(1)}" y2="${baseY}" stroke="rgba(216,162,94,0.38)" stroke-width="1" stroke-dasharray="2 3"/>`);
+
+        if (dlChartState.mode === "daily") {
+          const barW = Math.max(6, Math.min(44, slotW * 0.56));
+          for (let i = 0; i < n; i++) {
+            const d = days[i];
+            const cx = cxFor(i);
+            const x = cx - barW / 2;
+            const isAct = i === activeIdx;
+            const op = isAct ? "1" : "0.84";
+
+            if (dlChartState.plat === "all") {
+              const macH = (d.macDaily / yMax) * plotH;
+              const winH = (d.winDaily / yMax) * plotH;
+              const macY = baseY - macH;
+              const gap = d.macDaily > 0 && d.winDaily > 0 ? 1.2 : 0;
+              const winY = macY - gap - winH;
+
+              if (macH > 0.4) {
+                parts.push(`<rect x="${x.toFixed(1)}" y="${macY.toFixed(1)}" width="${barW.toFixed(1)}" height="${macH.toFixed(1)}" fill="#d42e25" fill-opacity="${op}" rx="1.5"/>`);
+              }
+              if (winH > 0.4) {
+                parts.push(`<rect x="${x.toFixed(1)}" y="${Math.max(padT, winY).toFixed(1)}" width="${barW.toFixed(1)}" height="${winH.toFixed(1)}" fill="#d8a25e" fill-opacity="${op}" rx="1.5"/>`);
+              }
+              const topY = (winH > 0.4 ? winY : macY) - 6;
+              if (n <= 16 || isAct) {
+                parts.push(`<text x="${cx.toFixed(1)}" y="${Math.max(13, topY).toFixed(1)}" text-anchor="middle" fill="${isAct ? "#ffffff" : "#a1a5ae"}" font-family="SF Mono, Cascadia Mono, monospace" font-size="${isAct ? "11" : "10"}" font-weight="${isAct ? "800" : "600"}">${d.daily.toLocaleString()}</text>`);
+              }
+            } else {
+              const val = dayDailyForPlat(d, dlChartState.plat);
+              const bh = (val / yMax) * plotH;
+              const by = baseY - bh;
+              const col = dlChartState.plat === "win" ? "#d8a25e" : "#d42e25";
+              if (bh > 0.4) {
+                parts.push(`<rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" fill-opacity="${op}" rx="1.5"/>`);
+              }
+              if (n <= 16 || isAct) {
+                parts.push(`<text x="${cx.toFixed(1)}" y="${Math.max(13, by - 6).toFixed(1)}" text-anchor="middle" fill="${isAct ? "#ffffff" : "#a1a5ae"}" font-family="SF Mono, Cascadia Mono, monospace" font-size="${isAct ? "11" : "10"}" font-weight="${isAct ? "800" : "600"}">${val.toLocaleString()}</text>`);
+              }
+            }
+          }
+        } else {
+          // Cumulative growth curves
+          const ptsTotal = days.map((d, i) => {
+            const v = dayTotalForPlat(d, dlChartState.plat);
+            return [cxFor(i), baseY - (v / yMax) * plotH, v];
+          });
+
+          if (ptsTotal.length >= 1) {
+            const firstX = ptsTotal[0][0];
+            const lastX = ptsTotal[ptsTotal.length - 1][0];
+            const lineD = ptsTotal.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+            const areaD = `${lineD} L${lastX.toFixed(1)},${baseY.toFixed(1)} L${firstX.toFixed(1)},${baseY.toFixed(1)} Z`;
+            const mainCol = dlChartState.plat === "win" ? "#d8a25e" : "#d42e25";
+            const areaFill = dlChartState.plat === "win" ? "url(#dlAreaWin)" : "url(#dlAreaAll)";
+
+            parts.push(`<path d="${areaD}" fill="${areaFill}"/>`);
+
+            if (dlChartState.plat === "all" && n > 1) {
+              const macLine = days.map((d, i) => `${i === 0 ? "M" : "L"}${cxFor(i).toFixed(1)},${(baseY - (d.macTotal / yMax) * plotH).toFixed(1)}`).join(" ");
+              const winLine = days.map((d, i) => `${i === 0 ? "M" : "L"}${cxFor(i).toFixed(1)},${(baseY - (d.winTotal / yMax) * plotH).toFixed(1)}`).join(" ");
+              parts.push(`<path d="${macLine}" fill="none" stroke="#d42e25" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+              parts.push(`<path d="${winLine}" fill="none" stroke="#d8a25e" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="4 3"/>`);
+            }
+
+            const topStroke = dlChartState.plat === "all" ? "#ecece8" : mainCol;
+            parts.push(`<path d="${lineD}" fill="none" stroke="${topStroke}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>`);
+
+            for (let i = 0; i < ptsTotal.length; i++) {
+              const [px, py, pv] = ptsTotal[i];
+              const isAct = i === activeIdx;
+              if (isAct) {
+                parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6.5" fill="rgba(212,46,37,0.28)"/>`);
+                parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.8" fill="#ffffff" stroke="${topStroke}" stroke-width="1.8"/>`);
+                parts.push(`<text x="${px.toFixed(1)}" y="${Math.max(13, py - 9).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-family="SF Mono, Cascadia Mono, monospace" font-size="11" font-weight="800">${pv.toLocaleString()}</text>`);
+              } else if (n <= 24) {
+                parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.6" fill="#181a1e" stroke="${topStroke}" stroke-width="1.6"/>`);
+              }
+            }
+          }
+        }
+
+        // X-axis date labels (auto-thinned so ticks never collide)
+        const labelStep = Math.max(1, Math.ceil(n / 10));
+        for (let i = 0; i < n; i++) {
+          const isLast = i === n - 1;
+          const isAct = i === activeIdx;
+          if (i % labelStep !== 0 && !isLast && !isAct) continue;
+          if (!isLast && !isAct && (n - 1 - i) < Math.ceil(labelStep * 0.6)) continue;
+          const cx = cxFor(i);
+          parts.push(`<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="${isAct ? "#d8a25e" : "#70747e"}" font-family="SF Mono, Cascadia Mono, monospace" font-size="10.5" font-weight="${isAct ? "800" : "600"}">${fmtAxisDate(days[i].date)}</text>`);
+        }
+
+        svg.innerHTML = parts.join("");
+        updateLcdReadout(activeIdx);
+      }
+
+      function refreshTelemetryChart() {
+        const merged = buildMergedDays();
+        dlChartState.mergedDays = merged;
+        if (!merged.length) return;
+
+        const rangeSeg = document.getElementById("dl-range-seg");
+        if (rangeSeg) {
+          if (merged.length > 14) {
+            rangeSeg.style.display = "inline-flex";
+            if (!dlChartState.autoRangeApplied) {
+              dlChartState.range = 30;
+              dlChartState.autoRangeApplied = true;
+            }
+          } else {
+            rangeSeg.style.display = "none";
+          }
+        }
+
+        const visible = dlChartState.range > 0 && merged.length > dlChartState.range
+          ? merged.slice(merged.length - dlChartState.range)
+          : merged;
+        dlChartState.visibleDays = visible;
+        dlChartState.activeIdx = visible.length - 1;
+
+        // Update KPI badges across full merged history
+        const latest = merged[merged.length - 1];
+        const todayVal = dayDailyForPlat(latest, dlChartState.plat);
+        let peakVal = 0;
+        let peakDate = latest.date;
+        let sumVal = 0;
+        for (const d of merged) {
+          const v = dayDailyForPlat(d, dlChartState.plat);
+          sumVal += v;
+          if (v >= peakVal) {
+            peakVal = v;
+            peakDate = d.date;
+          }
+        }
+        const avgVal = Math.round(sumVal / Math.max(1, merged.length));
+
+        const kpiToday = document.getElementById("dl-kpi-today");
+        const kpiPeak = document.getElementById("dl-kpi-peak");
+        const kpiAvg = document.getElementById("dl-kpi-avg");
+        if (kpiToday) kpiToday.textContent = `+${todayVal.toLocaleString()}`;
+        if (kpiPeak) {
+          kpiPeak.textContent = `+${peakVal.toLocaleString()}`;
+          if (kpiPeak.parentElement) kpiPeak.parentElement.title = `Peak day: ${fmtAxisDate(peakDate)} (+${peakVal.toLocaleString()} downloads)`;
+        }
+        if (kpiAvg) kpiAvg.textContent = `+${avgVal.toLocaleString()}`;
+
+        renderTelemetrySvg();
+      }
+
+      // Wire interactive controls & pointer scrubbing on the SVG chart
+      (function initTelemetryEvents() {
+        document.querySelectorAll("[data-dl-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            dlChartState.mode = btn.getAttribute("data-dl-mode") || "daily";
+            document.querySelectorAll("[data-dl-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+            renderTelemetrySvg();
+          });
+        });
+
+        document.querySelectorAll("[data-dl-plat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            dlChartState.plat = btn.getAttribute("data-dl-plat") || "all";
+            document.querySelectorAll("[data-dl-plat]").forEach((b) => b.classList.toggle("active", b === btn));
+            refreshTelemetryChart();
+          });
+        });
+
+        document.querySelectorAll("[data-dl-range]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            dlChartState.range = Number(btn.getAttribute("data-dl-range") || "0");
+            document.querySelectorAll("[data-dl-range]").forEach((b) => b.classList.toggle("active", b === btn));
+            refreshTelemetryChart();
+          });
+        });
+
+        const svg = document.getElementById("dl-chart-svg");
+        if (svg) {
+          const pickFromClientX = (clientX) => {
+            const n = dlChartState.visibleDays.length;
+            if (!n) return;
+            const rect = svg.getBoundingClientRect();
+            if (!rect.width) return;
+            const svgX = ((clientX - rect.left) / rect.width) * 960;
+            const padL = 46;
+            const plotW = 960 - 46 - 16;
+            const idx = Math.max(0, Math.min(n - 1, Math.floor(((svgX - padL) / plotW) * n)));
+            if (idx !== dlChartState.activeIdx) {
+              dlChartState.activeIdx = idx;
+              renderTelemetrySvg();
+            }
+          };
+
+          svg.addEventListener("pointermove", (e) => pickFromClientX(e.clientX));
+          svg.addEventListener("pointerdown", (e) => pickFromClientX(e.clientX));
+          svg.addEventListener("pointerleave", () => {
+            const n = dlChartState.visibleDays.length;
+            if (n && dlChartState.activeIdx !== n - 1) {
+              dlChartState.activeIdx = n - 1;
+              renderTelemetrySvg();
+            }
+          });
+        }
+
+        fetch(`download-history.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-cache" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((hist) => {
+            if (hist && Array.isArray(hist.days)) {
+              dlChartState.rawDays = hist.days;
+              refreshTelemetryChart();
+            }
+          })
+          .catch(() => {});
+      })();
 
       async function fetchRepoStats(repo) {
         try {

@@ -1,0 +1,87 @@
+{
+  "updatedAt": "2026-12-31T23:55:45Z",
+  "timezone": "UTC",
+  "days": [
+    {
+      "date": "2026-12-23",
+      "macTotal": 154,
+      "winTotal": 84,
+      "total": 238,
+      "macDaily": 154,
+      "winDaily": 84,
+      "daily": 238
+    },
+    {
+      "date": "2026-12-24",
+      "macTotal": 402,
+      "winTotal": 251,
+      "total": 653,
+      "macDaily": 248,
+      "winDaily": 167,
+      "daily": 415
+    },
+    {
+      "date": "2026-12-25",
+      "macTotal": 550,
+      "winTotal": 345,
+      "total": 895,
+      "macDaily": 148,
+      "winDaily": 94,
+      "daily": 242
+    },
+    {
+      "date": "2026-12-26",
+      "macTotal": 667,
+      "winTotal": 447,
+      "total": 1114,
+      "macDaily": 117,
+      "winDaily": 102,
+      "daily": 219
+    },
+    {
+      "date": "2026-12-27",
+      "macTotal": 786,
+      "winTotal": 522,
+      "total": 1308,
+      "macDaily": 119,
+      "winDaily": 75,
+      "daily": 194
+    },
+    {
+      "date": "2026-12-28",
+      "macTotal": 848,
+      "winTotal": 585,
+      "total": 1433,
+      "macDaily": 62,
+      "winDaily": 63,
+      "daily": 125
+    },
+    {
+      "date": "2026-12-29",
+      "macTotal": 886,
+      "winTotal": 607,
+      "total": 1493,
+      "macDaily": 38,
+      "winDaily": 22,
+      "daily": 60
+    },
+    {
+      "date": "2026-12-30",
+      "macTotal": 916,
+      "winTotal": 645,
+      "total": 1561,
+      "macDaily": 30,
+      "winDaily": 38,
+      "daily": 68
+    },
+    {
+      "date": "2026-12-31",
+      "macTotal": 945,
+      "winTotal": 667,
+      "total": 1612,
+      "macDaily": 29,
+      "winDaily": 22,
+      "daily": 51
+    }
+  ]
+}

@@ -22,13 +22,13 @@ jobs:
         with:
           ref: main
 
-      - name: Fetch latest releases for macOS & Windows
+      - name: Fetch latest releases & update daily download history
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - << 'PY'
           import json, os, urllib.request
-          from datetime import datetime, timezone
+          from datetime import datetime, date, timedelta, timezone
 
           headers = {
               "Accept": "application/vnd.github+json",
@@ -37,17 +37,29 @@ jobs:
           }
 
           def fetch_repo(repo):
-              req = urllib.request.Request(f"https://api.github.com/repos/{repo}/releases?per_page=15", headers=headers)
-              with urllib.request.urlopen(req, timeout=20) as resp:
-                  releases = json.loads(resp.read().decode("utf-8"))
-              published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
+              published = []
+              page = 1
+              while page <= 10:
+                  url = f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}"
+                  req = urllib.request.Request(url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      batch = json.loads(resp.read().decode("utf-8"))
+                  if not batch:
+                      break
+                  published.extend([r for r in batch if not r.get("draft") and not r.get("prerelease")])
+                  if len(batch) < 100:
+                      break
+                  page += 1
+
               if not published:
                   return None
+
               total = 0
               for rel in published:
                   for a in rel.get("assets", []):
                       if not a["name"].endswith(".txt"):
                           total += int(a.get("download_count", 0))
+
               latest = published[0]
               assets = []
               for a in latest.get("assets", []):
@@ -69,25 +81,108 @@ jobs:
                   "assets": assets,
               }
 
-          out = {
-              "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-              "mac": fetch_repo("outlawcode/fuji-recipe-bench"),
-              "win": fetch_repo("outlawcode/fuji-recipe-bench-windows"),
+          now_utc = datetime.now(timezone.utc)
+          now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+          today_date = now_utc.date()
+
+          mac_data = fetch_repo("outlawcode/fuji-recipe-bench")
+          win_data = fetch_repo("outlawcode/fuji-recipe-bench-windows")
+
+          # 1. Update docs/releases.json only if meaningful payload changed
+          old_rel = {}
+          if os.path.exists("docs/releases.json"):
+              try:
+                  with open("docs/releases.json", "r", encoding="utf-8") as f:
+                      old_rel = json.load(f)
+              except Exception:
+                  old_rel = {}
+
+          if old_rel.get("mac") != mac_data or old_rel.get("win") != win_data:
+              out = {
+                  "generatedAt": now_iso,
+                  "mac": mac_data,
+                  "win": win_data,
+              }
+              with open("docs/releases.json", "w", encoding="utf-8") as f:
+                  json.dump(out, f, indent=2)
+
+          # 2. Monotonically update docs/download-history.json
+          hist_path = "docs/download-history.json"
+          old_hist = {}
+          if os.path.exists(hist_path):
+              try:
+                  with open(hist_path, "r", encoding="utf-8") as f:
+                      old_hist = json.load(f)
+              except Exception:
+                  old_hist = {}
+
+          by_day = {}
+          for row in old_hist.get("days", []):
+              d_str = row.get("date")
+              if d_str:
+                  by_day[d_str] = {
+                      "macTotal": int(row.get("macTotal") or 0),
+                      "winTotal": int(row.get("winTotal") or 0),
+                  }
+
+          live_mac = int((mac_data or {}).get("total") or 0)
+          live_win = int((win_data or {}).get("total") or 0)
+          today_str = today_date.isoformat()
+          prev_today = by_day.get(today_str, {"macTotal": 0, "winTotal": 0})
+          by_day[today_str] = {
+              "macTotal": max(prev_today["macTotal"], live_mac),
+              "winTotal": max(prev_today["winTotal"], live_win),
           }
-          with open("docs/releases.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, indent=2)
-          print("Synced:", out["mac"]["tag"] if out["mac"] else None, out["win"]["tag"] if out["win"] else None)
+
+          sorted_dates = sorted(by_day.keys())
+          start_d = date.fromisoformat(sorted_dates[0])
+          end_d = max(date.fromisoformat(sorted_dates[-1]), today_date)
+
+          new_days = []
+          run_mac = 0
+          run_win = 0
+          cur = start_d
+          while cur <= end_d:
+              ds = cur.isoformat()
+              if ds in by_day:
+                  run_mac = max(run_mac, by_day[ds]["macTotal"])
+                  run_win = max(run_win, by_day[ds]["winTotal"])
+              p_mac = new_days[-1]["macTotal"] if new_days else 0
+              p_win = new_days[-1]["winTotal"] if new_days else 0
+              m_daily = max(0, run_mac - p_mac)
+              w_daily = max(0, run_win - p_win)
+              new_days.append({
+                  "date": ds,
+                  "macTotal": run_mac,
+                  "winTotal": run_win,
+                  "total": run_mac + run_win,
+                  "macDaily": m_daily,
+                  "winDaily": w_daily,
+                  "daily": m_daily + w_daily,
+              })
+              cur += timedelta(days=1)
+
+          if old_hist.get("days") != new_days:
+              hist_out = {
+                  "updatedAt": now_iso,
+                  "timezone": "UTC",
+                  "days": new_days,
+              }
+              with open(hist_path, "w", encoding="utf-8") as f:
+                  json.dump(hist_out, f, indent=2)
+
+          print("Synced:", mac_data["tag"] if mac_data else None, win_data["tag"] if win_data else None, "total:", run_mac + run_win)
           PY
 
-      - name: Commit updated docs/releases.json if changed
+      - name: Commit updated release metadata & download history if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet docs/releases.json; then
-            git add docs/releases.json
-            git commit -m "Auto-sync latest macOS & Windows release metadata"
+          if ! git diff --quiet docs/releases.json docs/download-history.json; then
+            git add docs/releases.json docs/download-history.json
+            git commit -m "Auto-sync latest release metadata & daily download history"
             git pull --rebase origin main
             git push origin HEAD:main
           else
-            echo "No release metadata changes."
+            echo "No release or daily download history changes."
           fi
