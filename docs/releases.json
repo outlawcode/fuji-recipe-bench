@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-01T10:47:25Z",
+  "generatedAt": "2027-01-01T18:46:07Z",
   "mac": {
-    "total": 973,
+    "total": 997,
     "tag": "v2.6.0",
     "name": "Fuji Recipe Bench v2.6.0 (macOS Universal)",
     "notes": "## What's New in v2.6.0\n\n- **Dedicated Resizable & Persistent Darkroom Window:** Darkroom now opens in its own resizable, expandable macOS window (with Full Screen and one-click Expand / Restore) \u2014 switching windows or closing Darkroom never wipes your loaded folder, selections, or edits, plus one-click **Reopen Last Folder** across restarts.\n- **Contact Sheet Grid View (`G`):** Toggle between **Loupe + Filmstrip** and a multi-column **Grid View** (`S / M / L` thumbnail density) for scanning large shoot folders, flagging keepers, multi-selecting, and double-clicking to jump straight into Loupe.\n- **Photo Zoom & Pan (`100%\u2013400%`):** Pinch on trackpad, `\u2318`-scroll, double-click, or use the floating `- / 100% / + / Fit` controls to zoom and drag-to-pan across both single photos and **Before / After** split comparisons.\n- **Photo Picks (`\u2605`), Persistent Export Checkmarks & Selective Multi-Export:** Flag keepers with `\u2605 Pick` (`P`), filter by **\u2605 Picks** or **Unexported**, see persistent **`\u2713 JPG` / `\u2713 TIF` / `\u2713 JPG\u00b7TIF`** badges across sessions, and select specific shots (`\u2318`-click, `\u21e7`-click, or checkboxes) for **Export Selected (N)\u2026** or **Export \u2605 Picks\u2026**.\n- **Favorite Recipes (`\u2665 Favorites`):** Pin favorite recipes with `\u2665` across the Recipe Library, Collections picker, and Darkroom's new **`\u2665 Favorites`** Quick Apply tab.\n\n### Install (macOS 14+ Apple Silicon & Intel)\n1. Existing `v2.4+` users can update directly inside the app via **Fuji Recipe Bench \u2192 Check for Updates\u2026**.\n2. Or download `Fuji-Recipe-Bench-2.6.0-Universal.dmg` and drag **Fuji Recipe Bench** to **Applications** (choose **Replace** if updating).\n3. If macOS blocks first launch or the icon bounces in the Dock, run once in Terminal:\n   ```zsh\n   killall FujiRecipeBench 2>/dev/null; xattr -cr \"/Applications/Fuji Recipe Bench.app\" && codesign --force --deep --sign - \"/Applications/Fuji Recipe Bench.app\" && open \"/Applications/Fuji Recipe Bench.app\"\n   ```\n",
@@ -23,7 +23,7 @@
     ]
   },
   "win": {
-    "total": 683,
+    "total": 689,
     "tag": "v2.6.1",
     "name": "Fuji Recipe Bench v2.6.1 (Windows)",
     "notes": "## What's Fixed in v2.6.1 (Windows)\n\n- **Native Zero-Console In-App Update Handoff:** Eliminated the legacy helper `.cmd` batch script and `tasklist | find /I \"<PID>\"` pipeline in **Update & Relaunch**, which could hang on `find.exe` in Task Manager before launching the installer.\n- **Direct Win32 Kernel Process Synchronization:** Replaced update handoff with a native GUI-subsystem helper (`--fuji-apply-update`) using Win32 `OpenProcess(SYNCHRONIZE)` + `WaitForSingleObject` and direct `ShellExecuteW` launching (`Setup.exe` / `.msi`), plus cross-drive-safe atomic Portable `.exe` swap + rollback and guaranteed process teardown fallback.\n\n> **Upgrading from v2.6.0 or earlier:** Because your currently installed v2.6.0 binary still runs the previous updater script one last time, download and run **`Fuji-Recipe-Bench-2.6.1-Windows-x64-Setup.exe`** directly below (installs straight over your existing version with all recipes, Favorites, Picks, and Darkroom history preserved). All future in-app updates from v2.6.1 onward will use the new native zero-`cmd` updater cleanly.\n",
