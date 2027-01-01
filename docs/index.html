@@ -2790,8 +2790,8 @@
 
             <div class="dl-controls">
               <div class="dl-seg" role="group" aria-label="Chart mode">
-                <button class="dl-seg-btn active" type="button" data-dl-mode="daily">Daily</button>
-                <button class="dl-seg-btn" type="button" data-dl-mode="cumulative">Cumulative</button>
+                <button class="dl-seg-btn active" type="button" data-dl-mode="cumulative">Cumulative</button>
+                <button class="dl-seg-btn" type="button" data-dl-mode="daily">Daily</button>
               </div>
               <div class="dl-seg" role="group" aria-label="Platform filter">
                 <button class="dl-seg-btn active" type="button" data-dl-plat="all">All</button>
@@ -4047,9 +4047,9 @@
         rawDays: [],
         mergedDays: [],
         visibleDays: [],
-        mode: "daily",    // "daily" | "cumulative"
-        plat: "all",      // "all" | "mac" | "win"
-        range: 0,         // 0 = All, 14 = 14D, 30 = 30D
+        mode: "cumulative", // "cumulative" | "daily"
+        plat: "all",        // "all" | "mac" | "win"
+        range: 0,           // 0 = All, 14 = 14D, 30 = 30D
         activeIdx: -1,
         autoRangeApplied: false
       };
