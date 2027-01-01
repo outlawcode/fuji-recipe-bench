@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T02:31:05Z",
+  "updatedAt": "2027-01-01T10:47:25Z",
   "timezone": "UTC",
   "days": [
     {
@@ -85,12 +85,12 @@
     },
     {
       "date": "2027-01-01",
-      "macTotal": 950,
-      "winTotal": 672,
-      "total": 1622,
-      "macDaily": 5,
-      "winDaily": 5,
-      "daily": 10
+      "macTotal": 973,
+      "winTotal": 683,
+      "total": 1656,
+      "macDaily": 28,
+      "winDaily": 16,
+      "daily": 44
     }
   ]
 }
