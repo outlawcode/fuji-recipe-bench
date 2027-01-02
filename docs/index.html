@@ -2766,7 +2766,13 @@
 
     .dl-modal-submit {
       width: 100%;
-      height: 44px;
+      max-width: 100%;
+      min-height: 44px;
+      height: auto;
+      padding: 10px 14px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
       justify-content: center;
       cursor: pointer;
       font-size: 13px;
@@ -2840,8 +2846,24 @@
 
     .dl-modal-guide-btn {
       width: 100%;
+      max-width: 100%;
+      min-height: 42px;
+      height: auto;
+      padding: 10px 14px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
       justify-content: center;
       cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .dl-modal-card {
+        padding: 20px 16px 18px;
+      }
+      .dl-modal-title {
+        font-size: 17px;
+      }
     }
   </style>
 </head>
@@ -4037,7 +4059,7 @@
           If it didn’t start automatically, <a id="dl-modal-direct-link" href="#" rel="noopener">click here to download directly</a>.
         </div>
         <button class="btn-machined dl-modal-guide-btn" id="dl-modal-guide-btn" type="button">
-          Read 30-second Install Guide (Gatekeeper / SmartScreen) ↓
+          Read 30-Second Install Guide ↓
         </button>
       </div>
     </div>
