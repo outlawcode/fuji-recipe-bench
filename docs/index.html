@@ -109,15 +109,29 @@
       z-index: 1;
     }
 
-    /* Fixed Bottom-Right Frameless Fujifilm X100V Counter-Rotating Dials */
+    /* Full-Viewport Fujifilm EVF Optical Brightness & Contrast Layer (active only when EV != 0) */
+    .x100v-ev-optics {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      pointer-events: none;
+      display: none;
+      transition: background 0.08s linear;
+    }
+
+    /* Fixed Bottom-Right Frameless Interactive Fujifilm X100V Counter-Rotating Dials */
     .x100v-dials-dock {
       position: fixed;
       right: 16px;
       bottom: 14px;
-      z-index: 28;
+      z-index: 48;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
       transform-origin: bottom right;
       transition: opacity 0.22s ease;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
@@ -125,6 +139,61 @@
 
     body.no-scroll .x100v-dials-dock {
       opacity: 0;
+      pointer-events: none !important;
+    }
+
+    .x100v-hud-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 7px 4px 9px;
+      background: rgba(16, 18, 22, 0.94);
+      border: 1px solid rgba(216, 162, 94, 0.45);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.3px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .x100v-dials-dock.ev-active .x100v-hud-bar,
+    .x100v-dials-dock.is-interacting .x100v-hud-bar {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .x100v-hud-readout {
+      color: var(--brass);
+    }
+
+    .x100v-reset-btn {
+      appearance: none;
+      border: 1px solid var(--hairline-hi);
+      background: var(--face);
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 2.5px;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .x100v-reset-btn:hover {
+      background: var(--shutter-red);
+      border-color: var(--shutter-red-hi);
+      color: #ffffff;
     }
 
     .x100v-dials-svg {
@@ -132,6 +201,16 @@
       width: 146px;
       height: 83px;
       overflow: visible;
+    }
+
+    .x100v-dial-hit {
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .x100v-dial-hit.dragging {
+      cursor: grabbing;
     }
 
     @media (max-width: 1320px) {
@@ -2541,9 +2620,17 @@
     </svg>
   </div>
 
-  <!-- Fixed Bottom-Right Frameless Fujifilm X100V Dual Dials (Scroll-Driven Counter-Rotation) -->
-  <div class="x100v-dials-dock" id="x100v-dials-dock" aria-hidden="true">
-    <svg class="x100v-dials-svg" viewBox="6 6 190 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Full-Viewport Optical Brightness & Contrast Overlay (inactive at default 0 EV) -->
+  <div class="x100v-ev-optics" id="x100v-ev-optics" aria-hidden="true"></div>
+
+  <!-- Fixed Bottom-Right Frameless Interactive Fujifilm X100V Dual Dials -->
+  <div class="x100v-dials-dock" id="x100v-dials-dock" role="region" aria-label="Fujifilm X100V interactive scroll and exposure controls">
+    <div class="x100v-hud-bar" id="x100v-hud-bar">
+      <span class="x100v-hud-readout" id="x100v-hud-readout">EV 0.0 • 100%</span>
+      <button class="x100v-reset-btn" id="x100v-reset-btn" type="button" title="Reset page brightness &amp; contrast">↺ Reset</button>
+    </div>
+
+    <svg class="x100v-dials-svg" id="x100v-dials-svg" viewBox="6 6 190 108" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="x100vDialBody" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#23262d"/>
@@ -2610,7 +2697,15 @@
 
       <!-- Small Dial 12-O'Clock Witness Index Pointer -->
       <polygon points="154.8,22.8 161.2,22.8 158,28.4" fill="#ecece8"/>
-      <rect x="150.2" y="38.8" width="15.6" height="9.8" rx="1.8" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.52)" stroke-width="0.85"/>
+      <rect id="x100v-ev-loupe" x="150.2" y="38.8" width="15.6" height="9.8" rx="1.8" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.52)" stroke-width="0.85"/>
+
+      <!-- Interactive Circular Hit Targets (only the 2 circles capture pointer/wheel) -->
+      <circle id="x100v-iso-hit" class="x100v-dial-hit" cx="68" cy="60" r="51" fill="transparent">
+        <title>Drag or scroll to turn ISO/Shutter dial &amp; scroll page</title>
+      </circle>
+      <circle id="x100v-ev-hit" class="x100v-dial-hit" cx="158" cy="64" r="34" fill="transparent">
+        <title>Drag or scroll to adjust page brightness &amp; contrast</title>
+      </circle>
     </svg>
   </div>
 
@@ -4643,22 +4738,33 @@
       }
 
       // =========================================================================
-      // Fujifilm X100V Dual Counter-Rotating Top-Plate Dials (Bottom-Right Corner)
-      // - Large Dial (ISO / Shutter): B -> T -> 1 -> ... -> 64000 (rotates CW on scroll down, CCW on scroll up)
-      // - Small Dial (Exposure Comp): -3 .. 0 .. +3, C (counter-rotates CCW on scroll down, CW on scroll up)
+      // =========================================================================
+      // Fujifilm X100V Interactive Dual Top-Plate Dials (Bottom-Right Corner)
+      // - Large Dial (ISO / Shutter): B..64000 — syncs with page scroll AND can be dragged/wheeled to scroll the page
+      // - Small Dial (Exposure Comp ±): counter-rotates on scroll, AND can be dragged/wheeled/clicked to adjust
+      //   live page Brightness & Contrast (-3.0 to +3.0 EV) with 1-click Reset (and resets automatically on refresh)
       // =========================================================================
       (function initX100VDials() {
+        const dockEl = document.getElementById("x100v-dials-dock");
+        const svgEl = document.getElementById("x100v-dials-svg");
         const isoMarksEl = document.getElementById("x100v-iso-marks");
         const evMarksEl = document.getElementById("x100v-ev-marks");
         const isoRotorEl = document.getElementById("x100v-iso-rotor");
         const evRotorEl = document.getElementById("x100v-ev-rotor");
-        if (!isoMarksEl || !evMarksEl || !isoRotorEl || !evRotorEl) return;
+        const isoHitEl = document.getElementById("x100v-iso-hit");
+        const evHitEl = document.getElementById("x100v-ev-hit");
+        const evLoupeEl = document.getElementById("x100v-ev-loupe");
+        const opticsEl = document.getElementById("x100v-ev-optics");
+        const hudReadoutEl = document.getElementById("x100v-hud-readout");
+        const resetBtnEl = document.getElementById("x100v-reset-btn");
+        if (!dockEl || !svgEl || !isoMarksEl || !evMarksEl || !isoRotorEl || !evRotorEl) return;
 
         const ISO_STOPS = [
           "B", "T", "1", "2", "4", "15", "60", "125",
           "250", "500", "1000", "4000", "12800", "32000", "64000", "A"
         ];
         const ISO_STEP_DEG = 360 / ISO_STOPS.length; // 22.5 deg
+        const FULL_SWEEP_DEG = 14 * ISO_STEP_DEG;    // 315 deg (B -> 64000)
 
         // Build Large Dial perimeter ticks + radial engraved markings around (68, 60)
         const isoParts = [];
@@ -4687,7 +4793,8 @@
         isoMarksEl.innerHTML = isoParts.join("");
 
         // Build Small Exposure Compensation Dial around (158, 64)
-        const EV_MAIN = ["0", "+1", "+2", "+3", "C", "-3", "-2", "-1"];
+        // Arranged so clockwise (+deg) rotates +1, +2, +3 under top witness mark (increasing Brightness & Contrast)
+        const EV_MAIN = ["0", "-1", "-2", "-3", "C", "+3", "+2", "+1"];
         const evParts = [];
         for (let k = 0; k < 24; k++) {
           const deg = k * 15;
@@ -4717,27 +4824,90 @@
 
         let targetIsoDeg = 0;
         let currentIsoDeg = 0;
+        let draggingIso = false;
+        let manualEvActive = false;
+        let evValue = 0; // -3.0 .. +3.0 (in-memory only -> auto-resets on page refresh)
         let rafId = null;
+
+        function getMaxScroll() {
+          const doc = document.documentElement;
+          return Math.max(1, (doc.scrollHeight || 1) - window.innerHeight);
+        }
 
         function computeTargetAngle() {
           const doc = document.documentElement;
           const scrollTop = window.scrollY || doc.scrollTop || 0;
-          const maxScroll = Math.max(1, (doc.scrollHeight || 1) - window.innerHeight);
-          const progress = Math.max(0, Math.min(1, scrollTop / maxScroll));
-          // Sweep smoothly from B (0 deg, index 0) to 64000 (+315 deg, index 14) across the page
-          targetIsoDeg = progress * (14 * ISO_STEP_DEG);
+          const progress = Math.max(0, Math.min(1, scrollTop / getMaxScroll()));
+          targetIsoDeg = progress * FULL_SWEEP_DEG;
+        }
+
+        function updateOpticsFilter() {
+          if (!opticsEl) return;
+          const isModified = manualEvActive && Math.abs(evValue) >= 0.05;
+          dockEl.classList.toggle("ev-active", isModified);
+
+          if (evLoupeEl) {
+            evLoupeEl.setAttribute(
+              "stroke",
+              isModified ? "rgba(212, 46, 37, 0.88)" : "rgba(216, 162, 94, 0.52)"
+            );
+          }
+
+          if (!isModified) {
+            opticsEl.style.display = "none";
+            opticsEl.style.backdropFilter = "none";
+            opticsEl.style.webkitBackdropFilter = "none";
+            opticsEl.style.background = "transparent";
+            if (hudReadoutEl) hudReadoutEl.textContent = "EV 0.0 • BRT 100% • CON 100%";
+            return;
+          }
+
+          const norm = Math.max(-1, Math.min(1, evValue / 3));
+          const brt = norm >= 0 ? 1 + norm * 0.45 : 1 + norm * 0.38;
+          const con = norm >= 0 ? 1 + norm * 0.28 : 1 + norm * 0.14;
+          const filt = `brightness(${brt.toFixed(3)}) contrast(${con.toFixed(3)})`;
+
+          opticsEl.style.display = "block";
+          opticsEl.style.backdropFilter = filt;
+          opticsEl.style.webkitBackdropFilter = filt;
+          opticsEl.style.background = norm > 0
+            ? `rgba(255, 250, 240, ${(norm * 0.055).toFixed(4)})`
+            : `rgba(0, 0, 0, ${(-norm * 0.22).toFixed(4)})`;
+
+          if (hudReadoutEl) {
+            const sign = evValue > 0 ? "+" : "";
+            const bPct = Math.round(brt * 100);
+            const cPct = Math.round(con * 100);
+            hudReadoutEl.textContent = `EV ${sign}${evValue.toFixed(1)} • BRT ${bPct}% • CON ${cPct}%`;
+          }
+        }
+
+        function setEvValue(nextEv) {
+          const clamped = Math.max(-3, Math.min(3, Math.round(nextEv * 10) / 10));
+          evValue = Math.abs(clamped) < 0.05 ? 0 : clamped;
+          manualEvActive = evValue !== 0;
+          updateOpticsFilter();
+          applyDialTransforms(currentIsoDeg);
+        }
+
+        function resetEv() {
+          evValue = 0;
+          manualEvActive = false;
+          dockEl.classList.remove("ev-active", "is-interacting");
+          updateOpticsFilter();
+          applyDialTransforms(currentIsoDeg);
         }
 
         function applyDialTransforms(isoDeg) {
-          // Large dial rotates clockwise (+isoDeg) on scroll down; small EV dial counter-rotates (-evDeg)
-          const evDeg = -isoDeg * 1.7142857;
+          // When EV is untouched, small dial counter-rotates with page scroll; when manually set, points directly at chosen EV stop
+          const evDeg = manualEvActive ? (evValue * 45) : (-isoDeg * 1.7142857);
           isoRotorEl.setAttribute("transform", `rotate(${isoDeg.toFixed(2)} 68 60)`);
           evRotorEl.setAttribute("transform", `rotate(${evDeg.toFixed(2)} 158 64)`);
         }
 
         function tick() {
           const diff = targetIsoDeg - currentIsoDeg;
-          if (Math.abs(diff) < 0.04) {
+          if (draggingIso || Math.abs(diff) < 0.04) {
             currentIsoDeg = targetIsoDeg;
             applyDialTransforms(currentIsoDeg);
             rafId = null;
@@ -4750,13 +4920,148 @@
 
         function onScrollOrResize() {
           computeTargetAngle();
+          if (draggingIso) {
+            currentIsoDeg = targetIsoDeg;
+            applyDialTransforms(currentIsoDeg);
+            return;
+          }
           if (!rafId) {
             rafId = requestAnimationFrame(tick);
           }
         }
 
+        function clientToSvg(clientX, clientY) {
+          const rect = svgEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { x: 0, y: 0 };
+          return {
+            x: 6 + ((clientX - rect.left) / rect.width) * 190,
+            y: 6 + ((clientY - rect.top) / rect.height) * 108
+          };
+        }
+
+        function normAngleDelta(a, b) {
+          return ((a - b + 540) % 360) - 180;
+        }
+
+        // 1. Large ISO/Shutter Dial Interaction -> Rotary Drag & Wheel to Scroll Page
+        if (isoHitEl) {
+          let prevAng = 0;
+          let activePid = null;
+
+          isoHitEl.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            const pt = clientToSvg(e.clientX, e.clientY);
+            prevAng = (Math.atan2(pt.y - 60, pt.x - 68) * 180) / Math.PI;
+            activePid = e.pointerId;
+            draggingIso = true;
+            isoHitEl.classList.add("dragging");
+            try { isoHitEl.setPointerCapture(e.pointerId); } catch {}
+          });
+
+          isoHitEl.addEventListener("pointermove", (e) => {
+            if (!draggingIso || e.pointerId !== activePid) return;
+            const pt = clientToSvg(e.clientX, e.clientY);
+            const curAng = (Math.atan2(pt.y - 60, pt.x - 68) * 180) / Math.PI;
+            const deltaDeg = normAngleDelta(curAng, prevAng);
+            prevAng = curAng;
+            if (Math.abs(deltaDeg) < 0.05) return;
+
+            const doc = document.documentElement;
+            const curScroll = window.scrollY || doc.scrollTop || 0;
+            const maxS = getMaxScroll();
+            const nextScroll = Math.max(0, Math.min(maxS, curScroll + (deltaDeg / FULL_SWEEP_DEG) * maxS));
+            window.scrollTo(0, nextScroll);
+          });
+
+          const endIsoDrag = (e) => {
+            if (e.pointerId !== activePid) return;
+            draggingIso = false;
+            activePid = null;
+            isoHitEl.classList.remove("dragging");
+            try { isoHitEl.releasePointerCapture(e.pointerId); } catch {}
+          };
+          isoHitEl.addEventListener("pointerup", endIsoDrag);
+          isoHitEl.addEventListener("pointercancel", endIsoDrag);
+
+          isoHitEl.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            window.scrollBy(0, delta * 1.35);
+          }, { passive: false });
+        }
+
+        // 2. Small Exposure Compensation (±) Dial Interaction -> Rotary Drag / Click / Wheel for Brightness & Contrast
+        if (evHitEl) {
+          let prevAng = 0;
+          let activePid = null;
+          let startX = 0;
+          let startY = 0;
+          let movedDist = 0;
+          let dragEvFloat = 0;
+
+          evHitEl.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            const pt = clientToSvg(e.clientX, e.clientY);
+            prevAng = (Math.atan2(pt.y - 64, pt.x - 158) * 180) / Math.PI;
+            activePid = e.pointerId;
+            startX = e.clientX;
+            startY = e.clientY;
+            movedDist = 0;
+            dragEvFloat = evValue;
+            dockEl.classList.add("is-interacting");
+            evHitEl.classList.add("dragging");
+            try { evHitEl.setPointerCapture(e.pointerId); } catch {}
+          });
+
+          evHitEl.addEventListener("pointermove", (e) => {
+            if (e.pointerId !== activePid) return;
+            movedDist = Math.max(movedDist, Math.hypot(e.clientX - startX, e.clientY - startY));
+            const pt = clientToSvg(e.clientX, e.clientY);
+            const curAng = (Math.atan2(pt.y - 64, pt.x - 158) * 180) / Math.PI;
+            const deltaDeg = normAngleDelta(curAng, prevAng);
+            prevAng = curAng;
+            if (Math.abs(deltaDeg) < 0.1) return;
+
+            dragEvFloat = Math.max(-3, Math.min(3, dragEvFloat + deltaDeg / 45));
+            setEvValue(dragEvFloat);
+          });
+
+          const endEvDrag = (e) => {
+            if (e.pointerId !== activePid) return;
+            const wasClick = movedDist < 4;
+            activePid = null;
+            dockEl.classList.remove("is-interacting");
+            evHitEl.classList.remove("dragging");
+            try { evHitEl.releasePointerCapture(e.pointerId); } catch {}
+
+            if (wasClick) {
+              const pt = clientToSvg(e.clientX, e.clientY);
+              const step = pt.x >= 158 ? 0.3 : -0.3;
+              setEvValue(evValue + step);
+            }
+          };
+          evHitEl.addEventListener("pointerup", endEvDrag);
+          evHitEl.addEventListener("pointercancel", endEvDrag);
+
+          evHitEl.addEventListener("wheel", (e) => {
+            e.preventDefault();
+            const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? -e.deltaY : e.deltaX;
+            if (raw === 0) return;
+            const step = raw > 0 ? 0.3 : -0.3;
+            setEvValue(evValue + step);
+          }, { passive: false });
+        }
+
+        if (resetBtnEl) {
+          resetBtnEl.addEventListener("click", (e) => {
+            e.preventDefault();
+            resetEv();
+          });
+        }
+
         computeTargetAngle();
         currentIsoDeg = targetIsoDeg;
+        updateOpticsFilter();
         applyDialTransforms(currentIsoDeg);
 
         window.addEventListener("scroll", onScrollOrResize, { passive: true });
