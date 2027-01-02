@@ -209,8 +209,59 @@
       touch-action: none;
     }
 
-    .x100v-dial-hit.dragging {
+    #x100v-iso-hit {
+      cursor: pointer;
+    }
+
+    .x100v-dial-hit.dragging,
+    #x100v-iso-hit.dragging {
       cursor: grabbing;
+    }
+
+    .x100v-svg-stage {
+      position: relative;
+      display: block;
+    }
+
+    .x100v-iso-tooltip {
+      position: absolute;
+      left: 48px;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 8px;
+      background: rgba(16, 18, 22, 0.96);
+      border: 1px solid rgba(216, 162, 94, 0.55);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--ivory);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .x100v-iso-tooltip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      border-width: 4px 4px 0 4px;
+      border-style: solid;
+      border-color: rgba(216, 162, 94, 0.55) transparent transparent transparent;
+    }
+
+    .x100v-dials-dock.iso-hover:not(.iso-dragging) .x100v-iso-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .x100v-dials-dock.ev-active.iso-hover:not(.iso-dragging) .x100v-iso-tooltip {
+      bottom: calc(100% + 34px);
     }
 
     @media (max-width: 1320px) {
@@ -2630,7 +2681,9 @@
       <button class="x100v-reset-btn" id="x100v-reset-btn" type="button" title="Reset page brightness &amp; contrast">↺ Reset</button>
     </div>
 
-    <svg class="x100v-dials-svg" id="x100v-dials-svg" viewBox="6 6 190 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="x100v-svg-stage">
+      <div class="x100v-iso-tooltip" role="tooltip">↑ Back to top</div>
+      <svg class="x100v-dials-svg" id="x100v-dials-svg" viewBox="6 6 190 108" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="x100vDialBody" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#23262d"/>
@@ -2700,13 +2753,14 @@
       <rect id="x100v-ev-loupe" x="150.2" y="38.8" width="15.6" height="9.8" rx="1.8" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.52)" stroke-width="0.85"/>
 
       <!-- Interactive Circular Hit Targets (only the 2 circles capture pointer/wheel) -->
-      <circle id="x100v-iso-hit" class="x100v-dial-hit" cx="68" cy="60" r="51" fill="transparent">
-        <title>Drag or scroll to turn ISO/Shutter dial &amp; scroll page</title>
+      <circle id="x100v-iso-hit" class="x100v-dial-hit" cx="68" cy="60" r="51" fill="transparent" role="button" aria-label="Back to top">
+        <title>Back to top</title>
       </circle>
       <circle id="x100v-ev-hit" class="x100v-dial-hit" cx="158" cy="64" r="34" fill="transparent">
         <title>Drag or scroll to adjust page brightness &amp; contrast</title>
       </circle>
     </svg>
+    </div>
   </div>
 
   <!-- Top Bar -->
@@ -4943,23 +4997,44 @@
           return ((a - b + 540) % 360) - 180;
         }
 
-        // 1. Large ISO/Shutter Dial Interaction -> Rotary Drag & Wheel to Scroll Page
+        // 1. Large ISO/Shutter Dial Interaction -> Click = Back to top; Drag & Wheel = Scroll Page
         if (isoHitEl) {
           let prevAng = 0;
           let activePid = null;
+          let downX = 0;
+          let downY = 0;
+          let movedDist = 0;
+
+          isoHitEl.addEventListener("pointerenter", (e) => {
+            if (e.pointerType !== "touch") {
+              dockEl.classList.add("iso-hover");
+            }
+          });
+          isoHitEl.addEventListener("pointerleave", () => {
+            dockEl.classList.remove("iso-hover");
+          });
 
           isoHitEl.addEventListener("pointerdown", (e) => {
             e.preventDefault();
             const pt = clientToSvg(e.clientX, e.clientY);
             prevAng = (Math.atan2(pt.y - 60, pt.x - 68) * 180) / Math.PI;
             activePid = e.pointerId;
-            draggingIso = true;
-            isoHitEl.classList.add("dragging");
+            downX = e.clientX;
+            downY = e.clientY;
+            movedDist = 0;
             try { isoHitEl.setPointerCapture(e.pointerId); } catch {}
           });
 
           isoHitEl.addEventListener("pointermove", (e) => {
-            if (!draggingIso || e.pointerId !== activePid) return;
+            if (e.pointerId !== activePid) return;
+            movedDist = Math.max(movedDist, Math.hypot(e.clientX - downX, e.clientY - downY));
+            if (movedDist < 5) return;
+
+            if (!draggingIso) {
+              draggingIso = true;
+              isoHitEl.classList.add("dragging");
+              dockEl.classList.add("iso-dragging");
+            }
             const pt = clientToSvg(e.clientX, e.clientY);
             const curAng = (Math.atan2(pt.y - 60, pt.x - 68) * 180) / Math.PI;
             const deltaDeg = normAngleDelta(curAng, prevAng);
@@ -4975,10 +5050,16 @@
 
           const endIsoDrag = (e) => {
             if (e.pointerId !== activePid) return;
+            const wasClick = !draggingIso && movedDist < 5 && e.type === "pointerup";
             draggingIso = false;
             activePid = null;
             isoHitEl.classList.remove("dragging");
+            dockEl.classList.remove("iso-dragging");
             try { isoHitEl.releasePointerCapture(e.pointerId); } catch {}
+
+            if (wasClick) {
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+            }
           };
           isoHitEl.addEventListener("pointerup", endIsoDrag);
           isoHitEl.addEventListener("pointercancel", endIsoDrag);
