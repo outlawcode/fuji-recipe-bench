@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://outlawcode.github.io/fuji-recipe-bench/sitemap.xml

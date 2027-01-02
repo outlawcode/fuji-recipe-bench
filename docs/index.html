@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="google-site-verification" content="EDx_01kgkHeL5aq80dE8V8kjSF2gV7WtaobDlfvYRE4" />
   <title>Fuji Recipe Bench — Direct USB-C Film Recipes for Fujifilm X &amp; GFX</title>
+
+  <!-- Google Tag Manager & gtag -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    function gtag(){ dataLayer.push(arguments); }
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5SH288TC"></script>
   <meta name="description" content="Free macOS and Windows app to browse 1,000+ Fujifilm film recipes with real photos and send them straight to your camera's C1–CN slots over USB-C." />
   <link rel="icon" type="image/png" href="assets/AppIcon.png" />
 
@@ -2619,9 +2629,226 @@
       .carousel-arrow.next { right: 8px; }
       .ambient-cam { width: 280px; opacity: 0.09; bottom: -36px; }
     }
+
+    /* Download Email Modal (mailflow.asia integration) */
+    .dl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 7, 9, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .dl-modal-backdrop.open {
+      display: flex;
+    }
+
+    .dl-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 446px;
+      background: #131519;
+      border: 1px solid var(--hairline-hi);
+      border-top: 2px solid var(--brass);
+      border-radius: 6px;
+      padding: 24px 24px 20px;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82);
+      animation: dlModalIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes dlModalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dl-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--well);
+      color: var(--titanium);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .dl-modal-close:hover {
+      color: var(--ivory);
+      border-color: var(--hairline-hi);
+    }
+
+    .dl-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 14px;
+      padding-right: 28px;
+    }
+
+    .dl-modal-head img {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .dl-modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .dl-modal-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+
+    .dl-modal-desc {
+      margin: 0 0 16px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--titanium);
+    }
+
+    .dl-modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .dl-modal-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background: #0c0d10;
+      border: 1px solid var(--hairline-hi);
+      border-radius: 4px;
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .dl-modal-input::placeholder {
+      color: var(--steel);
+    }
+
+    .dl-modal-input:focus {
+      border-color: var(--brass);
+      box-shadow: 0 0 0 3px rgba(216, 162, 94, 0.14);
+    }
+
+    .dl-modal-submit {
+      width: 100%;
+      height: 44px;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .dl-modal-submit:disabled {
+      opacity: 0.68;
+      cursor: wait;
+    }
+
+    .dl-modal-err {
+      display: none;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #ef645c;
+      margin-top: -3px;
+    }
+
+    .dl-modal-err.visible {
+      display: block;
+    }
+
+    .dl-modal-skip-wrap {
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .dl-modal-skip {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 4px 8px;
+      font-family: var(--sans);
+      font-size: 12px;
+      color: rgba(112, 116, 126, 0.62);
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .dl-modal-skip:hover {
+      color: var(--titanium);
+    }
+
+    .dl-modal-done {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 2px;
+    }
+
+    .dl-modal-done.visible {
+      display: flex;
+    }
+
+    .dl-modal-done-box {
+      padding: 12px 14px;
+      background: rgba(24, 26, 30, 0.9);
+      border: 1px solid rgba(216, 162, 94, 0.35);
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: var(--ivory);
+      line-height: 1.5;
+    }
+
+    .dl-modal-done-box a {
+      color: var(--brass);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    .dl-modal-guide-btn {
+      width: 100%;
+      justify-content: center;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5SH288TC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
   <!-- Subtle Atmospheric Fujifilm Camera in Bottom-Left Corner -->
   <div class="ambient-cameras" aria-hidden="true">
     <div class="ambient-glow-left"></div>
@@ -2951,7 +3178,7 @@
               <a
                 class="btn-shutter"
                 id="btn-win-dl"
-                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.6.1/Fuji-Recipe-Bench-2.6.1-Windows-x64-Setup.exe"
               >
                 <span class="shutter-ring"></span>
                 <span>Download for Windows (.exe)</span>
@@ -2959,14 +3186,14 @@
               <a
                 class="btn-machined"
                 id="btn-win-portable"
-                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest"
+                href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.6.1/Fuji-Recipe-Bench-2.6.1-Windows-x64-Portable.exe"
               >
                 Portable .exe
               </a>
             </div>
 
             <div class="alt-links">
-              <a id="btn-win-msi" href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest">.msi Installer</a>
+              <a id="btn-win-msi" href="https://github.com/outlawcode/fuji-recipe-bench-windows/releases/download/v2.6.1/Fuji-Recipe-Bench-2.6.1-Windows-x64.msi">.msi Installer</a>
               <span>•</span>
               <a href="https://github.com/outlawcode/fuji-recipe-bench-windows" target="_blank" rel="noopener">github.com/outlawcode/fuji-recipe-bench-windows</a>
             </div>
@@ -3759,6 +3986,60 @@
       <button class="carousel-arrow prev" id="lb-prev" type="button" aria-label="Previous screenshot">‹</button>
       <img id="lightbox-img" src="assets/slide-main.jpg" alt="Full screen screenshot" />
       <button class="carousel-arrow next" id="lb-next" type="button" aria-label="Next screenshot">›</button>
+    </div>
+  </div>
+
+  <!-- Download Email Capture Modal (mailflow.asia) -->
+  <div class="dl-modal-backdrop" id="dl-email-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="dl-modal-card">
+      <button class="dl-modal-close" id="dl-modal-close" type="button" aria-label="Close">×</button>
+      <div class="dl-modal-head">
+        <img src="assets/AppIcon.png" alt="Fuji Recipe Bench" />
+        <div>
+          <div class="dl-modal-badge">
+            <span class="red-dot"></span>
+            <span id="dl-modal-badge-text">MACOS • V2.6.0</span>
+          </div>
+          <h3 class="dl-modal-title" id="dl-modal-title">Download Fuji Recipe Bench</h3>
+        </div>
+      </div>
+
+      <div id="dl-modal-step-form">
+        <p class="dl-modal-desc">
+          Enter your email to get your download link by email along with occasional major updates &amp; new recipe packs. Free forever, no spam.
+        </p>
+
+        <form class="dl-modal-form" id="dl-modal-form" novalidate>
+          <input
+            class="dl-modal-input"
+            id="dl-modal-email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <div class="dl-modal-err" id="dl-modal-err">Please enter a valid email address.</div>
+          <button class="btn-shutter dl-modal-submit" id="dl-modal-submit" type="submit">
+            <span class="shutter-ring"></span>
+            <span id="dl-modal-submit-text">Send Link &amp; Start Download</span>
+          </button>
+        </form>
+
+        <div class="dl-modal-skip-wrap">
+          <button class="dl-modal-skip" id="dl-modal-skip" type="button">Skip and download directly</button>
+        </div>
+      </div>
+
+      <div class="dl-modal-done" id="dl-modal-step-done">
+        <div class="dl-modal-done-box">
+          <strong style="color:var(--ivory);">Your download has started!</strong><br />
+          If it didn’t start automatically, <a id="dl-modal-direct-link" href="#" rel="noopener">click here to download directly</a>.
+        </div>
+        <button class="btn-machined dl-modal-guide-btn" id="dl-modal-guide-btn" type="button">
+          Read 30-second Install Guide (Gatekeeper / SmartScreen) ↓
+        </button>
+      </div>
     </div>
   </div>
 
@@ -5147,6 +5428,208 @@
 
         window.addEventListener("scroll", onScrollOrResize, { passive: true });
         window.addEventListener("resize", onScrollOrResize, { passive: true });
+      })();
+
+      // =========================================================================
+      // Download Email Modal -> mailflow.asia (form-1798851526370) + GTM Events
+      // =========================================================================
+      (function initDownloadEmailModal() {
+        const MAILFLOW_SUBMIT_URL = "https://mailflow.asia/api/forms/form-1798851526370/submit";
+        const EMAIL_PREF_KEY = "fujiBenchEmailV1";
+
+        const modalEl = document.getElementById("dl-email-modal");
+        const closeBtn = document.getElementById("dl-modal-close");
+        const badgeTextEl = document.getElementById("dl-modal-badge-text");
+        const stepFormEl = document.getElementById("dl-modal-step-form");
+        const stepDoneEl = document.getElementById("dl-modal-step-done");
+        const formEl = document.getElementById("dl-modal-form");
+        const emailInput = document.getElementById("dl-modal-email");
+        const errEl = document.getElementById("dl-modal-err");
+        const submitBtn = document.getElementById("dl-modal-submit");
+        const submitTextEl = document.getElementById("dl-modal-submit-text");
+        const skipBtn = document.getElementById("dl-modal-skip");
+        const directLinkEl = document.getElementById("dl-modal-direct-link");
+        const guideBtn = document.getElementById("dl-modal-guide-btn");
+
+        if (!modalEl || !formEl || !emailInput) return;
+
+        let pendingDl = null;
+
+        function pushTrackEvent(eventName, extra) {
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(Object.assign({ event: eventName }, extra || {}));
+          } catch {}
+        }
+
+        function triggerDirectDownload(url) {
+          if (!url) return;
+          const a = document.createElement("a");
+          a.href = url;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { try { document.body.removeChild(a); } catch {} }, 600);
+        }
+
+        function closeDlModal() {
+          modalEl.classList.remove("open");
+          if (!mobileDrawer || !mobileDrawer.classList.contains("open")) {
+            if (!lightboxEl || !lightboxEl.classList.contains("open")) {
+              document.body.classList.remove("no-scroll");
+            }
+          }
+        }
+
+        function openDlModal(meta) {
+          pendingDl = meta;
+          if (badgeTextEl) {
+            badgeTextEl.textContent = `${meta.formatLabel} • ${meta.version}`.toUpperCase();
+          }
+          if (directLinkEl) {
+            directLinkEl.href = meta.url;
+          }
+          stepFormEl.style.display = "block";
+          stepDoneEl.classList.remove("visible");
+          errEl.classList.remove("visible");
+          submitBtn.disabled = false;
+          submitTextEl.textContent = "Send Link & Start Download";
+
+          try {
+            const saved = localStorage.getItem(EMAIL_PREF_KEY);
+            if (saved && !emailInput.value) emailInput.value = saved;
+          } catch {}
+
+          modalEl.classList.add("open");
+          document.body.classList.add("no-scroll");
+          setTimeout(() => { try { emailInput.focus(); } catch {} }, 40);
+
+          pushTrackEvent("fuji_download_click", {
+            platform: meta.platform,
+            format: meta.formatLabel,
+            version: meta.version
+          });
+        }
+
+        function finishAndStartDownload(method) {
+          if (!pendingDl) return;
+          const url = pendingDl.url;
+          stepFormEl.style.display = "none";
+          stepDoneEl.classList.add("visible");
+          pushTrackEvent("fuji_download_start", {
+            method,
+            platform: pendingDl.platform,
+            format: pendingDl.formatLabel,
+            version: pendingDl.version
+          });
+          triggerDirectDownload(url);
+        }
+
+        const DL_BUTTONS = [
+          { id: "btn-mac-dl", platform: "macOS", formatLabel: "macOS (.dmg)", verElId: "mac-ver" },
+          { id: "btn-win-dl", platform: "Windows", formatLabel: "Windows Setup (.exe)", verElId: "win-ver" },
+          { id: "btn-win-portable", platform: "Windows", formatLabel: "Windows Portable (.exe)", verElId: "win-ver" },
+          { id: "btn-win-msi", platform: "Windows", formatLabel: "Windows (.msi)", verElId: "win-ver" }
+        ];
+
+        DL_BUTTONS.forEach((cfg) => {
+          const btn = document.getElementById(cfg.id);
+          if (!btn) return;
+          btn.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            const verEl = document.getElementById(cfg.verElId);
+            const ver = (verEl && verEl.textContent && verEl.textContent.trim() !== "Latest")
+              ? verEl.textContent.trim()
+              : (cfg.platform === "macOS" ? "v2.6.0" : "v2.6.1");
+            openDlModal({
+              platform: cfg.platform,
+              formatLabel: cfg.formatLabel,
+              version: ver,
+              url: btn.href
+            });
+          });
+        });
+
+        formEl.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const emailVal = (emailInput.value || "").trim();
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+          if (!valid) {
+            errEl.classList.add("visible");
+            emailInput.focus();
+            return;
+          }
+          errEl.classList.remove("visible");
+          submitBtn.disabled = true;
+          submitTextEl.textContent = "Starting download…";
+
+          try { localStorage.setItem(EMAIL_PREF_KEY, emailVal); } catch {}
+
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+          try {
+            await fetch(MAILFLOW_SUBMIT_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                email: emailVal,
+                platform: pendingDl ? pendingDl.platform : "",
+                format: pendingDl ? pendingDl.formatLabel : "",
+                version: pendingDl ? pendingDl.version : "",
+                downloadUrl: pendingDl ? pendingDl.url : "",
+                source: "fuji-recipe-bench-landing"
+              }),
+              signal: ctrl ? ctrl.signal : undefined
+            });
+          } catch {
+            // Fail-safe: never block the user from receiving their download if network/CORS blips
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
+
+          pushTrackEvent("fuji_email_subscribe", {
+            platform: pendingDl ? pendingDl.platform : "",
+            format: pendingDl ? pendingDl.formatLabel : "",
+            version: pendingDl ? pendingDl.version : ""
+          });
+          finishAndStartDownload("email");
+        });
+
+        emailInput.addEventListener("input", () => errEl.classList.remove("visible"));
+
+        if (skipBtn) {
+          skipBtn.addEventListener("click", () => {
+            pushTrackEvent("fuji_download_skip", {
+              platform: pendingDl ? pendingDl.platform : "",
+              format: pendingDl ? pendingDl.formatLabel : "",
+              version: pendingDl ? pendingDl.version : ""
+            });
+            finishAndStartDownload("skip");
+          });
+        }
+
+        if (guideBtn) {
+          guideBtn.addEventListener("click", () => {
+            closeDlModal();
+            const inst = document.getElementById("install");
+            if (inst) inst.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        if (closeBtn) closeBtn.addEventListener("click", closeDlModal);
+        modalEl.addEventListener("click", (e) => {
+          if (e.target === modalEl) closeDlModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modalEl.classList.contains("open")) {
+            closeDlModal();
+          }
+        });
       })();
     })();
   </script>
