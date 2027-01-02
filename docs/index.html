@@ -92,30 +92,16 @@
       transform: rotate(-8deg);
     }
 
-    .ambient-cam-right {
-      right: -64px;
-      transform: rotate(7deg);
-    }
-
-    /* Soft darkroom radial vignette behind each camera */
-    .ambient-glow-left,
-    .ambient-glow-right {
+    /* Soft darkroom radial vignette behind bottom-left camera */
+    .ambient-glow-left {
       position: absolute;
       bottom: -140px;
+      left: -120px;
       width: 520px;
       height: 420px;
       border-radius: 50%;
       pointer-events: none;
-    }
-
-    .ambient-glow-left {
-      left: -120px;
       background: radial-gradient(circle, rgba(216, 162, 94, 0.06) 0%, transparent 70%);
-    }
-
-    .ambient-glow-right {
-      right: -120px;
-      background: radial-gradient(circle, rgba(168, 189, 201, 0.065) 0%, transparent 70%);
     }
 
     header, main, footer {
@@ -123,18 +109,18 @@
       z-index: 1;
     }
 
-    /* Fixed Bottom-Right Fujifilm X100V Dual Counter-Rotating Dials (ISO/SS + Exposure Comp) */
+    /* Fixed Bottom-Right Frameless Fujifilm X100V Counter-Rotating Dials */
     .x100v-dials-dock {
       position: fixed;
-      right: 18px;
-      bottom: 16px;
+      right: 16px;
+      bottom: 14px;
       z-index: 28;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
       transform-origin: bottom right;
       transition: opacity 0.22s ease;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.78));
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
     }
 
     body.no-scroll .x100v-dials-dock {
@@ -143,8 +129,8 @@
 
     .x100v-dials-svg {
       display: block;
-      width: 214px;
-      height: 132px;
+      width: 146px;
+      height: 83px;
       overflow: visible;
     }
 
@@ -152,7 +138,7 @@
       .x100v-dials-dock {
         right: 12px;
         bottom: 12px;
-        transform: scale(0.84);
+        transform: scale(0.86);
         opacity: 0.90;
       }
     }
@@ -161,8 +147,8 @@
       .x100v-dials-dock {
         right: 8px;
         bottom: 8px;
-        transform: scale(0.68);
-        opacity: 0.80;
+        transform: scale(0.74);
+        opacity: 0.82;
       }
     }
 
@@ -2506,10 +2492,9 @@
   </style>
 </head>
 <body>
-  <!-- Subtle Atmospheric Fujifilm Cameras in Bottom-Left & Bottom-Right Corners -->
+  <!-- Subtle Atmospheric Fujifilm Camera in Bottom-Left Corner -->
   <div class="ambient-cameras" aria-hidden="true">
     <div class="ambient-glow-left"></div>
-    <div class="ambient-glow-right"></div>
 
     <!-- Bottom-Left: Fujifilm X100V / X100VI Rangefinder Silhouette -->
     <svg class="ambient-cam ambient-cam-left" viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2554,67 +2539,12 @@
         </radialGradient>
       </defs>
     </svg>
-
-    <!-- Bottom-Right: Fujifilm X-T5 / X-T6 SLR Pentaprism Silhouette -->
-    <svg class="ambient-cam ambient-cam-right" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Twin ISO & Shutter Speed Dials -->
-      <rect x="86" y="42" width="64" height="28" rx="3" fill="#2A2D34" stroke="#7C828E" stroke-width="1.5"/>
-      <rect x="356" y="42" width="64" height="28" rx="3" fill="#2A2D34" stroke="#7C828E" stroke-width="1.5"/>
-      <rect x="432" y="54" width="32" height="16" rx="2" fill="#23262C" stroke="#6E7480" stroke-width="1.4"/>
-      <ellipse cx="448" cy="51" rx="9" ry="3.2" fill="#D42E25" opacity="0.9"/>
-      <!-- Iconic Central EVF Pentaprism Hump -->
-      <path d="M186 70 L206 24 C210 16 218 12 228 12 H292 C302 12 310 16 314 24 L334 70 Z" fill="url(#prismR)" stroke="#888E9B" stroke-width="1.8"/>
-      <!-- Hot shoe plate -->
-      <rect x="234" y="18" width="52" height="8" rx="1.5" fill="#181A1E" stroke="#6B717D" stroke-width="1"/>
-      <!-- Top Plate -->
-      <path d="M46 92 C46 78 58 70 72 70 H448 C462 70 474 78 474 92 V120 H46 V92 Z" fill="url(#topMetalR)" stroke="#7F8592" stroke-width="1.6"/>
-      <!-- Leatherette Body + Sculpted Grip -->
-      <path d="M46 120 H474 V308 C474 324 462 336 446 336 H74 C58 336 46 324 46 308 V120 Z" fill="#141518" stroke="#4D515B" stroke-width="1.6"/>
-      <rect x="58" y="138" width="52" height="176" rx="12" fill="#1B1D22" stroke="#3F434C" stroke-width="1.4"/>
-      <!-- Front Command Dial -->
-      <rect x="74" y="156" width="22" height="10" rx="2" fill="#2C3038" stroke="#7F8592" stroke-width="1.2"/>
-      <!-- Large XF Prime Lens Barrel -->
-      <circle cx="260" cy="222" r="108" fill="#1A1C20" stroke="#8C929F" stroke-width="2"/>
-      <circle cx="260" cy="222" r="93" fill="#121316" stroke="#666C78" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <circle cx="260" cy="222" r="76" fill="#16181C" stroke="#7E8491" stroke-width="1.6"/>
-      <circle cx="260" cy="222" r="56" fill="#090B0D" stroke="#525864" stroke-width="1.5"/>
-      <circle cx="260" cy="222" r="40" fill="url(#lensGlassR)" stroke="#687D8B" stroke-width="1.2"/>
-      <path d="M236 204 A32 32 0 0 1 280 198" stroke="#A8BDC9" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
-      <circle cx="278" cy="240" r="5.5" fill="#D8A25E" opacity="0.45"/>
-      <!-- Lens release button -->
-      <circle cx="136" cy="252" r="9" fill="#262930" stroke="#787E8A" stroke-width="1.3"/>
-      <defs>
-        <linearGradient id="prismR" x1="260" y1="12" x2="260" y2="70" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#4A4E58"/>
-          <stop offset="1" stop-color="#252830"/>
-        </linearGradient>
-        <linearGradient id="topMetalR" x1="46" y1="70" x2="46" y2="120" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#3C4049"/>
-          <stop offset="1" stop-color="#21242A"/>
-        </linearGradient>
-        <radialGradient id="lensGlassR" cx="38%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#2A3942"/>
-          <stop offset="65%" stop-color="#0E1317"/>
-          <stop offset="100%" stop-color="#050608"/>
-        </radialGradient>
-      </defs>
-    </svg>
   </div>
 
-  <!-- Fixed Bottom-Right Fujifilm X100V Dual Top-Plate Dials (Scroll-Driven Counter-Rotation) -->
+  <!-- Fixed Bottom-Right Frameless Fujifilm X100V Dual Dials (Scroll-Driven Counter-Rotation) -->
   <div class="x100v-dials-dock" id="x100v-dials-dock" aria-hidden="true">
-    <svg class="x100v-dials-svg" viewBox="0 0 214 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="x100v-dials-svg" viewBox="6 6 190 108" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="x100vPlateGrad" x1="16" y1="6" x2="196" y2="126" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#282b33" stop-opacity="0.95"/>
-          <stop offset="50%" stop-color="#17191e" stop-opacity="0.96"/>
-          <stop offset="100%" stop-color="#0e1013" stop-opacity="0.97"/>
-        </linearGradient>
-        <linearGradient id="x100vPlateRim" x1="0" y1="6" x2="210" y2="126" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#6d7380" stop-opacity="0.65"/>
-          <stop offset="55%" stop-color="#343842" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#20232a" stop-opacity="0.75"/>
-        </linearGradient>
         <radialGradient id="x100vDialBody" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#23262d"/>
           <stop offset="76%" stop-color="#14161a"/>
@@ -2631,18 +2561,6 @@
           <stop offset="100%" stop-color="#000000" stop-opacity="0.34"/>
         </linearGradient>
       </defs>
-
-      <!-- Sculpted X100V Top-Plate Shoulder Housing -->
-      <path
-        d="M68 5 C101 5 114 21 134 21 C146 21 153 21 163 21 C188 21 206 39 206 66 C206 96 189 124 160 124 H56 C25 124 6 98 6 60 C6 26 33 5 68 5 Z"
-        fill="url(#x100vPlateGrad)"
-        stroke="url(#x100vPlateRim)"
-        stroke-width="1.2"
-      />
-
-      <!-- Recessed Dial Wells -->
-      <circle cx="68" cy="60" r="52.5" fill="#090a0c" stroke="#2a2e36" stroke-width="1"/>
-      <circle cx="163" cy="66" r="35.5" fill="#090a0c" stroke="#2a2e36" stroke-width="1"/>
 
       <!-- ========================================================= -->
       <!-- LEFT LARGE DIAL: Fujifilm X100V ISO / Shutter (B..64000)  -->
@@ -2667,39 +2585,32 @@
 
       <!-- Large Dial 9-O'Clock Witness Index Pointer & Loupe Frame -->
       <rect x="26.2" y="53.8" width="22.8" height="12.4" rx="2" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.56)" stroke-width="0.9"/>
-      <polygon points="9.8,56.6 15.8,60 9.8,63.4" fill="#d42e25"/>
-      <line x1="15.4" y1="60" x2="18.6" y2="60" stroke="#ecece8" stroke-width="1.5" stroke-linecap="round"/>
+      <polygon points="8.6,56.6 14.6,60 8.6,63.4" fill="#d42e25"/>
+      <line x1="14.2" y1="60" x2="17.8" y2="60" stroke="#ecece8" stroke-width="1.5" stroke-linecap="round"/>
 
       <!-- ========================================================= -->
       <!-- RIGHT SMALL DIAL: Exposure Compensation (-3 .. 0 .. +3 C) -->
       <!-- ========================================================= -->
-      <g id="x100v-ev-rotor" transform="rotate(0 163 66)">
+      <g id="x100v-ev-rotor" transform="rotate(0 158 64)">
         <!-- Outer CNC Knurled Metallic Rim (54 teeth) -->
-        <circle cx="163" cy="66" r="33.2" fill="url(#x100vDialBody)" stroke="#8b92a0" stroke-width="2.3" stroke-dasharray="1.65 2.21"/>
+        <circle cx="158" cy="64" r="33.2" fill="url(#x100vDialBody)" stroke="#8b92a0" stroke-width="2.3" stroke-dasharray="1.65 2.21"/>
         <!-- Machined Silver Chamfer Lip -->
-        <circle cx="163" cy="66" r="31.5" fill="none" stroke="#595f6c" stroke-width="0.9"/>
-        <circle cx="163" cy="66" r="30.2" fill="url(#x100vDialBody)" stroke="#262a32" stroke-width="0.8"/>
+        <circle cx="158" cy="64" r="31.5" fill="none" stroke="#595f6c" stroke-width="0.9"/>
+        <circle cx="158" cy="64" r="30.2" fill="url(#x100vDialBody)" stroke="#262a32" stroke-width="0.8"/>
         <!-- Dynamic EV Stops & 1/3-Stop Dots injected by JS -->
         <g id="x100v-ev-marks"></g>
-        <circle cx="163" cy="66" r="11.2" fill="#111317" stroke="#3c414c" stroke-width="1"/>
+        <circle cx="158" cy="64" r="11.2" fill="#111317" stroke="#3c414c" stroke-width="1"/>
       </g>
 
       <!-- Stationary 3D Specular Sheen + Center Cap on Small Dial -->
-      <circle cx="163" cy="66" r="31.4" fill="url(#x100vSpecular)"/>
-      <circle cx="163" cy="66" r="9.2" fill="url(#x100vCapMetal)" stroke="#7c8392" stroke-width="0.8"/>
-      <circle cx="163" cy="66" r="6.2" fill="#1b1e24" stroke="#3e434e" stroke-width="0.7"/>
-      <text x="163" y="68.3" text-anchor="middle" fill="#d8a25e" font-family="SF Mono, Cascadia Mono, monospace" font-size="6.8" font-weight="800">±</text>
+      <circle cx="158" cy="64" r="31.4" fill="url(#x100vSpecular)"/>
+      <circle cx="158" cy="64" r="9.2" fill="url(#x100vCapMetal)" stroke="#7c8392" stroke-width="0.8"/>
+      <circle cx="158" cy="64" r="6.2" fill="#1b1e24" stroke="#3e434e" stroke-width="0.7"/>
+      <text x="158" y="66.3" text-anchor="middle" fill="#d8a25e" font-family="SF Mono, Cascadia Mono, monospace" font-size="6.8" font-weight="800">±</text>
 
       <!-- Small Dial 12-O'Clock Witness Index Pointer -->
-      <polygon points="159.8,24.8 166.2,24.8 163,30.4" fill="#ecece8"/>
-      <rect x="155.2" y="40.8" width="15.6" height="9.8" rx="1.8" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.52)" stroke-width="0.85"/>
-
-      <!-- Bottom Micro-Telemetry Readout Strip -->
-      <line x1="36" y1="114.5" x2="178" y2="114.5" stroke="#262a32" stroke-width="0.8"/>
-      <circle cx="56" cy="119.3" r="2.1" fill="#d42e25"/>
-      <text id="x100v-readout-iso" x="62" y="121.8" fill="#ecece8" font-family="SF Mono, Cascadia Mono, monospace" font-size="7.4" font-weight="800" letter-spacing="0.6">ISO B</text>
-      <text x="112" y="121.8" fill="#595f6c" font-family="SF Mono, Cascadia Mono, monospace" font-size="7.4" font-weight="700">•</text>
-      <text id="x100v-readout-ev" x="119" y="121.8" fill="#d8a25e" font-family="SF Mono, Cascadia Mono, monospace" font-size="7.4" font-weight="800" letter-spacing="0.6">EV 0.0</text>
+      <polygon points="154.8,22.8 161.2,22.8 158,28.4" fill="#ecece8"/>
+      <rect x="150.2" y="38.8" width="15.6" height="9.8" rx="1.8" fill="rgba(216, 162, 94, 0.09)" stroke="rgba(216, 162, 94, 0.52)" stroke-width="0.85"/>
     </svg>
   </div>
 
@@ -4741,8 +4652,6 @@
         const evMarksEl = document.getElementById("x100v-ev-marks");
         const isoRotorEl = document.getElementById("x100v-iso-rotor");
         const evRotorEl = document.getElementById("x100v-ev-rotor");
-        const isoReadoutEl = document.getElementById("x100v-readout-iso");
-        const evReadoutEl = document.getElementById("x100v-readout-ev");
         if (!isoMarksEl || !evMarksEl || !isoRotorEl || !evRotorEl) return;
 
         const ISO_STOPS = [
@@ -4769,7 +4678,6 @@
           const spokeDeg = -i * ISO_STEP_DEG;
           const fill = lbl === "A" ? "#e23b31" : (lbl === "B" || lbl === "T" ? "#e09e38" : "#ecece8");
           const fSize = lbl.length >= 5 ? "5.8" : (lbl.length === 4 ? "6.2" : "6.8");
-          // Centered inside the 9-o'clock witness loupe (x = 26.2..49.0 -> center 37.6)
           isoParts.push(
             `<g transform="rotate(${spokeDeg} 68 60)">` +
               `<text x="37.6" y="62.2" text-anchor="middle" fill="${fill}" font-family="SF Mono, Cascadia Mono, monospace" font-size="${fSize}" font-weight="800">${lbl}</text>` +
@@ -4778,25 +4686,20 @@
         }
         isoMarksEl.innerHTML = isoParts.join("");
 
-        // Build Small Exposure Compensation Dial around (163, 66)
+        // Build Small Exposure Compensation Dial around (158, 64)
         const EV_MAIN = ["0", "+1", "+2", "+3", "C", "-3", "-2", "-1"];
-        const EV_DETENTS_24 = [
-          "0.0", "+0.3", "+0.7", "+1.0", "+1.3", "+1.7", "+2.0", "+2.3",
-          "+2.7", "+3.0", "+3.0", "C", "C", "-3.0", "-3.0", "-2.7",
-          "-2.3", "-2.0", "-1.7", "-1.3", "-1.0", "-0.7", "-0.3", "0.0"
-        ];
         const evParts = [];
         for (let k = 0; k < 24; k++) {
           const deg = k * 15;
           const isMain = k % 3 === 0;
-          const y1 = 66 - 29.6;
-          const y2 = 66 - (isMain ? 26.5 : 28.0);
+          const y1 = 64 - 29.6;
+          const y2 = 64 - (isMain ? 26.5 : 28.0);
           evParts.push(
-            `<line x1="163" y1="${y1}" x2="163" y2="${y2}" stroke="${isMain ? "#9aa1af" : "#4d525e"}" stroke-width="${isMain ? "1.0" : "0.75"}" transform="rotate(${deg} 163 66)"/>`
+            `<line x1="158" y1="${y1}" x2="158" y2="${y2}" stroke="${isMain ? "#9aa1af" : "#4d525e"}" stroke-width="${isMain ? "1.0" : "0.75"}" transform="rotate(${deg} 158 64)"/>`
           );
           if (!isMain && k !== 10 && k !== 11 && k !== 13 && k !== 14) {
             evParts.push(
-              `<circle cx="163" cy="${66 - 21.2}" r="0.85" fill="#7c8290" transform="rotate(${deg} 163 66)"/>`
+              `<circle cx="158" cy="${64 - 21.2}" r="0.85" fill="#7c8290" transform="rotate(${deg} 158 64)"/>`
             );
           }
         }
@@ -4805,8 +4708,8 @@
           const deg = m * 45;
           const fill = lbl === "C" ? "#e23b31" : (lbl === "0" ? "#d8a25e" : "#ecece8");
           evParts.push(
-            `<g transform="rotate(${deg} 163 66)">` +
-              `<text x="163" y="${66 - 18.8}" text-anchor="middle" fill="${fill}" font-family="SF Mono, Cascadia Mono, monospace" font-size="6.3" font-weight="800">${lbl}</text>` +
+            `<g transform="rotate(${deg} 158 64)">` +
+              `<text x="158" y="${64 - 18.8}" text-anchor="middle" fill="${fill}" font-family="SF Mono, Cascadia Mono, monospace" font-size="6.3" font-weight="800">${lbl}</text>` +
             `</g>`
           );
         }
@@ -4827,19 +4730,9 @@
 
         function applyDialTransforms(isoDeg) {
           // Large dial rotates clockwise (+isoDeg) on scroll down; small EV dial counter-rotates (-evDeg)
-          const evDeg = -isoDeg * 1.7142857; // -540 deg (1.5 counter-turns) across full scroll
+          const evDeg = -isoDeg * 1.7142857;
           isoRotorEl.setAttribute("transform", `rotate(${isoDeg.toFixed(2)} 68 60)`);
-          evRotorEl.setAttribute("transform", `rotate(${evDeg.toFixed(2)} 163 66)`);
-
-          if (isoReadoutEl) {
-            const isoIdx = ((Math.round(isoDeg / ISO_STEP_DEG) % ISO_STOPS.length) + ISO_STOPS.length) % ISO_STOPS.length;
-            isoReadoutEl.textContent = `ISO ${ISO_STOPS[isoIdx]}`;
-          }
-          if (evReadoutEl) {
-            const posEv = ((-evDeg % 360) + 360) % 360;
-            const detIdx = Math.round(posEv / 15) % 24;
-            evReadoutEl.textContent = `EV ${EV_DETENTS_24[detIdx]}`;
-          }
+          evRotorEl.setAttribute("transform", `rotate(${evDeg.toFixed(2)} 158 64)`);
         }
 
         function tick() {
